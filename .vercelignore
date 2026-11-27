@@ -1,0 +1,6 @@
+.pw-browsers
+.qa
+.next
+node_modules
+.env*
+.git
