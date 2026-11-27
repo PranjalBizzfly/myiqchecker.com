@@ -41,7 +41,7 @@ export default function Page() {
   const pages = sectionEntries("organizations").slice(0, 6);
   return (
     <>
-      <PageHero eyebrow="For organizations" title="Cognitive assessment your hiring stack deserves" intro="Pool credits, invite candidates with one click, get language-neutral scores, and receive 10-page branded reports you can feed into your ATS." crumbs={[{ label: "For organizations" }]} topic="roles" >
+      <PageHero eyebrow="Cognitive assessment your hiring stack deserves" title="For Organizations" intro="Pool credits, invite candidates with one click, get language-neutral scores, and receive 10-page branded reports you can feed into your ATS." crumbs={[{ label: "For Organizations" }]} topic="roles" >
         <Button href="/contact?topic=org">Talk to sales</Button>
         <Button href="/pricing" variant="secondary">See pricing</Button>
       </PageHero>

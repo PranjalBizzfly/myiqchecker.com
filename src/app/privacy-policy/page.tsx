@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "How MyIQChecker collects, uses, stores and protects account, test and payment data, where it is stored, how long it is kept and your rights.",
-  alternates: { canonical: "/privacy" },
+  alternates: { canonical: "/privacy-policy" },
 };
 
 export default function Page() {

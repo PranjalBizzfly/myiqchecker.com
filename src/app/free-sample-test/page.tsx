@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero eyebrow="Free sample test" title="Try a picture-based question" intro="Warm up with three practice items below, then take the real free trial: 20 questions, 20 minutes, no card." crumbs={[{ label: "Free sample test" }]} topic="sequence"  />
+      <PageHero eyebrow="Try a picture-based question" title="Free Sample Test" intro="Warm up with three practice items below, then take the real free trial: 20 questions, 20 minutes, no card." crumbs={[{ label: "Free Sample Test" }]} topic="sequence"  />
       <Container className="grid gap-12 py-16 lg:grid-cols-[1.3fr_1fr]">
         <SampleQuestions />
         <aside className="space-y-6">

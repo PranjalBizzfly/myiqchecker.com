@@ -227,6 +227,12 @@ footer li a:hover, footer li a:focus-visible, .tm-link:hover, .tm-link:focus-vis
 .intro-reveal.is-in > .intro-headline { filter: none; }
 .intro-kicker .tm-u { animation-duration: 0.7s; }
 
+/* AnimationGate pauses everything in off-screen sections (premium-3d.css). One-shot text reveals
+   must still finish, or text scrolled past mid-reveal would stay frozen at opacity 0. */
+[data-offscreen] .tm[data-tm-in] .tm-u,
+[data-offscreen] [data-tm-auto][data-tm-in],
+[data-offscreen] .tm-block[data-tm-in] { animation-play-state: running !important; }
+
 /* ───────────────────────── Reduced motion and print ───────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .tm[data-tm-tilt] { transform: none !important; }

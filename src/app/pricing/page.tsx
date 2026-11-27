@@ -32,7 +32,7 @@ const ROWS: [string, boolean, boolean][] = [
 export default function Page() {
   return (
     <>
-      <PageHero eyebrow="Pricing" title="Pay for the tests you take" intro="No subscriptions for individuals. Organizations buy a pool. Top up whenever you like. Currency is detected from your country." crumbs={[{ label: "Pricing" }]} topic="coins" />
+      <PageHero eyebrow="Pay for the tests you take" title="Pricing" intro="No subscriptions for individuals. Organizations buy a pool. Top up whenever you like. Currency is detected from your country." crumbs={[{ label: "Pricing" }]} topic="coins" />
       <Container className="py-16">
         <div className="grid gap-6 lg:grid-cols-3">
           <TiltCard className="h-full rounded-3xl" max={5}><div className="h-full rounded-3xl border border-line bg-surface p-7">

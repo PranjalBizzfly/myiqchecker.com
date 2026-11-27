@@ -6,7 +6,7 @@ import { PageDirectory, type DirGroup } from "@/components/page-directory";
 import { CORP_GROUPS } from "@/content/corp";
 
 export const metadata: Metadata = {
-  title: "Explore all pages — every page on MyIQChecker",
+  title: "Site Map",
   description:
     "Browse every MyIQChecker page: platform features, individual and organization testing, credits, API, results, IQ explainers, guides, help and policies.",
   alternates: { canonical: "/site-map" },
@@ -32,9 +32,9 @@ export default function Page() {
     <>
       <PageHero
         eyebrow="Directory"
-        title="Every Page, In One Place"
-        intro={`${total} pages across ${groups.length} sections. Filter by section, or type to find a page by name.`}
-        crumbs={[{ label: "Explore All Pages" }]}
+        title="Site Map"
+        intro={`Every page, in one place: ${total} pages across ${groups.length} sections. Filter by section, or type to find a page by name.`}
+        crumbs={[{ label: "Site Map" }]}
         topic="network"
       />
       <Container className="py-14">

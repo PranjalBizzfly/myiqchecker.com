@@ -5,14 +5,14 @@ export const metadata: Metadata = {
   title: "Terms of Service",
   description:
     "MyIQChecker Terms of Service: eligibility, accounts, honest use, credits, intellectual property, acceptable use, liability and governing law.",
-  alternates: { canonical: "/terms" },
+  alternates: { canonical: "/terms-of-service" },
 };
 
 export default function Page() {
   return (
     <PolicyPage
-      crumb="Terms of Service"
-      title="Terms of Service"
+      crumb="Terms Of Service"
+      title="Terms Of Service"
       intro="The rules for using MyIQChecker. By using the service you accept these terms."
       sections={[
         { h: "Eligibility", items: ["You must be at least 13, or the digital-consent age where you live, to take the test.", "Under-18s need parental consent."] },
@@ -40,8 +40,8 @@ export default function Page() {
         { href: "/legal/credits-and-account-terms", label: "Summary: credits and account terms", text: "How credits and accounts work." },
         { href: "/legal/childrens-privacy-and-age", label: "Summary: children's privacy and age", text: "Age limits and parental consent." },
         { href: "/legal/chargebacks-and-disputes", label: "Summary: chargebacks and disputes", text: "Disputing a charge and what follows." },
-        { href: "/privacy", label: "Privacy Policy", text: "How your data is collected, stored and protected." },
-        { href: "/refund", label: "Refund Policy", text: "When credits can be refunded." },
+        { href: "/privacy-policy", label: "Privacy Policy", text: "How your data is collected, stored and protected." },
+        { href: "/refund-policy", label: "Refund Policy", text: "When credits can be refunded." },
       ]}
     />
   );

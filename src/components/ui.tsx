@@ -154,7 +154,8 @@ export function FaqList({ faqs, withSchema = true }: { faqs: { q: string; a: str
   return (
     <div className="divide-y divide-line rounded-2xl border border-line bg-surface">
       {faqs.map((f) => (
-        <details key={f.q} className="faq-item group p-5">
+        // A shared `name` makes the list an exclusive accordion: opening one question closes the other.
+        <details key={f.q} name="faq" className="faq-item group p-5">
           <summary className="flex cursor-pointer items-start justify-between gap-4 font-semibold">
             <span>{f.q}</span>
             <span className="faq-icon mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-line text-brand-fg" aria-hidden>

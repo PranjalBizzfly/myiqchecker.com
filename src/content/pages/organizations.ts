@@ -385,7 +385,7 @@ export const pages: ContentPage[] = [
     related: [
       "/organizations/no-show-credit-returns",
       "/organizations/org-to-org-transfers",
-      "/refund"
+      "/refund-policy"
     ],
     cta: "organization",
     sourceNote: "/for-organizations, /privacy and /refund on myiqchecker.com"
@@ -1089,7 +1089,7 @@ export const pages: ContentPage[] = [
     related: [
       "/organizations/credit-pools",
       "/organizations/owner-role",
-      "/refund"
+      "/refund-policy"
     ],
     cta: "organization",
     sourceNote: "/for-organizations, /privacy and /refund on myiqchecker.com"
@@ -1438,7 +1438,7 @@ export const pages: ContentPage[] = [
     related: [
       "/organizations/credit-pools",
       "/organizations/tracking-candidate-completion",
-      "/refund"
+      "/refund-policy"
     ],
     cta: "organization",
     sourceNote: "/for-organizations, /privacy and /refund on myiqchecker.com"
@@ -1877,7 +1877,7 @@ export const pages: ContentPage[] = [
     related: [
       "/for-organizations",
       "/organizations/candidate-privacy",
-      "/terms"
+      "/terms-of-service"
     ],
     cta: "organization",
     sourceNote: "/for-organizations, /privacy and /refund on myiqchecker.com and /terms"
@@ -2048,12 +2048,12 @@ export const pages: ContentPage[] = [
       }
     ],
     related: [
-      "/privacy",
+      "/privacy-policy",
       "/organizations/external-cohort-viewers",
       "/organizations/security-for-organizations"
     ],
     cta: "learn",
-    sourceNote: "/privacy and /for-organizations on myiqchecker.com"
+    sourceNote: "/privacy-policy and /for-organizations on myiqchecker.com"
   },
   {
     slug: "multi-currency-billing",
@@ -2135,7 +2135,7 @@ export const pages: ContentPage[] = [
     related: [
       "/pricing",
       "/organizations/credit-pools",
-      "/refund"
+      "/refund-policy"
     ],
     cta: "organization",
     sourceNote: "/for-organizations, /privacy and /refund on myiqchecker.com and /contact"
@@ -2534,7 +2534,7 @@ export const pages: ContentPage[] = [
       }
     ],
     related: [
-      "/privacy",
+      "/privacy-policy",
       "/organizations/audit-log",
       "/organizations/candidate-privacy",
       "/organizations/enterprise"

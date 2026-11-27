@@ -11,10 +11,11 @@ import { writeFileSync, mkdirSync } from "node:fs";
 
 const BASE = process.env.BASE ?? "http://localhost:3000";
 const CONCURRENCY = Number(process.env.QA_CONCURRENCY ?? 4);
-const KEY = ["/", "/pricing", "/about", "/privacy", "/faq", "/learn", "/learn/what-is-iq"];
+const KEY = ["/", "/pricing", "/about", "/privacy-policy", "/faq", "/learn", "/learn/what-is-iq"];
 
 const xml = await (await fetch(BASE + "/sitemap.xml")).text();
-const routes = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+const only = process.env.QA_ROUTES?.split(",").filter(Boolean); // e.g. QA_ROUTES=/,/pricing
+const routes = only ?? [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
 const browser: Browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 
 type Row = { path: string; width: number; theme: string; problems: string[] };
@@ -51,8 +52,10 @@ async function check(path: string, width: number, theme: "dark" | "light", reduc
 
     // Scroll through slowly so every reveal can fire
     await page.evaluate(async () => {
-      for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 70)); }
-      window.scrollTo(0, document.body.scrollHeight);
+      // behavior "instant": the site uses scroll-behavior:smooth, which would make big jumps skip
+      // elements between frames (they reveal later, when actually scrolled to)
+      for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 90)); }
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
     });
     await page.waitForTimeout(1600);
     const after = await page.evaluate(async () => {
@@ -64,7 +67,9 @@ async function check(path: string, width: number, theme: "dark" | "light", reduc
         .map((el) => el.tagName + ":" + (el.textContent ?? "").trim().slice(0, 40));
       return { fams: fams.join("|"), hidden, overflow: document.documentElement.scrollWidth - window.innerWidth, tmOn: document.documentElement.classList.contains("tm-on") };
     });
-    for (const f of ["Space Grotesk", "Inter", "JetBrains Mono"]) if (!after.fams.includes(f)) problems.push(`font not loaded: ${f}`);
+    // JetBrains Mono only downloads on pages that set text in mono, so it is required only there
+    const usesMono = await page.evaluate(() => !!document.querySelector(".font-mono, .tm-num"));
+    for (const f of ["Space Grotesk", "Inter", ...(usesMono ? ["JetBrains Mono"] : [])]) if (!after.fams.includes(f)) problems.push(`font not loaded: ${f}`);
     if (after.hidden.length) problems.push(`${after.hidden.length} text blocks still hidden: ${after.hidden.slice(0, 3).join(" ; ")}`);
     if (after.overflow > 1) problems.push(`horizontal overflow ${after.overflow}px`);
     if (!after.tmOn) problems.push("TextMotion did not start");

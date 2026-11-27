@@ -28,7 +28,7 @@ export const SECTIONS: Record<SectionKey, SectionInfo> = {
   platform: {
     key: "platform",
     label: "Platform",
-    title: "The MyIQChecker platform",
+    title: "Platform",
     description:
       "How the assessment is built: picture-based questions, standardized scoring, the 10-page report and the privacy rules behind it.",
     metaDescription:
@@ -42,8 +42,8 @@ export const SECTIONS: Record<SectionKey, SectionInfo> = {
   },
   individuals: {
     key: "individuals",
-    label: "For individuals",
-    title: "IQ testing for individuals",
+    label: "Individuals",
+    title: "Individuals",
     description:
       "Start free, unlock your full report when you are ready, and come back for a fresh data point whenever you like.",
     metaDescription:
@@ -57,8 +57,8 @@ export const SECTIONS: Record<SectionKey, SectionInfo> = {
   },
   organizations: {
     key: "organizations",
-    label: "For organizations",
-    title: "IQ assessment for organizations",
+    label: "Organizations",
+    title: "Organizations",
     description:
       "Credit pools, bulk invites, branded reports, team roles and an audit trail for HR teams, recruiters and educators.",
     metaDescription:
@@ -73,7 +73,7 @@ export const SECTIONS: Record<SectionKey, SectionInfo> = {
   credits: {
     key: "credits",
     label: "Credits",
-    title: "How MyIQChecker credits work",
+    title: "Credits",
     description:
       "One test attempt uses one credit. Here is how credits are bought, shared, transferred, reserved and returned.",
     metaDescription:
@@ -87,8 +87,8 @@ export const SECTIONS: Record<SectionKey, SectionInfo> = {
   },
   "api-integrations": {
     key: "api-integrations",
-    label: "API & integrations",
-    title: "API and webhooks",
+    label: "API Integrations",
+    title: "API Integrations",
     description:
       "What MyIQChecker's REST API and webhooks are for, what events exist, and how to request technical access.",
     metaDescription:
@@ -102,8 +102,8 @@ export const SECTIONS: Record<SectionKey, SectionInfo> = {
   },
   results: {
     key: "results",
-    label: "Results & reports",
-    title: "Results, reports and progress",
+    label: "Results",
+    title: "Results",
     description:
       "Read your composite IQ, percentile, bell-curve position and sub-skill bands, and track how attempts change over time.",
     metaDescription:
@@ -117,8 +117,8 @@ export const SECTIONS: Record<SectionKey, SectionInfo> = {
   },
   learn: {
     key: "learn",
-    label: "Learn about IQ",
-    title: "Learn about IQ and intelligence testing",
+    label: "Learn",
+    title: "Learn",
     description:
       "Plain-language explainers on how intelligence is measured, what scores mean and where the limits are.",
     metaDescription:
@@ -132,8 +132,8 @@ export const SECTIONS: Record<SectionKey, SectionInfo> = {
   },
   "cognitive-skills": {
     key: "cognitive-skills",
-    label: "Cognitive skills",
-    title: "Cognitive skills explained",
+    label: "Cognitive Skills",
+    title: "Cognitive Skills",
     description:
       "The reasoning abilities that picture-based tests sample, and the wider family of cognitive skills researchers study.",
     metaDescription:
@@ -148,7 +148,7 @@ export const SECTIONS: Record<SectionKey, SectionInfo> = {
   guides: {
     key: "guides",
     label: "Guides",
-    title: "Practical guides",
+    title: "Guides",
     description:
       "Preparing for a test, reading results responsibly, and running fair assessments in hiring and education.",
     metaDescription:
@@ -162,8 +162,8 @@ export const SECTIONS: Record<SectionKey, SectionInfo> = {
   },
   help: {
     key: "help",
-    label: "Help centre",
-    title: "Help centre",
+    label: "Help",
+    title: "Help",
     description: "Answers to common questions about tests, accounts, credits, reports and billing.",
     metaDescription:
       "MyIQChecker help centre: answers on the free trial, retakes, credits, refunds, organization roles, report sharing, currencies and data privacy.",
@@ -177,7 +177,7 @@ export const SECTIONS: Record<SectionKey, SectionInfo> = {
   legal: {
     key: "legal",
     label: "Legal",
-    title: "Legal and policy summaries",
+    title: "Legal",
     description:
       "Readable summaries of MyIQChecker's policies. The full Privacy Policy, Terms and Refund Policy always take precedence.",
     metaDescription:
@@ -192,7 +192,7 @@ export const SECTIONS: Record<SectionKey, SectionInfo> = {
   compare: {
     key: "compare",
     label: "Compare",
-    title: "Compare IQ test formats",
+    title: "Compare",
     description: "How MyIQChecker's format differs from classic and quick web IQ tests.",
     metaDescription:
       "Compare MyIQChecker with classic IQ tests and quick web quizzes: format, language independence, reports, pricing model and organization features.",

@@ -28,7 +28,7 @@ const WONT = [
 export default function Page() {
   return (
     <>
-      <PageHero eyebrow="About" title="A real number without the theatre" intro="MyIQChecker is an image-based IQ assessment that's fair across languages, quick to take, and backed by a report worth reading." crumbs={[{ label: "About" }]} topic="matrix"  />
+      <PageHero eyebrow="A real number without the theatre" title="About" intro="MyIQChecker is an image-based IQ assessment that's fair across languages, quick to take, and backed by a report worth reading." crumbs={[{ label: "About" }]} topic="matrix"  />
       <Container className="grid gap-12 py-16 lg:grid-cols-[1.4fr_1fr]">
         <section>
           <h2 className="text-3xl font-bold">Our principles</h2>

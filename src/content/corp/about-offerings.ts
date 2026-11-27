@@ -59,12 +59,12 @@ export const pages: CorpPage[] = [
       { q: "Is MyIQChecker a clinical assessment?", a: "No. Reports are informational. IQ does not measure creativity, social skills, motivation or domain knowledge, and the site says so plainly." },
       { q: "Who can I contact about the company?", a: "General questions go to hello@myiqchecker.com. Press, partnership and organizational enquiries can also start there or through the contact page." }
     ],
-    related: ["/about", "/about/mission-vision", "/about/values", "/science", "/how-it-works"],
+    related: ["/about", "/about/mission-and-vision", "/about/values", "/science", "/how-it-works"],
     cta: "learn",
     sourceNote: "myiqchecker.com /about and /science pages"
   },
   {
-    path: "/about/mission-vision",
+    path: "/about/mission-and-vision",
     navLabel: "Mission & Vision",
     title: "Our mission and vision",
     metaTitle: "Mission and Vision | Fair, Transparent IQ Testing",
@@ -125,13 +125,13 @@ export const pages: CorpPage[] = [
       { q: "Does MyIQChecker claim to measure intelligence completely?", a: "No. IQ is one signal. It does not measure creativity, social skills, motivation or domain knowledge." },
       { q: "Where can I read the scoring method?", a: "The full formula and the quality targets are published on the Science page." }
     ],
-    related: ["/about/our-story", "/about/values", "/science", "/privacy", "/about"],
+    related: ["/about/our-story", "/about/values", "/science", "/privacy-policy", "/about"],
     cta: "learn",
     sourceNote: "myiqchecker.com /about and /science pages"
   },
   {
     path: "/about/values",
-    navLabel: "Our Values",
+    navLabel: "Values",
     title: "The values behind MyIQChecker",
     metaTitle: "Our Values: Honesty, Transparency and Privacy",
     metaDescription: "The principles that guide MyIQChecker: honest standardized scoring, transparent math, privacy-first handling of results and fair pay-per-test pricing.",
@@ -187,7 +187,7 @@ export const pages: CorpPage[] = [
       { q: "Can I get a refund?", a: "Unused individual credits are refundable within 30 days. Billing questions go to billing@myiqchecker.com." },
       { q: "Who sees my results?", a: "You do. If an organization invited you, that organization also sees your score and report. Results are never sold." }
     ],
-    related: ["/about/mission-vision", "/science", "/privacy", "/pricing", "/terms"],
+    related: ["/about/mission-and-vision", "/science", "/privacy-policy", "/pricing", "/terms-of-service"],
     cta: "individual",
     sourceNote: "myiqchecker.com /about page"
   },
@@ -260,7 +260,7 @@ export const pages: CorpPage[] = [
   },
   {
     path: "/about/team",
-    navLabel: "Our Team",
+    navLabel: "Team",
     title: "The team behind MyIQChecker",
     metaTitle: "Our Team | The People Building MyIQChecker",
     metaDescription: "The kinds of work behind MyIQChecker: item design, scoring, engineering, privacy and support, plus how to reach the team and what is published next.",
@@ -382,12 +382,12 @@ export const pages: CorpPage[] = [
       { q: "Can my organization choose where data is stored?", a: "Data is stored in the EU (Frankfurt) or India (Mumbai). Contact sales@myiqchecker.com to discuss residency needs." },
       { q: "Is there a physical office I can visit?", a: "Office addresses are not published at present. Please reach us by email or the contact page." }
     ],
-    related: ["/contact", "/privacy", "/pricing", "/help", "/about"],
+    related: ["/contact", "/privacy-policy", "/pricing", "/help", "/about"],
     cta: "individual",
     sourceNote: "myiqchecker.com /about page and site configuration"
   },
   {
-    path: "/about/awards",
+    path: "/about/awards-and-recognition",
     navLabel: "Awards & Recognition",
     title: "Awards and recognition",
     metaTitle: "Awards and Recognition | MyIQChecker",

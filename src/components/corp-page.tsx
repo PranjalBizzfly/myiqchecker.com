@@ -47,14 +47,15 @@ function CorpHubView({ hub }: { hub: HubKey }) {
   const count = groups.reduce((n, g) => n + g.pages.length, 0);
   return (
     <>
-      <PageHero eyebrow={`${count} pages`} title={h.title} intro={h.intro} crumbs={[{ label: h.label }]} topic="network" />
+      <PageHero eyebrow={`${count} pages`} title={h.label} intro={h.intro} crumbs={[{ label: h.label }]} topic="network" />
       <Container className="py-14">
         {groups.map((g) => (
           <section key={g.key} className="mb-14 last:mb-0">
             {groups.length > 1 && <h2 className="mb-6 text-2xl font-bold sm:text-3xl">{g.label}</h2>}
+            {/* group labels here are headings, not links, so they keep their descriptive names */}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {g.pages.map((p) => (
-                <LinkCard key={p.path} href={p.path} title={p.title} text={p.intro} />
+                <LinkCard key={p.path} href={p.path} title={p.navLabel} text={p.intro} />
               ))}
             </div>
           </section>

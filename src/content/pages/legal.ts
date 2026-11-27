@@ -79,7 +79,7 @@ export const pages: ContentPage[] = [
         "a": "The 5-year period describes the service's retention. The organization that invited you receives your score and report, and how long it keeps its own copy is a matter for that organization. Ask it directly."
       },
     ],
-    related: ["/privacy", "/legal/your-data-rights", "/help/how-my-data-is-used"],
+    related: ["/privacy-policy", "/legal/your-data-rights", "/help/how-my-data-is-used"],
     cta: "learn",
     sourceNote: "Summary of live /privacy",
   },
@@ -164,7 +164,7 @@ export const pages: ContentPage[] = [
         "a": "No. Your rights depend on where you live and on the full Privacy Policy. This page explains how to raise a request and what the site commits to; it does not restate legal rights the live site does not spell out."
       },
     ],
-    related: ["/privacy", "/legal/data-retention", "/legal/data-location-and-security"],
+    related: ["/privacy-policy", "/legal/data-retention", "/legal/data-location-and-security"],
     cta: "learn",
     sourceNote: "Summary of live /privacy and /contact",
   },
@@ -242,7 +242,7 @@ export const pages: ContentPage[] = [
         "a": "Email privacy@myiqchecker.com with the account email and explain the situation. The site does not publish a specific process, so the team will need to advise."
       },
     ],
-    related: ["/terms", "/privacy", "/help/creating-an-account"],
+    related: ["/terms-of-service", "/privacy-policy", "/help/creating-an-account"],
     cta: "learn",
     sourceNote: "Summary of live /terms and /privacy",
   },
@@ -326,7 +326,7 @@ export const pages: ContentPage[] = [
         "a": "The live site does not describe consequences. See the full Terms at /terms or email legal@myiqchecker.com."
       },
     ],
-    related: ["/terms", "/help/tab-switching-and-idle-tracking", "/help/one-attempt-per-device"],
+    related: ["/terms-of-service", "/help/tab-switching-and-idle-tracking", "/help/one-attempt-per-device"],
     cta: "learn",
     sourceNote: "Summary of live /terms and /how-it-works",
   },
@@ -402,7 +402,7 @@ export const pages: ContentPage[] = [
         "a": "The site gives 14 days' notice for material changes to the Privacy Policy. It does not state a notice period for the Terms in the sources reviewed; check /terms or ask legal@myiqchecker.com."
       },
     ],
-    related: ["/terms", "/refund", "/legal/chargebacks-and-disputes", "/help/refunds"],
+    related: ["/terms-of-service", "/refund-policy", "/legal/chargebacks-and-disputes", "/help/refunds"],
     cta: "individual",
     sourceNote: "Summary of live /terms, /refund and /for-organizations",
   },
@@ -481,7 +481,7 @@ export const pages: ContentPage[] = [
         "a": "No. A failed test or platform issue restores the credit automatically. If it has not, email support@myiqchecker.com before contacting your bank."
       },
     ],
-    related: ["/refund", "/help/billing-questions", "/help/refunds", "/legal/credits-and-account-terms"],
+    related: ["/refund-policy", "/help/billing-questions", "/help/refunds", "/legal/credits-and-account-terms"],
     cta: "learn",
     sourceNote: "Summary of live /refund, /terms and /contact",
   },
@@ -572,7 +572,7 @@ export const pages: ContentPage[] = [
         "a": "Email security@myiqchecker.com for vulnerabilities and privacy@myiqchecker.com for questions about your personal data."
       },
     ],
-    related: ["/privacy", "/help/reporting-a-security-issue", "/legal/data-retention"],
+    related: ["/privacy-policy", "/help/reporting-a-security-issue", "/legal/data-retention"],
     cta: "learn",
     sourceNote: "Summary of live /privacy",
   },

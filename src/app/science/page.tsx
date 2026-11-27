@@ -18,7 +18,7 @@ iq          = round(clamp(iqRaw, 40, 200))`;
 export default function Page() {
   return (
     <>
-      <PageHero eyebrow="Science" title="The science behind every score" intro="How items are chosen, the quality targets the test is held to, and the exact formula that turns your answers into a score." crumbs={[{ label: "Science" }]} topic="validity"  />
+      <PageHero eyebrow="The science behind every score" title="Science" intro="How items are chosen, the quality targets the test is held to, and the exact formula that turns your answers into a score." crumbs={[{ label: "Science" }]} topic="validity"  />
       <Container className="max-w-4xl py-16">
         <div className="space-y-14">
           <section>

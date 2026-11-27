@@ -537,7 +537,7 @@ export const pages: CorpPage[] = [
       { q: "Are any individual results in research reports?", a: "No. Only anonymized aggregate data is used." },
       { q: "When will the next report be published?", a: "Reports are published as they become available; we do not announce dates in advance." }
     ],
-    related: ["/science", "/sample-report", "/whitepapers", "/privacy", "/how-it-works"],
+    related: ["/science", "/sample-report", "/whitepapers", "/privacy-policy", "/how-it-works"],
     cta: "learn",
     sourceNote: "myiqchecker.com /science, /sample-report and /privacy"
   },
@@ -605,7 +605,7 @@ export const pages: CorpPage[] = [
       { q: "Are whitepapers peer reviewed?", a: "No, unless a document says otherwise. They explain our method and cite sources where relevant." },
       { q: "Can I get security documentation?", a: "Email security@myiqchecker.com with your request." }
     ],
-    related: ["/reports", "/science", "/for-organizations", "/privacy", "/contact"],
+    related: ["/reports", "/science", "/for-organizations", "/privacy-policy", "/contact"],
     cta: "organization",
     sourceNote: "myiqchecker.com /science, /for-organizations and /privacy"
   },

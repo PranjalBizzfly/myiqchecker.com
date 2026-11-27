@@ -57,9 +57,9 @@ export function ContentPageView({ entry }: { entry: Entry }) {
               <Info className="mt-0.5 size-5 shrink-0 text-brand-fg" aria-hidden />
               <p>
                 This is a plain-language summary. The full{" "}
-                <Link className="font-semibold underline" href="/privacy">Privacy Policy</Link>,{" "}
-                <Link className="font-semibold underline" href="/terms">Terms of Service</Link> and{" "}
-                <Link className="font-semibold underline" href="/refund">Refund Policy</Link> always take precedence.
+                <Link className="font-semibold underline" href="/privacy-policy">Privacy Policy</Link>,{" "}
+                <Link className="font-semibold underline" href="/terms-of-service">Terms of Service</Link> and{" "}
+                <Link className="font-semibold underline" href="/refund-policy">Refund Policy</Link> always take precedence.
               </p>
             </div>
           )}

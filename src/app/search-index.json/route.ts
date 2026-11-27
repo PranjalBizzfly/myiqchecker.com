@@ -1,36 +1,17 @@
-import { ENTRIES } from "@/content";
+import { ENTRIES, STATIC_ROUTES } from "@/content";
 import { SECTIONS } from "@/content/sections";
-import { CORP_GROUPS } from "@/content/corp";
+import { CORP_GROUPS, CORP_HUBS } from "@/content/corp";
 
 export const dynamic = "force-static";
 
-const ROOT_PAGES = [
-  ["Home", "/"],
-  ["Pricing", "/pricing"],
-  ["How it works", "/how-it-works"],
-  ["Free sample test", "/free-sample-test"],
-  ["Sample report", "/sample-report"],
-  ["The science", "/science"],
-  ["For individuals", "/for-individuals"],
-  ["For organizations", "/for-organizations"],
-  ["FAQ", "/faq"],
-  ["About", "/about"],
-  ["Contact", "/contact"],
-  ["Privacy", "/privacy"],
-  ["Terms", "/terms"],
-  ["Refund policy", "/refund"],
-  ["Site map", "/site-map"],
-] as const;
-
-/** Small title/path list the header search loads on first open. */
+/** Small title/path list the header search loads on first open. Titles are each page's one name. */
 export function GET() {
   const pages = [
-    ...ROOT_PAGES.map(([title, path]) => ({ title, path, group: "Pages" })),
+    ...STATIC_ROUTES.map(({ title, path }) => ({ title, path, group: "Pages" })),
     ...Object.entries(SECTIONS).map(([key, s]) => ({ title: s.label, path: `/${key}`, group: "Sections" })),
     ...ENTRIES.map((e) => ({ title: e.title, path: e.path, group: SECTIONS[e.section].label })),
-    ...CORP_GROUPS.flatMap((g) => g.pages.map((p) => ({ title: p.title, path: p.path, group: g.label }))),
-    { title: "Ecosystem", path: "/ecosystem", group: "Sections" },
-    { title: "Deals & Offers", path: "/deals", group: "Sections" },
+    ...CORP_GROUPS.flatMap((g) => g.pages.map((p) => ({ title: p.navLabel, path: p.path, group: g.label }))),
+    ...Object.entries(CORP_HUBS).map(([key, h]) => ({ title: h.label, path: `/${key}`, group: "Sections" })),
   ];
   return Response.json(pages);
 }

@@ -29,7 +29,7 @@ export default function Page() {
   const guides = sectionEntries("individuals").slice(0, 6);
   return (
     <>
-      <PageHero eyebrow="For individuals" title="Track your real IQ over time" intro="Start with the free 20-question trial. Unlock the full 10-page report when you want it, and come back any time for a fresh data point." crumbs={[{ label: "For individuals" }]} topic="compare" >
+      <PageHero eyebrow="Track your real IQ over time" title="For Individuals" intro="Start with the free 20-question trial. Unlock the full 10-page report when you want it, and come back any time for a fresh data point." crumbs={[{ label: "For Individuals" }]} topic="compare" >
         <Button href={SITE.app.start}>Take free test</Button>
         <Button href="/sample-report" variant="secondary">See sample report</Button>
       </PageHero>

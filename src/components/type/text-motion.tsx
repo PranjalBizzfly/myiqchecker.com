@@ -34,7 +34,7 @@ const AUTO_SELECTOR = [
 ].join(",");
 
 // Regions that already run their own motion, are interactive, or must never be delayed
-const SKIP = ".tm, .tm-block, .tm-scroll, [data-tm-skip], nav, details, .p3-flip, svg, [aria-hidden='true'], [role='dialog'], form, .intro-root, [data-reveal] [data-reveal]";
+const SKIP = ".tm, .tilt-card, .tm-block, .tm-scroll, [data-tm-skip], nav, details, .p3-flip, svg, [aria-hidden='true'], [role='dialog'], form, .intro-root, [data-reveal] [data-reveal]";
 
 const MAX_AUTO = 600;
 
@@ -62,7 +62,8 @@ export function TextMotion() {
           io.unobserve(e.target);
         }
       },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.05 },
+      // No inset: text at the very bottom of the page (footer legal line) must still be able to reveal
+      { rootMargin: "0px", threshold: 0 },
     );
 
     // 1. Explicit view-triggered components: reveal on-screen ones now (same frame), observe the rest

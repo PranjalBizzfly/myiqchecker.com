@@ -451,7 +451,7 @@ export const pages: ContentPage[] = [
         "a": "The audit log and activity feed record organization activity, so Owners and Staff working with candidates can review what happened to each invite. Only Owners have billing access, so questions about money, rather than credits, should go through them."
       },
     ],
-    related: ["/for-organizations", "/help/organization-roles", "/refund", "/help/sending-credits-to-another-organization"],
+    related: ["/for-organizations", "/help/organization-roles", "/refund-policy", "/help/sending-credits-to-another-organization"],
     cta: "organization",
     sourceNote: "Live /for-organizations and /refund",
   },
@@ -621,7 +621,7 @@ export const pages: ContentPage[] = [
         "a": "Organization pool credits never expire, so credits received from another organization stay available until used. They can be split across roles, teams or campaigns like any other pool credits, and reservations for candidates still return after 8 days if the test is not taken."
       },
     ],
-    related: ["/help/organization-roles", "/refund", "/for-organizations"],
+    related: ["/help/organization-roles", "/refund-policy", "/for-organizations"],
     cta: "organization",
     sourceNote: "Live /for-organizations and /refund",
   },
@@ -697,7 +697,7 @@ export const pages: ContentPage[] = [
         "a": "Material changes to the Privacy Policy come with 14 days' notice. The full policy at /privacy is the binding document. Plain-language summaries in the legal section of this site help explain it, but the policy itself prevails."
       },
     ],
-    related: ["/privacy", "/legal/data-retention", "/legal/your-data-rights", "/legal/data-location-and-security"],
+    related: ["/privacy-policy", "/legal/data-retention", "/legal/your-data-rights", "/legal/data-location-and-security"],
     cta: "learn",
     sourceNote: "Live /privacy",
   },
@@ -935,7 +935,7 @@ export const pages: ContentPage[] = [
         "a": "A credit you have transferred is no longer in your account. The live site does not describe refunds of transferred credits. Email billing@myiqchecker.com with both email addresses and the purchase date for a definite answer."
       },
     ],
-    related: ["/refund", "/help/billing-questions", "/legal/chargebacks-and-disputes", "/help/test-interrupted"],
+    related: ["/refund-policy", "/help/billing-questions", "/legal/chargebacks-and-disputes", "/help/test-interrupted"],
     cta: "individual",
     sourceNote: "Live /refund and /pricing",
   },
@@ -1600,7 +1600,7 @@ export const pages: ContentPage[] = [
         "a": "Do not click links or enter your password. Forward the email to security@myiqchecker.com and, if you think your account may be affected, email support@myiqchecker.com from your account address."
       },
     ],
-    related: ["/legal/data-location-and-security", "/help/contacting-support", "/privacy"],
+    related: ["/legal/data-location-and-security", "/help/contacting-support", "/privacy-policy"],
     cta: "learn",
     sourceNote: "Live /contact and /privacy",
   },

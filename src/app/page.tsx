@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import {
   ArrowRight,
   Building2,
+  CheckCircle2,
   Clock,
   Coins,
   FileText,
@@ -157,27 +158,59 @@ export default function Home() {
 
       {/* ───────── Two journeys ───────── */}
       <section className="py-20">
-        <Container className="grid gap-6 md:grid-cols-2">
+        <Container>
+          <ScrollReveal className="mb-10 max-w-2xl">
+            <Eyebrow>Two ways to start</Eyebrow>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Built for one person, or a whole team</h2>
+            <p className="mt-4 leading-7 text-ink-2">The same picture-based test and 10-page report, with the tools each journey needs.</p>
+          </ScrollReveal>
+          <div className="grid gap-6 md:grid-cols-2">
           {[
-            { icon: User, title: "For individuals", text: "Take the free trial, unlock your 10-page report, and come back for a fresh data point whenever you like.", href: "/for-individuals", cta: "Explore personal testing" },
-            { icon: Building2, title: "For organizations", text: "Pool credits, invite candidates in bulk and get branded reports with consistent, language-neutral scores.", href: "/for-organizations", cta: "Explore team assessment" },
+            {
+              icon: User, tag: "Personal", title: "For individuals",
+              text: "Take the free trial, unlock your 10-page report, and come back for a fresh data point whenever you like.",
+              points: ["Free 20-question trial, no card needed", "Pay per test: no subscription", "Fresh questions on every retake"],
+              href: "/for-individuals", cta: "Explore personal testing",
+            },
+            {
+              icon: Building2, tag: "Teams", title: "For organizations",
+              text: "Pool credits, invite candidates in bulk and get branded reports with consistent, language-neutral scores.",
+              points: ["Shared credit pools that never expire", "CSV bulk invites and magic links", "Branded reports and an audit log"],
+              href: "/for-organizations", cta: "Explore team assessment",
+            },
           ].map((j, i) => (
             <ScrollReveal key={j.href} delay={i * 120}>
               <TiltCard className="h-full rounded-3xl">
-                <Link href={j.href} className="group block h-full rounded-3xl border border-line bg-surface p-8 transition hover:border-brand/40">
-                  <div className="-mx-8 -mt-8 mb-6 overflow-hidden rounded-t-3xl border-b border-line bg-[radial-gradient(circle_at_50%_60%,var(--brand-soft),transparent_70%)]">
+                <Link href={j.href} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface transition hover:border-brand/40">
+                  <div className="border-b border-line bg-[radial-gradient(circle_at_50%_60%,var(--brand-soft),transparent_70%)]">
                     <JourneyScene kind={i === 0 ? "individual" : "organization"} />
                   </div>
-                  <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted"><j.icon className="size-4 text-brand-fg" aria-hidden /> {i === 0 ? "Personal" : "Teams"}</span>
-                  <h2 className="mt-2 text-2xl font-bold">{j.title}</h2>
-                  <p className="mt-2 leading-7 text-ink-2">{j.text}</p>
-                  <span className="mt-6 inline-flex items-center gap-1 font-semibold text-brand-fg">
-                    {j.cta} <ArrowRight className="size-4 transition group-hover:translate-x-1" />
-                  </span>
+                  <div className="flex flex-1 flex-col p-8">
+                    <span className="inline-flex w-fit items-center gap-2 rounded-full border border-brand/25 bg-brand/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand-fg">
+                      <j.icon className="size-3.5" aria-hidden /> {j.tag}
+                    </span>
+                    <h3 className="mt-4 text-2xl font-bold sm:text-3xl">{j.title}</h3>
+                    <p className="mt-3 leading-7 text-ink-2">{j.text}</p>
+                    <ul className="mt-6 grid gap-3 border-t border-line pt-6">
+                      {j.points.map((pt) => (
+                        <li key={pt} className="flex items-start gap-3 text-sm text-ink">
+                          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand-fg" aria-hidden />
+                          {pt}
+                        </li>
+                      ))}
+                    </ul>
+                    <span className="mt-auto inline-flex w-fit items-center gap-2 pt-8 font-semibold text-brand-fg">
+                      {j.cta}
+                      <span className="flex size-8 items-center justify-center rounded-full bg-brand/10 ring-1 ring-inset ring-brand/25 transition group-hover:translate-x-1 group-hover:bg-brand group-hover:text-white">
+                        <ArrowRight className="size-4" aria-hidden />
+                      </span>
+                    </span>
+                  </div>
                 </Link>
               </TiltCard>
             </ScrollReveal>
           ))}
+          </div>
         </Container>
       </section>
 

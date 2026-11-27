@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { Logo } from "./logo";
-import { sectionEntries } from "@/content";
+import { pageName, sectionEntries } from "@/content";
 import { SECTION_ORDER, SECTIONS } from "@/content/sections";
 import { CORP_GROUPS } from "@/content/corp";
 
@@ -11,36 +11,36 @@ const COLUMNS = [
   {
     title: "Product",
     links: [
-      ["How it works", "/how-it-works"],
-      ["Free sample test", "/free-sample-test"],
-      ["Sample report", "/sample-report"],
+      ["How It Works", "/how-it-works"],
+      ["Free Sample Test", "/free-sample-test"],
+      ["Sample Report", "/sample-report"],
       ["Pricing", "/pricing"],
-      ["The science", "/science"],
+      ["Science", "/science"],
       ["Platform", "/platform"],
     ],
   },
   {
     title: "Solutions",
     links: [
-      ["For individuals", "/for-individuals"],
-      ["Individual features", "/individuals"],
-      ["For organizations", "/for-organizations"],
-      ["Organization features", "/organizations"],
+      ["For Individuals", "/for-individuals"],
+      ["Individuals", "/individuals"],
+      ["For Organizations", "/for-organizations"],
+      ["Organizations", "/organizations"],
       ["Credits", "/credits"],
-      ["API & webhooks", "/api-integrations"],
-      ["Results & reports", "/results"],
-      ["Compare formats", "/compare"],
+      ["API Integrations", "/api-integrations"],
+      ["Results", "/results"],
+      ["Compare", "/compare"],
     ],
   },
   {
     title: "Resources",
     links: [
-      ["Learn about IQ", "/learn"],
-      ["Cognitive skills", "/cognitive-skills"],
+      ["Learn", "/learn"],
+      ["Cognitive Skills", "/cognitive-skills"],
       ["Guides", "/guides"],
-      ["Help centre", "/help"],
+      ["Help", "/help"],
       ["FAQ", "/faq"],
-      ["Site map", "/site-map"],
+      ["Site Map", "/site-map"],
     ],
   },
   {
@@ -48,33 +48,33 @@ const COLUMNS = [
     links: [
       ["About", "/about"],
       ["Contact", "/contact"],
-      ["Talk to sales", "/contact?topic=org"],
-      ["Privacy", "/privacy"],
-      ["Terms", "/terms"],
-      ["Refund policy", "/refund"],
-      ["Policy summaries", "/legal"],
+      ["Sales", "/contact/sales"],
+      ["Privacy Policy", "/privacy-policy"],
+      ["Terms Of Service", "/terms-of-service"],
+      ["Refund Policy", "/refund-policy"],
+      ["Legal", "/legal"],
     ],
   },
   {
     title: "Popular Guides",
     links: [
-      ["Prepare for a test", "/guides/how-to-prepare-for-an-online-iq-test"],
-      ["Pacing a 20-minute test", "/guides/pacing-a-20-minute-test"],
-      ["Handling hard questions", "/guides/handling-hard-questions"],
-      ["Reading your report", "/guides/reading-your-report-step-by-step"],
-      ["Deciding to retake", "/guides/deciding-whether-to-retake"],
-      ["Assessments in hiring", "/guides/using-cognitive-assessments-responsibly-in-hiring"],
+      ["How To Prepare For An Online IQ Test", "/guides/how-to-prepare-for-an-online-iq-test"],
+      ["Pacing A 20-Minute Test", "/guides/pacing-a-20-minute-test"],
+      ["Handling Hard Questions", "/guides/handling-hard-questions"],
+      ["Reading Your Report Step By Step", "/guides/reading-your-report-step-by-step"],
+      ["Deciding Whether To Retake", "/guides/deciding-whether-to-retake"],
+      ["Using Cognitive Assessments Responsibly In Hiring", "/guides/using-cognitive-assessments-responsibly-in-hiring"],
     ],
   },
   {
     title: "Skills & Credits",
     links: [
-      ["Pattern recognition", "/cognitive-skills/pattern-recognition"],
-      ["Abstract reasoning", "/cognitive-skills/abstract-reasoning"],
-      ["Working memory", "/cognitive-skills/working-memory"],
-      ["How credits work", "/credits/how-credits-work"],
-      ["Credits never expire", "/credits/credits-never-expire"],
-      ["Webhooks overview", "/api-integrations/webhooks-overview"],
+      ["Pattern Recognition", "/cognitive-skills/pattern-recognition"],
+      ["Abstract Reasoning", "/cognitive-skills/abstract-reasoning"],
+      ["Working Memory", "/cognitive-skills/working-memory"],
+      ["How Credits Work", "/credits/how-credits-work"],
+      ["Credits Never Expire", "/credits/credits-never-expire"],
+      ["Webhooks Overview", "/api-integrations/webhooks-overview"],
     ],
   },
 ] as const;
@@ -155,7 +155,7 @@ export function Footer() {
             {CORP_GROUPS.filter((g) => g.pages.length > 0).map((g) => (
               <div key={g.key}>
                 <h3 className="text-sm font-semibold text-white">
-                  <Link href={g.href} className="hover:underline">{g.label}</Link>
+                  <Link href={g.href} className="hover:underline">{pageName(g.href) ?? g.label}</Link>
                 </h3>
                 <ul className="mt-3 space-y-2 text-sm">
                   {g.pages.map((p) => (

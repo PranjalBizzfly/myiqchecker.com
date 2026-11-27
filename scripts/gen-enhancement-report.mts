@@ -55,9 +55,9 @@ const STATIC: [string, string, string][] = [
   ["/faq", "FAQ", "smooth accordion; calm layout"],
   ["/about", "About", "matrix hero visual; principles grid"],
   ["/contact", "Contact", "calm hero visual; validated email form"],
-  ["/privacy", "Privacy Policy", "calm shield visual; numbered policy layout"],
-  ["/terms", "Terms", "calm shield visual; numbered policy layout"],
-  ["/refund", "Refund Policy", "calm shield visual; numbered policy layout"],
+  ["/privacy-policy", "Privacy Policy", "calm shield visual; numbered policy layout"],
+  ["/terms-of-service", "Terms", "calm shield visual; numbered policy layout"],
+  ["/refund-policy", "Refund Policy", "calm shield visual; numbered policy layout"],
   ["/free-sample-test", "Free sample test", "sequence-rail hero; enhanced practice questions"],
   ["/site-map", "Site map", "midnight hero; link index"],
 ];

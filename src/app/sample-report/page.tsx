@@ -24,7 +24,7 @@ const SECTIONS = [
 export default function Page() {
   return (
     <>
-      <PageHero eyebrow="Sample report" title="What's inside your report" intro="After you unlock it, you get a 10-page, multi-section PDF that's yours to keep. Here's what each section covers." crumbs={[{ label: "Sample report" }]} topic="report" >
+      <PageHero eyebrow="What's inside your report" title="Sample Report" intro="After you unlock it, you get a 10-page, multi-section PDF that's yours to keep. Here's what each section covers." crumbs={[{ label: "Sample Report" }]} topic="report" >
         <Button href={SITE.app.start}>Take free test</Button>
         <Button href="/science" variant="secondary">Read the science</Button>
       </PageHero>

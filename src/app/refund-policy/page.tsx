@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Refund Policy",
   description:
     "MyIQChecker refunds: unused individual credits within 30 days, pro-rata organization pool refunds within 90 days, automatic credit restores and how to request one.",
-  alternates: { canonical: "/refund" },
+  alternates: { canonical: "/refund-policy" },
 };
 
 export default function Page() {
@@ -34,7 +34,7 @@ export default function Page() {
         { href: "/help/billing-questions", label: "Help: billing questions", text: "Charges, receipts and payment questions." },
         { href: "/legal/credits-and-account-terms", label: "Summary: credits and account terms", text: "How credits work under the Terms." },
         { href: "/legal/chargebacks-and-disputes", label: "Summary: chargebacks and disputes", text: "What to do before disputing a charge." },
-        { href: "/terms", label: "Terms of Service", text: "The full rules for using MyIQChecker." },
+        { href: "/terms-of-service", label: "Terms of Service", text: "The full rules for using MyIQChecker." },
         { href: "/contact", label: "Contact the team", text: "Billing, support and general addresses in one place." },
       ]}
     />

@@ -70,7 +70,7 @@ const HELP_TOPICS: { h: string; d: string; links: [string, string][] }[] = [
 export default function Page() {
   return (
     <>
-      <PageHero eyebrow="FAQ" title="Frequently asked questions" intro={`${MAIN_FAQ.length} questions answered. Can't find yours? We reply within one business day.`} crumbs={[{ label: "FAQ" }]} topic="logic" />
+      <PageHero eyebrow="Frequently asked questions" title="FAQ" intro={`${MAIN_FAQ.length} questions answered. Can't find yours? We reply within one business day.`} crumbs={[{ label: "FAQ" }]} topic="logic" />
       <Container className="max-w-3xl py-16">
         <FaqList faqs={MAIN_FAQ} />
         <section className="mt-16">

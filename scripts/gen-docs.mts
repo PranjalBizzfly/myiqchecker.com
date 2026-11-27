@@ -6,8 +6,8 @@ import { pathToFileURL } from "node:url";
 const STATIC: [string, string][] = [
   ["/", "Home"], ["/for-individuals", "For individuals"], ["/for-organizations", "For organizations"], ["/pricing", "Pricing"],
   ["/sample-report", "Sample report"], ["/science", "The science"], ["/how-it-works", "How it works"], ["/faq", "FAQ"],
-  ["/about", "About"], ["/contact", "Contact"], ["/privacy", "Privacy Policy"], ["/terms", "Terms of Service"],
-  ["/refund", "Refund Policy"], ["/free-sample-test", "Free sample test (interactive demo)"], ["/site-map", "HTML site map"],
+  ["/about", "About"], ["/contact", "Contact"], ["/privacy-policy", "Privacy Policy"], ["/terms-of-service", "Terms of Service"],
+  ["/refund-policy", "Refund Policy"], ["/free-sample-test", "Free sample test (interactive demo)"], ["/site-map", "HTML site map"],
 ];
 const ORDER = ["platform", "individuals", "organizations", "credits", "api-integrations", "results", "learn", "cognitive-skills", "guides", "help", "legal", "compare"];
 const dir = join(process.cwd(), "src/content/pages");

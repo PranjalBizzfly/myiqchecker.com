@@ -7,7 +7,7 @@ const FILE_SECTION: Record<string, string> = {
   "learn-a": "learn",
   "learn-b": "learn",
 };
-const STATIC = ["/", "/for-individuals", "/for-organizations", "/pricing", "/sample-report", "/science", "/how-it-works", "/faq", "/about", "/contact", "/privacy", "/terms", "/refund", "/free-sample-test", "/site-map"];
+const STATIC = ["/", "/for-individuals", "/for-organizations", "/pricing", "/sample-report", "/science", "/how-it-works", "/faq", "/about", "/contact", "/privacy-policy", "/terms-of-service", "/refund-policy", "/free-sample-test", "/site-map"];
 const SECTIONS = ["platform", "individuals", "organizations", "credits", "api-integrations", "results", "learn", "cognitive-skills", "guides", "help", "legal", "compare"];
 const FORBIDDEN = [/certif(ied|icate)/i, /clinically (validated|proven)/i, /\d+% (accurate|accuracy)/i, /diagnos(e|is) (adhd|autism|disab)/i, /api\/v\d/i, /Bearer /, /Lumen|Northwind|Vertex|Quanta|Helios|Kestrel|Praxis/];
 
