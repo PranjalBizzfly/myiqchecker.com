@@ -42,3 +42,6 @@ next-env.d.ts
 .v.txt
 .pw-browsers/
 .qa/
+
+.vercel
+.env*
