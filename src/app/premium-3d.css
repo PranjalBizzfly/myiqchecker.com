@@ -1,0 +1,127 @@
+/* Premium CSS-3D homepage blocks. Tokens from globals.css. Motion is disabled under reduced motion. */
+
+/* ───── Animation gate: pause everything inside off-screen sections ───── */
+[data-offscreen] *, [data-offscreen] *::before, [data-offscreen] *::after { animation-play-state: paused !important; }
+
+/* ───── Cube ───── */
+.p3-scene { width: var(--s); height: var(--s); perspective: calc(var(--s) * 6); }
+.p3-cube { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(-22deg) rotateY(34deg); }
+.p3-spin-slow { animation: p3-spin 18s linear infinite; }
+.p3-spin-medium { animation: p3-spin 11s linear infinite; }
+.p3-face {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  border-radius: calc(var(--s) * 0.12);
+  border: 1px solid rgba(143, 150, 216, 0.45);
+  background: linear-gradient(145deg, rgba(94, 106, 210, 0.28), rgba(155, 123, 240, 0.12));
+  box-shadow: inset 0 0 calc(var(--s) * 0.2) rgba(143, 150, 216, 0.18);
+  backface-visibility: hidden;
+}
+.p3-face-front { transform: translateZ(calc(var(--s) / 2)); }
+.p3-face-back { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+.p3-face-right { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+.p3-face-left { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+.p3-face-top { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+.p3-face-bottom { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+.p3-face-dot { width: 22%; height: 22%; border-radius: 999px; background: var(--brand-fg); box-shadow: 0 0 14px rgba(143, 150, 216, 0.8); }
+@keyframes p3-spin { from { transform: rotateX(-22deg) rotateY(0deg); } to { transform: rotateX(-22deg) rotateY(360deg); } }
+.p3-shadow { position: absolute; left: 50%; bottom: 6px; width: 90px; height: 14px; margin-left: -45px; border-radius: 999px; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.45), transparent); animation: p3-shadow 5s ease-in-out infinite; }
+@keyframes p3-shadow { 50% { transform: scaleX(0.75); opacity: 0.6; } }
+
+/* ───── Glance flip tiles ───── */
+.p3-flip { perspective: 900px; height: 150px; outline: none; }
+.p3-flip-inner { position: relative; height: 100%; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.p3-flip:hover .p3-flip-inner, .p3-flip:focus-visible .p3-flip-inner { transform: rotateY(180deg); }
+.p3-flip-front, .p3-flip-back { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); backface-visibility: hidden; }
+.p3-flip-front { background: linear-gradient(160deg, var(--surface), var(--brand-soft)); box-shadow: 0 24px 40px -28px rgba(30, 34, 90, 0.6); }
+.p3-flip-back { transform: rotateY(180deg); border-color: rgba(143, 150, 216, 0.5); }
+.js [data-reveal] .p3-flip-inner { transform: rotateX(-90deg); opacity: 0; transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s; transition-delay: calc(var(--i) * 90ms); }
+.js [data-reveal="in"] .p3-flip-inner { transform: none; opacity: 1; }
+.js [data-reveal="in"] .p3-flip:hover .p3-flip-inner, .js [data-reveal="in"] .p3-flip:focus-visible .p3-flip-inner { transform: rotateY(180deg); transition-delay: 0s; }
+
+/* ───── Language cube ───── */
+.p3-orbit-ring { position: absolute; width: 300px; height: 300px; border-radius: 999px; border: 1px dashed rgba(143, 150, 216, 0.35); transform: rotateX(72deg); animation: glyph-spin 30s linear infinite; }
+.p3-float-item { position: absolute; bottom: 18px; padding: 10px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); animation: pflow-bob 4.5s ease-in-out infinite; }
+
+/* ───── Format fan ───── */
+.p3-fan { display: grid; gap: 16px; }
+.p3-fan-card { padding: 28px; border-radius: 26px; border: 1px solid var(--line); background: var(--surface); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s, border-color 0.3s; }
+.p3-fan-main { border-color: rgba(143, 150, 216, 0.6); background: linear-gradient(170deg, var(--surface), var(--brand-soft)); box-shadow: 0 40px 80px -40px rgba(94, 106, 210, 0.55); }
+@media (min-width: 1024px) {
+  .p3-fan { grid-template-columns: repeat(3, minmax(0, 1fr)); perspective: 1600px; align-items: center; }
+  .p3-fan-card { transform: rotateY(calc(var(--i) * -18deg)) translateZ(calc(abs(var(--i)) * -60px)) scale(calc(1 - abs(var(--i)) * 0.04)); }
+  .p3-fan-main { transform: translateZ(40px) scale(1.04); z-index: 1; }
+  .p3-fan:hover .p3-fan-card { transform: rotateY(calc(var(--i) * -6deg)) translateZ(calc(abs(var(--i)) * -20px)); }
+  .p3-fan:hover .p3-fan-main { transform: translateZ(50px) scale(1.04); }
+}
+
+/* ───── Coins ───── */
+.p3-coins { position: relative; height: 120px; width: 96px; margin-inline: auto; perspective: 500px; }
+.p3-coin { position: absolute; left: 8px; width: 80px; height: 80px; border-radius: 999px; bottom: calc(var(--k) * 9px); background: radial-gradient(circle at 30% 30%, #b8bde9, #5e6ad2 58%, #3f4799); border: 2px solid rgba(255, 255, 255, 0.25); transform: rotateX(68deg); box-shadow: 0 6px 0 #2f367a; }
+.p3-coin-top { display: grid; place-items: center; color: #fff; font-family: var(--font-display), sans-serif; font-weight: 700; font-size: 13px; transform: rotateX(68deg) translateZ(2px); animation: p3-coin-bob 3.6s ease-in-out infinite; }
+.p3-coin-top { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+@keyframes p3-coin-bob { 50% { translate: 0 -6px; } }
+.js [data-reveal] .p3-coin { opacity: 0; translate: 0 -40px; transition: opacity 0.5s, translate 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); transition-delay: calc(var(--k) * 80ms + 200ms); }
+.js [data-reveal="in"] .p3-coin { opacity: 1; translate: 0 0; }
+
+/* ───── Learn shelf ───── */
+.p3-shelf { display: grid; gap: 14px; }
+.p3-book { display: flex; flex-direction: column; min-height: 210px; padding: 22px; border-radius: 22px; border: 1px solid rgba(255, 255, 255, 0.12); background: linear-gradient(170deg, #22254a, #15172c); transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.4s; }
+.p3-book:hover { border-color: rgba(143, 150, 216, 0.6); box-shadow: 0 30px 60px -30px rgba(94, 106, 210, 0.6); }
+@media (min-width: 640px) { .p3-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) {
+  .p3-shelf { display: flex; gap: 0; perspective: 1800px; padding-inline: 40px; }
+  .p3-book { flex: 1 1 0; margin-left: -46px; transform: rotateY(28deg) translateZ(calc(var(--i) * -6px)); transform-origin: left center; box-shadow: -18px 0 40px -20px rgba(0, 0, 0, 0.6); }
+  .p3-book:first-child { margin-left: 0; }
+  .p3-shelf:hover .p3-book { transform: rotateY(10deg); margin-left: -12px; }
+  .p3-shelf:hover .p3-book:first-child { margin-left: 0; }
+  .p3-shelf .p3-book:hover { transform: rotateY(0deg) translateZ(60px) translateY(-8px); z-index: 2; }
+}
+
+/* ───── Icon prism (features) ───── */
+.p3-prism { display: inline-block; width: 44px; height: 44px; perspective: 300px; }
+.p3-prism-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.p3-prism-face { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 12px; backface-visibility: hidden; }
+.p3-prism-front { background: var(--brand-soft); border: 1px solid var(--line); transform: translateZ(22px); }
+.p3-prism-top { background: linear-gradient(135deg, #5e6ad2, #9b7bf0); transform: rotateX(90deg) translateZ(22px); }
+.feature-card:hover .p3-prism-inner { transform: rotateX(-90deg); }
+
+/* ───── Journey cluster ───── */
+.p3-cluster { position: absolute; inset: 0; animation: glyph-spin 40s linear infinite; }
+.p3-cluster-item { position: absolute; left: 50%; top: 50%; }
+.p3-cluster-0 { margin: -26px 0 0 -26px; animation: none; }
+.p3-cluster-1 { margin: -62px 0 0 -70px; }
+.p3-cluster-2 { margin: -62px 0 0 40px; }
+.p3-cluster-3 { margin: 26px 0 0 -70px; }
+.p3-cluster-4 { margin: 26px 0 0 40px; }
+
+/* ───── Mini matrix (CTA) ───── */
+.p3-mini { display: grid; grid-template-columns: repeat(3, 44px); gap: 10px; transform: perspective(700px) rotateX(18deg) rotateY(-26deg); }
+.p3-mini-cell { width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(184, 189, 233, 0.4); background: linear-gradient(145deg, rgba(143, 150, 216, 0.35), rgba(155, 123, 240, 0.12)); animation: p3-mini 4.8s ease-in-out infinite; animation-delay: calc(var(--i) * 0.18s); }
+.p3-mini-missing { border-style: dashed; background: transparent; }
+@keyframes p3-mini { 0%, 100% { transform: translateZ(0); } 50% { transform: translateZ(18px) translateY(-4px); } }
+
+/* ───── Inner pages: section marker cube + dealt cards ───── */
+.head-cube { display: inline-flex; flex-shrink: 0; filter: drop-shadow(0 8px 14px rgba(94, 106, 210, 0.35)); }
+.head-cube .p3-face { border-radius: 7px; }
+.p3-deck { perspective: 1400px; }
+.js [data-reveal] .p3-deal { opacity: 0; transform: rotateX(-35deg) translateY(30px) translateZ(-80px); transform-origin: top center; transition: opacity 0.6s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: calc(var(--i) * 80ms); }
+.js [data-reveal="in"] .p3-deal { opacity: 1; transform: none; }
+
+/* Key points: glass card with an animated light edge */
+.p3-keypoints { position: relative; overflow: hidden; }
+.p3-keypoints::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: conic-gradient(from var(--a, 0deg), transparent 70%, rgba(143, 150, 216, 0.9), transparent 85%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: p3-edge 6s linear infinite; pointer-events: none; }
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes p3-edge { to { --a: 360deg; } }
+
+/* Steps on a 3D rail */
+.p3-steps { perspective: 1200px; }
+.p3-step { transform: rotateY(-8deg) translateZ(calc(var(--i) * -6px)); transform-origin: left center; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s; }
+.p3-step:hover { transform: rotateY(0) translateZ(20px); border-color: rgba(143, 150, 216, 0.5); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] .p3-deal { opacity: 1; transform: none; }
+  .p3-keypoints::before { animation: none; }
+  .p3-step, .p3-step:hover { transform: none; }
+  .p3-cube, .p3-orbit-ring, .p3-cluster, .p3-mini-cell, .p3-coin-top, .p3-float-item, .p3-shadow { animation: none !important; }
+  .js [data-reveal] .p3-flip-inner, .js [data-reveal] .p3-coin { transform: none; opacity: 1; translate: none; }
+}
