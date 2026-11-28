@@ -6,7 +6,8 @@ export type NavIcon =
 
 export type NavColumn = {
   title: string;
-  href: string;
+  /** When set, the heading links to this page and `title` is that page's name. Without it, the heading is plain text. */
+  href?: string;
   icon: NavIcon;
   links: { label: string; href: string }[];
 };
@@ -163,8 +164,7 @@ export const NAV: NavItem[] = [
         ],
       },
       {
-        title: "Learn",
-        href: "/learn",
+        title: "Theories Of Intelligence",
         icon: "theory",
         links: [
           { label: "General Intelligence (g Factor)", href: "/learn/general-intelligence-g-factor" },

@@ -11,6 +11,7 @@ import { SITE } from "@/lib/site";
 import { THEME_INIT_SCRIPT } from "@/components/theme-toggle";
 import { AnimationGate } from "@/components/fx/animation-gate";
 import { TextMotion } from "@/components/type/text-motion";
+import { RouteScrollReset } from "@/components/route-scroll-reset";
 
 export const viewport: Viewport = {
   themeColor: [
@@ -39,7 +40,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${body.variable} ${display.variable} ${mono.variable} antialiased`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${body.variable} ${display.variable} ${mono.variable} antialiased`}
+      // Next 16: lets the router turn off CSS smooth scrolling during navigation, so new pages open at the top
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
@@ -57,6 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <AnimationGate />
         <TextMotion />
+        <RouteScrollReset />
       </body>
     </html>
   );

@@ -88,15 +88,15 @@ export function PageDirectory({ groups }: { groups: DirGroup[] }) {
         return (
           <section key={g.key} className="mt-16">
             <div className="flex items-end justify-between gap-4 border-b border-line pb-4">
-              <div>
-                <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">{g.title}</h2>
+              <div className="min-w-0">
+                <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">{g.title}</h2>
                 <span className="mt-3 block h-1 w-12 rounded-full bg-brand" aria-hidden />
               </div>
               <button
                 type="button"
                 onClick={() => toggle(g.key)}
                 aria-expanded={isOpen}
-                className="flex items-center gap-1.5 text-sm font-bold text-ink hover:text-brand-fg"
+                className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-bold text-ink hover:text-brand-fg"
               >
                 {g.pages.length} Pages
                 <ChevronDown className={`size-4 transition ${isOpen ? "rotate-180" : ""}`} aria-hidden />

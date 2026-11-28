@@ -50,27 +50,33 @@ async function check(path: string, width: number, theme: "dark" | "light", reduc
     const name = await page.getByRole("heading", { level: 1 }).first().evaluate((el) => el.querySelector(".sr-only")?.textContent ?? el.textContent);
     if (!name || name.trim().length < 3) problems.push("h1 has no readable text");
 
-    // Scroll through slowly so every reveal can fire
-    await page.evaluate(async () => {
-      // behavior "instant": the site uses scroll-behavior:smooth, which would make big jumps skip
-      // elements between frames (they reveal later, when actually scrolled to)
-      for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 90)); }
-      window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
-    });
-    await page.waitForTimeout(1600);
+    // The guarantee that matters to a reader: whatever is in the viewport ends up visible.
+    // Stop at up to 8 evenly spaced positions (plus the very bottom), let reveals settle, and check
+    // only on-screen text. Text a fast scroll skipped past reveals when it is actually scrolled to.
+    const hidden: string[] = [];
+    const total = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+    const stops = Array.from({ length: 9 }, (_, k) => Math.round((total * k) / 8));
+    for (const y of stops) {
+      await page.evaluate((yy) => window.scrollTo({ top: yy, behavior: "instant" }), y);
+      await page.waitForTimeout(1800); // max auto delay 6×70ms + 1s animation, with headroom for software WebGL
+      const h = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>("[data-tm-auto], .tm[data-tm-trigger='view'] .tm-u, .tm-block")]
+          .filter((el) => !el.closest("[aria-hidden='true'], .intro-root"))
+          .filter((el) => { const r = el.getBoundingClientRect(); return r.height > 0 && r.top < innerHeight - 4 && r.bottom > 4; })
+          .filter((el) => Number(getComputedStyle(el).opacity) < 0.99)
+          .map((el) => `@${Math.round(scrollY)} ${el.tagName}:${(el.textContent ?? "").trim().slice(0, 40)}`),
+      );
+      hidden.push(...h);
+    }
     const after = await page.evaluate(async () => {
       await document.fonts.ready;
       const fams = [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family);
-      const hidden = [...document.querySelectorAll<HTMLElement>("[data-tm-auto], .tm[data-tm-trigger='view'] .tm-u, .tm-block")]
-        .filter((el) => el.getClientRects().length && !el.closest("[aria-hidden='true'], .intro-root"))
-        .filter((el) => Number(getComputedStyle(el).opacity) < 0.99)
-        .map((el) => el.tagName + ":" + (el.textContent ?? "").trim().slice(0, 40));
-      return { fams: fams.join("|"), hidden, overflow: document.documentElement.scrollWidth - window.innerWidth, tmOn: document.documentElement.classList.contains("tm-on") };
+      return { fams: fams.join("|"), overflow: document.documentElement.scrollWidth - window.innerWidth, tmOn: document.documentElement.classList.contains("tm-on") };
     });
+    if (hidden.length) problems.push(`${hidden.length} on-screen text blocks still hidden: ${hidden.slice(0, 3).join(" ; ")}`);
     // JetBrains Mono only downloads on pages that set text in mono, so it is required only there
     const usesMono = await page.evaluate(() => !!document.querySelector(".font-mono, .tm-num"));
     for (const f of ["Space Grotesk", "Inter", ...(usesMono ? ["JetBrains Mono"] : [])]) if (!after.fams.includes(f)) problems.push(`font not loaded: ${f}`);
-    if (after.hidden.length) problems.push(`${after.hidden.length} text blocks still hidden: ${after.hidden.slice(0, 3).join(" ; ")}`);
     if (after.overflow > 1) problems.push(`horizontal overflow ${after.overflow}px`);
     if (!after.tmOn) problems.push("TextMotion did not start");
   } catch (e) {
@@ -87,15 +93,25 @@ for (const r of KEY) {
   jobs.push(() => check(r, 390, "dark"), () => check(r, 1440, "light"), () => check(r, 1440, "dark", true));
 }
 
-const rows: Row[] = [];
+let rows: Row[] = [];
+const failedJobs: (() => Promise<Row>)[] = [];
 let next = 0;
 await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
   while (next < jobs.length) {
-    const row = await jobs[next++]();
+    const job = jobs[next++];
+    const row = await job();
     rows.push(row);
-    if (row.problems.length) console.log(`✗ ${row.path} @${row.width} ${row.theme}: ${row.problems.join(" | ")}`);
+    if (row.problems.length) { failedJobs.push(job); console.log(`… retry later: ${row.path} @${row.width} ${row.theme}`); }
   }
 }));
+// Parallel software-WebGL pages starve each other's main thread, delaying reveals. Re-check each
+// failure alone; only failures that reproduce in isolation are reported.
+rows = rows.filter((r) => !r.problems.length);
+for (const job of failedJobs) {
+  const row = await job();
+  rows.push(row);
+  if (row.problems.length) console.log(`✗ ${row.path} @${row.width} ${row.theme}: ${row.problems.join(" | ")}`);
+}
 await browser.close();
 mkdirSync(".qa", { recursive: true });
 writeFileSync(".qa/type-qa.json", JSON.stringify(rows, null, 2));

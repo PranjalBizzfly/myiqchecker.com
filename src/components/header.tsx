@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import {
   ArrowRight,
@@ -52,6 +53,11 @@ const ICONS: Record<NavIcon, LucideIcon> = {
 
 const base = (href: string) => href.split("?")[0];
 
+/** Menu column heading: a link when the column has a page of its own, plain text otherwise. */
+function ColumnHeading({ href, className, children }: { href?: string; className: string; children: ReactNode }) {
+  return href ? <Link href={href} className={className}>{children}</Link> : <p className={className.replace(/\shover:\S+/g, "")}>{children}</p>;
+}
+
 function pill(active: boolean) {
   return `tm-nav rounded-full px-3 py-2 text-sm font-medium transition-colors ${
     active ? "bg-brand/10 text-brand-fg ring-1 ring-inset ring-brand/25" : "text-ink-2 hover:bg-surface-2 hover:text-ink"
@@ -60,7 +66,7 @@ function pill(active: boolean) {
 
 /** A top-level item is highlighted when the current page is its hub, a column hub, or one of its links. */
 function isActive(item: NavItem, pathname: string) {
-  const hrefs = [item.href, ...(item.columns ?? []).flatMap((c) => [c.href, ...c.links.map((l) => l.href)])];
+  const hrefs = [item.href, ...(item.columns ?? []).flatMap((c) => [...(c.href ? [c.href] : []), ...c.links.map((l) => l.href)])];
   return hrefs.some((h) => {
     const b = base(h);
     return b === pathname || (b !== "/" && pathname.startsWith(b + "/"));
@@ -90,8 +96,24 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // Lock page scroll while the mobile drawer is open (keeping the scrollbar gap so nothing jumps)
+  useEffect(() => {
+    if (!open) return;
+    const { overflow, paddingRight } = document.body.style;
+    const gap = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = "hidden";
+    if (gap > 0) document.body.style.paddingRight = `${gap}px`;
+    return () => {
+      document.body.style.overflow = overflow;
+      document.body.style.paddingRight = paddingRight;
+    };
+  }, [open]);
+
   // Only one top-level item is highlighted: the first that matches.
-  const activeLabel = pathname === "/" ? "Home" : NAV.find((item) => isActive(item, pathname))?.label;
+  const activeLabel =
+    pathname === "/"
+      ? "Home"
+      : (NAV.find((item) => !item.columns && base(item.href) === pathname) ?? NAV.find((item) => isActive(item, pathname)))?.label;
   const openItem = NAV.find((i) => i.label === openGroup && i.columns);
 
   return (
@@ -143,21 +165,21 @@ export function Header() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2" onMouseEnter={() => setOpenGroup(null)}>
+          <div className="flex shrink-0 items-center gap-2" onMouseEnter={() => setOpenGroup(null)}>
             <SiteSearch />
             <ThemeToggle />
-            <Link href="/contact" className="hidden px-3 py-2 text-sm font-semibold text-ink-2 hover:text-ink xl:block">
+            <Link href="/contact" className="hidden whitespace-nowrap px-3 py-2 text-sm font-semibold text-ink-2 hover:text-ink 2xl:block">
               Contact
             </Link>
             <a
               href={SITE.app.login}
-              className="hidden rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink transition hover:border-brand/50 xl:block"
+              className="hidden whitespace-nowrap rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink transition hover:border-brand/50 xl:block"
             >
               Sign In
             </a>
             <a
               href={SITE.app.start}
-              className="group hidden items-center gap-2 rounded-full bg-brand py-1.5 pl-4 pr-1.5 text-sm font-semibold text-white shadow-[0_0_24px_var(--brand-glow)] transition hover:bg-brand-ink xl:flex"
+              className="group hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-brand py-1.5 pl-4 pr-1.5 text-sm font-semibold text-white shadow-[0_0_24px_var(--brand-glow)] transition hover:bg-brand-ink xl:flex"
             >
               Take Free Test
               <span className="flex size-7 items-center justify-center rounded-full bg-white/20 transition group-hover:translate-x-0.5">
@@ -186,7 +208,7 @@ export function Header() {
                   const Icon = ICONS[col.icon];
                   return (
                     <div key={col.title}>
-                      <Link
+                      <ColumnHeading
                         href={col.href}
                         className="flex items-center gap-3 border-b border-line pb-3 text-sm font-bold text-ink hover:text-brand-fg"
                       >
@@ -194,7 +216,7 @@ export function Header() {
                           <Icon className="size-4" aria-hidden />
                         </span>
                         {col.title}
-                      </Link>
+                      </ColumnHeading>
                       <ul className="mt-3 space-y-0.5">
                         {col.links.map((l) => (
                           <li key={l.href}>
@@ -224,8 +246,29 @@ export function Header() {
           </div>
         )}
 
-        {open && (
-          <nav id="mobile-nav" aria-label="Mobile" className="max-h-[75vh] overflow-y-auto border-t border-line px-4 pb-6 xl:hidden">
+        {open && createPortal(
+          <div className="fixed inset-0 z-50 xl:hidden">
+            <button
+              type="button"
+              aria-label="Close menu"
+              tabIndex={-1}
+              onClick={() => setOpen(false)}
+              className="mobile-nav-backdrop absolute inset-0 bg-black/55 backdrop-blur-[2px]"
+            />
+          <nav
+            id="mobile-nav"
+            aria-label="Mobile"
+            role="dialog"
+            aria-modal="true"
+            className="mobile-nav-drawer absolute right-3 top-3 flex max-h-[calc(100dvh-1.5rem)] w-[72%] max-w-[300px] flex-col overflow-hidden rounded-2xl border border-line bg-bg shadow-2xl"
+          >
+            <div className="flex h-12 shrink-0 items-center justify-between border-b border-line px-4">
+              <span className="text-sm font-semibold text-ink-2">Menu</span>
+              <button type="button" autoFocus aria-label="Close menu" onClick={() => setOpen(false)} className="rounded-md p-2">
+                <X className="size-6" />
+              </button>
+            </div>
+            <div className="min-h-0 overflow-y-auto overscroll-contain px-4 pb-4">
             <ul className="divide-y divide-line">
               <li className="py-3">
                 <Link href="/" className="font-semibold">
@@ -235,7 +278,7 @@ export function Header() {
               {NAV.map((item) =>
                 item.columns ? (
                   <li key={item.label} className="py-1">
-                    <details className="group">
+                    <details name="mobile-nav-group" className="group">
                       <summary
                         className={`flex cursor-pointer list-none items-center justify-between py-2 font-semibold ${
                           activeLabel === item.label ? "text-brand-fg" : ""
@@ -249,10 +292,10 @@ export function Header() {
                           const Icon = ICONS[col.icon];
                           return (
                             <div key={col.title}>
-                              <Link href={col.href} className="flex items-center gap-2 text-sm font-semibold text-ink">
+                              <ColumnHeading href={col.href} className="flex items-center gap-2 text-sm font-semibold text-ink">
                                 <Icon className="size-4 text-brand-fg" aria-hidden />
                                 {col.title}
-                              </Link>
+                              </ColumnHeading>
                               <ul className="mt-1.5 grid gap-0.5 pl-6">
                                 {col.links.map((l) => (
                                   <li key={l.href}>
@@ -290,7 +333,10 @@ export function Header() {
                 Take Free Test
               </a>
             </div>
+            </div>
           </nav>
+          </div>,
+          document.body,
         )}
       </div>
     </header>

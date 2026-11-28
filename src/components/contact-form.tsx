@@ -1,70 +1,191 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { SITE } from "@/lib/site";
-
-type Errors = Partial<Record<"name" | "email" | "message", string>>;
+import { useRef, useState, type FormEvent } from "react";
+import { CheckCircle2 } from "lucide-react";
+import { CountryCodeSelect } from "./country-code-select";
+import { DEFAULT_COUNTRY } from "@/lib/countries";
+import {
+  FIELD_ORDER,
+  TOPICS,
+  normalize,
+  validateAll,
+  validateField,
+  type ContactErrors,
+  type ContactField,
+  type ContactInput,
+} from "@/lib/contact-validation";
 
 /**
- * There is no form backend in this project. On submit, the form validates input and then opens the
- * visitor's email app with a pre-filled message to the right address. It never reports a "sent" state.
+ * Contact form. Fields are checked as you type (only once something is typed wrong; empty fields wait
+ * until you leave them or submit), then re-checked by /api/contact. Email delivery is not connected
+ * yet: a valid message is accepted by the server and the form shows a confirmation.
  */
 export function ContactForm({ topic }: { topic?: string }) {
-  const isOrg = topic === "org";
-  const to = isOrg ? SITE.email.sales : SITE.email.hello;
-  const [errors, setErrors] = useState<Errors>({});
-  const [opened, setOpened] = useState(false);
+  const initialTopic = TOPICS.some((t) => t.value === topic) ? (topic as string) : "general";
+  const [values, setValues] = useState<ContactInput>({ name: "", email: "", country: DEFAULT_COUNTRY, phone: "", company: "", topic: initialTopic, message: "" });
+  const [touched, setTouched] = useState<Partial<Record<ContactField, boolean>>>({});
+  const [submitted, setSubmitted] = useState(false);
+  const [serverErrors, setServerErrors] = useState<ContactErrors>({});
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const form = useRef<HTMLFormElement>(null);
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  const clean = normalize(values);
+  const shown = (f: ContactField): string | undefined => {
+    const err = validateField(f, clean);
+    if (!err) return undefined;
+    const typed = values[f].trim() !== "";
+    return submitted || touched[f] || typed ? err : serverErrors[f];
+  };
+
+  const set = (f: ContactField, v: string) => {
+    setValues((s) => ({ ...s, [f]: v }));
+    setServerErrors((e) => ({ ...e, [f]: undefined }));
+  };
+  const blur = (f: ContactField) => setTouched((t) => (t[f] ? t : { ...t, [f]: true }));
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const fd = new FormData(e.currentTarget);
-    const name = String(fd.get("name") ?? "").trim();
-    const email = String(fd.get("email") ?? "").trim();
-    const company = String(fd.get("company") ?? "").trim();
-    const message = String(fd.get("message") ?? "").trim();
-    const next: Errors = {};
-    if (name.length < 2) next.name = "Please enter your name.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = "Please enter a valid email address.";
-    if (message.length < 10) next.message = "Please write at least 10 characters.";
-    setErrors(next);
-    if (Object.keys(next).length) return;
-    const subject = isOrg ? `Organization enquiry${company ? ` — ${company}` : ""}` : `Website enquiry from ${name}`;
-    const body = `${message}\n\n—\nName: ${name}\nEmail: ${email}${company ? `\nCompany: ${company}` : ""}`;
-    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setOpened(true);
+    setSubmitted(true);
+    const errs = validateAll(clean);
+    const first = FIELD_ORDER.find((f) => errs[f]);
+    if (first) {
+      form.current?.querySelector<HTMLElement>(`[data-field="${first}"]`)?.focus();
+      return;
+    }
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(clean) });
+      const json = (await res.json()) as { ok: boolean; errors?: ContactErrors };
+      if (json.ok) {
+        setStatus("sent");
+        return;
+      }
+      setServerErrors(json.errors ?? {});
+      setStatus("failed");
+      const bad = FIELD_ORDER.find((f) => json.errors?.[f]);
+      if (bad) form.current?.querySelector<HTMLElement>(`[data-field="${bad}"]`)?.focus();
+    } catch {
+      setStatus("failed");
+    }
   }
 
-  const field = "mt-1.5 w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm outline-none focus:border-brand";
-  return (
-    <form onSubmit={onSubmit} noValidate className="space-y-5 rounded-3xl border border-line bg-surface p-6 sm:p-8">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <label className="block text-sm font-medium">
-          Name
-          <input name="name" autoComplete="name" className={field} aria-invalid={!!errors.name} aria-describedby="err-name" />
-          {errors.name && <span id="err-name" className="mt-1 block text-xs text-bad">{errors.name}</span>}
-        </label>
-        <label className="block text-sm font-medium">
-          Email
-          <input name="email" type="email" autoComplete="email" className={field} aria-invalid={!!errors.email} aria-describedby="err-email" />
-          {errors.email && <span id="err-email" className="mt-1 block text-xs text-bad">{errors.email}</span>}
-        </label>
+  if (status === "sent") {
+    return (
+      <div role="status" className="flex flex-col items-start gap-4 rounded-3xl border border-line bg-surface p-6 sm:p-8">
+        <CheckCircle2 className="size-8 text-brand-fg" aria-hidden />
+        <h2 className="text-2xl font-bold">Thank You, {clean.name.split(" ")[0]}</h2>
+        <p className="leading-7 text-ink-2">Your message has been received. We reply within one business day to {clean.email}.</p>
+        <button
+          type="button"
+          onClick={() => {
+            setValues((v) => ({ ...v, message: "" }));
+            setSubmitted(false);
+            setTouched({});
+            setStatus("idle");
+          }}
+          className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold hover:border-brand/50"
+        >
+          Send Another Message
+        </button>
       </div>
-      <label className="block text-sm font-medium">
-        Company <span className="text-muted">(optional)</span>
-        <input name="company" autoComplete="organization" className={field} />
-      </label>
-      <label className="block text-sm font-medium">
-        Message
-        <textarea name="message" rows={5} className={field} aria-invalid={!!errors.message} aria-describedby="err-message" />
-        {errors.message && <span id="err-message" className="mt-1 block text-xs text-bad">{errors.message}</span>}
-      </label>
-      <button type="submit" className="w-full rounded-full bg-brand py-3 text-sm font-semibold text-white hover:bg-brand-ink sm:w-auto sm:px-8">
-        Open email to {to}
+    );
+  }
+
+  const base = "mt-1.5 w-full rounded-xl border bg-surface px-4 py-3 text-sm outline-none focus:border-brand";
+  const cls = (f: ContactField) => `${base} ${shown(f) ? "border-bad" : "border-line"}`;
+  const a11y = (f: ContactField) => ({
+    id: `cf-${f}`,
+    "data-field": f,
+    "aria-invalid": !!shown(f),
+    "aria-describedby": shown(f) ? `cf-${f}-err` : undefined,
+    onBlur: () => blur(f),
+  });
+  const err = (f: ContactField) =>
+    shown(f) ? (
+      <p id={`cf-${f}-err`} className="mt-1.5 text-xs font-medium text-bad">
+        {shown(f)}
+      </p>
+    ) : null;
+
+  return (
+    <form ref={form} onSubmit={onSubmit} noValidate className="space-y-5 rounded-3xl border border-line bg-surface p-5 sm:p-8">
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="cf-name" className="text-sm font-medium">Name</label>
+          <input {...a11y("name")} value={values.name} onChange={(e) => set("name", e.target.value)} autoComplete="name" maxLength={80} className={cls("name")} />
+          {err("name")}
+        </div>
+        <div>
+          <label htmlFor="cf-email" className="text-sm font-medium">Email</label>
+          <input {...a11y("email")} value={values.email} onChange={(e) => set("email", e.target.value)} type="email" inputMode="email" autoComplete="email" maxLength={254} className={cls("email")} />
+          {err("email")}
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="cf-phone" className="text-sm font-medium">Phone</label>
+        <div className="mt-1.5 grid grid-cols-[auto_1fr] gap-2">
+          <CountryCodeSelect value={values.country} onChange={(iso) => set("country", iso)} onBlur={() => blur("country")} invalid={!!shown("country")} />
+          <input
+            {...a11y("phone")}
+            value={values.phone}
+            onChange={(e) => set("phone", e.target.value.replace(/\D/g, ""))}
+            onKeyDown={(e) => {
+              if (e.key.length === 1 && !/\d/.test(e.key) && !e.ctrlKey && !e.metaKey) e.preventDefault();
+            }}
+            type="tel"
+            inputMode="numeric"
+            autoComplete="tel-national"
+            maxLength={15}
+            aria-describedby={shown("phone") || shown("country") ? `cf-phone-err cf-country-err` : undefined}
+            className={`${cls("phone")} mt-0`}
+          />
+        </div>
+        {err("country")}
+        {err("phone")}
+      </div>
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="cf-topic" className="text-sm font-medium">Topic</label>
+          <select {...a11y("topic")} value={values.topic} onChange={(e) => set("topic", e.target.value)} className={cls("topic")}>
+            {TOPICS.map((t) => (
+              <option key={t.value} value={t.value}>{t.label}</option>
+            ))}
+          </select>
+          {err("topic")}
+        </div>
+        <div>
+          <label htmlFor="cf-company" className="text-sm font-medium">
+            Company {values.topic !== "org" && <span className="text-muted">(optional)</span>}
+          </label>
+          <input {...a11y("company")} value={values.company} onChange={(e) => set("company", e.target.value)} autoComplete="organization" maxLength={120} className={cls("company")} />
+          {err("company")}
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="cf-message" className="text-sm font-medium">Message</label>
+        <textarea {...a11y("message")} value={values.message} onChange={(e) => set("message", e.target.value)} rows={5} maxLength={2100} className={cls("message")} />
+        <div className="flex items-start justify-between gap-3">
+          {err("message")}
+          <span className="ml-auto mt-1.5 shrink-0 text-xs text-muted">{clean.message.length}/2000</span>
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        disabled={status === "sending"}
+        className="w-full rounded-full bg-brand py-3 text-sm font-semibold text-white hover:bg-brand-ink disabled:opacity-60 sm:w-auto sm:px-8"
+      >
+        {status === "sending" ? "Sending…" : "Send Message"}
       </button>
       <p className="text-xs text-muted" aria-live="polite">
-        {opened
-          ? `Your email app should now open with the message filled in. If it doesn't, write to ${to} directly.`
-          : "Submitting opens your email app with this message pre-filled. We reply within one business day."}
+        {status === "failed" && !Object.values(serverErrors).some(Boolean)
+          ? "Something went wrong sending your message. Please try again."
+          : status === "failed"
+            ? "Please fix the highlighted fields and send again."
+            : "We reply within one business day."}
       </p>
     </form>
   );

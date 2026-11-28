@@ -164,3 +164,10 @@
   .tcar-card { transform: none; opacity: 1; }
   .pflow-run { stroke-dashoffset: 0; animation: none; }
 }
+
+/* Mobile menu drawer */
+@keyframes mobile-nav-in { from { transform: translateX(100%); } }
+@keyframes mobile-nav-fade { from { opacity: 0; } }
+.mobile-nav-drawer { animation: mobile-nav-in 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+.mobile-nav-backdrop { animation: mobile-nav-fade 0.2s ease-out; }
+@media (prefers-reduced-motion: reduce) { .mobile-nav-drawer, .mobile-nav-backdrop { animation: none; } }

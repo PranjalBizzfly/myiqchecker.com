@@ -141,7 +141,7 @@ export default function Home() {
       </section>
 
       {/* ───────── NEW · The test at a glance: 3D flip tiles ───────── */}
-      <section className="relative py-20">
+      <section className="relative py-14 sm:py-20">
         <Container>
           <ScrollReveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
@@ -157,7 +157,7 @@ export default function Home() {
       </section>
 
       {/* ───────── Two journeys ───────── */}
-      <section className="py-20">
+      <section className="py-14 sm:py-20">
         <Container>
           <ScrollReveal className="mb-10 max-w-2xl">
             <Eyebrow>Two ways to start</Eyebrow>
@@ -215,7 +215,7 @@ export default function Home() {
       </section>
 
       {/* ───────── Intelligence visualization: the four sub-skills ───────── */}
-      <section className="border-y border-line bg-surface-2/50 py-20">
+      <section className="border-y border-line bg-surface-2/50 py-14 sm:py-20">
         <Container>
           <ScrollReveal className="max-w-2xl">
             <Eyebrow>What the test measures</Eyebrow>
@@ -245,7 +245,7 @@ export default function Home() {
       </section>
 
       {/* ───────── NEW · Language-independent: rotating language cube ───────── */}
-      <section className="midnight on-panel relative isolate overflow-hidden py-24">
+      <section className="midnight on-panel relative isolate overflow-hidden py-16 sm:py-24">
         <NeuralBackdrop seed="home-lang" className="-z-10 opacity-30" />
         <Container className="grid items-center gap-12 lg:grid-cols-2">
           <ScrollReveal>
@@ -268,7 +268,7 @@ export default function Home() {
       </section>
 
       {/* ───────── Cognitive assessment: interactive demo ───────── */}
-      <section className="midnight on-panel relative isolate overflow-hidden py-24">
+      <section className="midnight on-panel relative isolate overflow-hidden py-16 sm:py-24">
         <NeuralBackdrop seed="home-demo" className="-z-10 opacity-50" />
         <div className="practice-floaters -z-10" aria-hidden>
           {[
@@ -301,7 +301,7 @@ export default function Home() {
       </section>
 
       {/* ───────── Platform features ───────── */}
-      <section className="py-24">
+      <section className="py-16 sm:py-24">
         <Container>
           <ScrollReveal className="max-w-2xl">
             <Eyebrow>The platform</Eyebrow>
@@ -329,7 +329,7 @@ export default function Home() {
       </section>
 
       {/* ───────── How it works: 3D journey ───────── */}
-      <section className="border-y border-line bg-surface-2/50 py-24">
+      <section className="border-y border-line bg-surface-2/50 py-16 sm:py-24">
         <Container>
           <ScrollReveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
@@ -345,7 +345,7 @@ export default function Home() {
       </section>
 
       {/* ───────── Results & reports ───────── */}
-      <section className="py-24">
+      <section className="py-16 sm:py-24">
         <Container className="grid items-center gap-14 lg:grid-cols-2">
           <ScrollReveal>
             <Eyebrow>Results & reports</Eyebrow>
@@ -370,7 +370,7 @@ export default function Home() {
       </section>
 
       {/* ───────── NEW · Compare formats: 3D card fan ───────── */}
-      <section className="border-y border-line bg-surface-2/50 py-24">
+      <section className="border-y border-line bg-surface-2/50 py-16 sm:py-24">
         <Container>
           <ScrollReveal className="mx-auto max-w-2xl text-center">
             <Eyebrow>How it compares</Eyebrow>
@@ -385,7 +385,7 @@ export default function Home() {
       </section>
 
       {/* ───────── Organizations ───────── */}
-      <section className="midnight on-panel relative isolate overflow-hidden py-24">
+      <section className="midnight on-panel relative isolate overflow-hidden py-16 sm:py-24">
         <NeuralBackdrop seed="home-org" className="-z-10 opacity-25" />
         <Container>
           <ScrollReveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -418,7 +418,7 @@ export default function Home() {
       </section>
 
       {/* ───────── NEW · Pricing: 3D coin stacks ───────── */}
-      <section className="py-24">
+      <section className="py-16 sm:py-24">
         <Container>
           <ScrollReveal className="max-w-2xl">
             <Eyebrow>Pricing</Eyebrow>
@@ -452,7 +452,7 @@ export default function Home() {
       </section>
 
       {/* ───────── Trust ───────── */}
-      <section className="py-24">
+      <section className="py-16 sm:py-24">
         <Container className="grid gap-6 lg:grid-cols-2">
           <ScrollReveal>
             <TiltCard className="h-full rounded-3xl" max={4}><div className="h-full rounded-3xl border border-line bg-[linear-gradient(165deg,var(--surface),var(--brand-soft))] p-8">
@@ -487,7 +487,7 @@ export default function Home() {
       </section>
 
       {/* ───────── Testimonials ───────── */}
-      <section className="border-t border-line py-24">
+      <section className="border-t border-line py-16 sm:py-24">
         <Container>
           <ScrollReveal>
             <Eyebrow>What people say</Eyebrow>
@@ -500,7 +500,7 @@ export default function Home() {
       </section>
 
       {/* ───────── NEW · Learn: 3D article shelf ───────── */}
-      <section className="midnight on-panel relative isolate overflow-hidden py-24">
+      <section className="midnight on-panel relative isolate overflow-hidden py-16 sm:py-24">
         <NeuralBackdrop seed="home-learn" className="-z-10 opacity-30" />
         <Container>
           <ScrollReveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -526,7 +526,7 @@ export default function Home() {
       </section>
 
       {/* ───────── FAQ ───────── */}
-      <section className="border-t border-line bg-surface-2/50 py-24">
+      <section className="border-t border-line bg-surface-2/50 py-16 sm:py-24">
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.5fr]">
           <ScrollReveal>
             <Eyebrow>FAQ</Eyebrow>
