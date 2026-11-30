@@ -12,6 +12,7 @@ import { THEME_INIT_SCRIPT } from "@/components/theme-toggle";
 import { AnimationGate } from "@/components/fx/animation-gate";
 import { TextMotion } from "@/components/type/text-motion";
 import { RouteScrollReset } from "@/components/route-scroll-reset";
+import { SalesforgeTracking } from "@/components/salesforge-tracking";
 
 export const viewport: Viewport = {
   themeColor: [
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <AnimationGate />
         <TextMotion />
         <RouteScrollReset />
+        <SalesforgeTracking />
       </body>
     </html>
   );

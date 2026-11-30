@@ -10,7 +10,9 @@
     "validate": "node scripts/validate-content.mts",
     "typecheck": "tsc --noEmit",
     "crawl": "node scripts/crawl.mts",
-    "docs": "node scripts/gen-docs.mts"
+    "docs": "node scripts/gen-docs.mts",
+    "test:salesforge": "jiti scripts/salesforge.test.mts",
+    "salesforge:test-lead": "jiti scripts/salesforge-test-lead.mts"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

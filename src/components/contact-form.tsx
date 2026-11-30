@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { CountryCodeSelect } from "./country-code-select";
+import { salesforgeTracking } from "./salesforge-tracking";
 import { DEFAULT_COUNTRY } from "@/lib/countries";
 import {
   FIELD_ORDER,
@@ -54,7 +55,7 @@ export function ContactForm({ topic }: { topic?: string }) {
     }
     setStatus("sending");
     try {
-      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(clean) });
+      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...clean, ...salesforgeTracking() }) });
       const json = (await res.json()) as { ok: boolean; errors?: ContactErrors };
       if (json.ok) {
         setStatus("sent");
