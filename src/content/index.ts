@@ -124,6 +124,7 @@ export const STATIC_ROUTES: { path: string; title: string }[] = [
   { path: "/refund-policy", title: "Refund Policy" },
   { path: "/free-sample-test", title: "Free Sample Test" },
   { path: "/site-map", title: "Site Map" },
+  { path: "/our-other-products", title: "Our Other Products" },
 ];
 
 /** The one name of the page at `href` (query and hash ignored), or undefined if unknown. */

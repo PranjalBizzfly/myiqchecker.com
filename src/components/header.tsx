@@ -31,6 +31,7 @@ import { NAV, SITE, type NavIcon, type NavItem } from "@/lib/site";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { SiteSearch } from "./site-search";
+import { MdHeaderButtons, MdHeaderExtras, MdMobileNav, MdNav, MdTopbar, useMdHeader } from "./md-header";
 
 const ICONS: Record<NavIcon, LucideIcon> = {
   start: Rocket,
@@ -115,16 +116,18 @@ export function Header() {
       ? "Home"
       : (NAV.find((item) => !item.columns && base(item.href) === pathname) ?? NAV.find((item) => isActive(item, pathname)))?.label;
   const openItem = NAV.find((i) => i.label === openGroup && i.columns);
+  const mdh = useMdHeader();
 
   return (
     <header className="sticky top-0 z-40">
+      <MdTopbar />
       <div className="relative border-b border-line bg-bg/90 backdrop-blur-xl backdrop-saturate-150" onMouseLeave={() => setOpenGroup(null)}>
         <div className="mx-auto flex h-16 max-w-[97.5rem] items-center justify-between gap-4 px-4 sm:px-6">
           <Link href="/" aria-label="MyIQChecker home" className="shrink-0">
             <Logo />
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
+          {mdh.nav ? <MdNav items={mdh.nav} pathname={pathname} /> : <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
             <Link
               href="/"
               onMouseEnter={() => setOpenGroup(null)}
@@ -163,11 +166,13 @@ export function Header() {
                 </Link>
               );
             })}
-          </nav>
+          </nav>}
 
           <div className="flex shrink-0 items-center gap-2" onMouseEnter={() => setOpenGroup(null)}>
-            <SiteSearch />
+            <SiteSearch placeholder={mdh.search_placeholder} />
+            <MdHeaderExtras />
             <ThemeToggle />
+            <MdHeaderButtons buttons={mdh.buttons} fallback={<>
             <Link href="/contact" className="hidden whitespace-nowrap px-3 py-2 text-sm font-semibold text-ink-2 hover:text-ink 2xl:block">
               Contact
             </Link>
@@ -186,6 +191,7 @@ export function Header() {
                 <ArrowRight className="size-4" aria-hidden />
               </span>
             </a>
+            </>} />
             <button
               type="button"
               className="rounded-md p-2 xl:hidden"
@@ -269,7 +275,7 @@ export function Header() {
               </button>
             </div>
             <div className="min-h-0 overflow-y-auto overscroll-contain px-4 pb-4">
-            <ul className="divide-y divide-line">
+            {mdh.nav ? <MdMobileNav items={mdh.nav} /> : <ul className="divide-y divide-line">
               <li className="py-3">
                 <Link href="/" className="font-semibold">
                   Home
@@ -324,7 +330,7 @@ export function Header() {
                   Contact
                 </Link>
               </li>
-            </ul>
+            </ul>}
             <div className="mt-4 flex gap-3">
               <a href={SITE.app.login} className="flex-1 rounded-full border border-line py-2.5 text-center text-sm font-semibold">
                 Sign In

@@ -17,7 +17,7 @@ const START_HERE: Item[] = [
 ];
 
 /** Search pill for the header. Press "/" anywhere to open it. */
-export function SiteSearch() {
+export function SiteSearch({ placeholder }: { placeholder?: string } = {}) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [items, setItems] = useState<Item[] | null>(null);
@@ -113,7 +113,7 @@ export function SiteSearch() {
                     setActive((a) => Math.max(a - 1, 0));
                   } else if (e.key === "Enter" && results[active]) go(results[active].path);
                 }}
-                placeholder="Search tests, reports, guides..."
+                placeholder={placeholder || "Search tests, reports, guides..."}
                 aria-label="Search pages"
                 className="h-14 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-ink-2"
               />

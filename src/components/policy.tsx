@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container, PageHero } from "./ui";
 import { SITE } from "@/lib/site";
+import { MdLegalBody } from "./md-legal";
 
 export type PolicySection = { h: string; items: string[] };
 export type PolicyLink = { href: string; label: string; text: string };
@@ -12,6 +13,7 @@ export function PolicyPage({
   crumb,
   plain,
   related,
+  slug,
 }: {
   title: string;
   intro: string;
@@ -20,12 +22,14 @@ export function PolicyPage({
   /** Plain-language restatement of provisions already listed above. Must not add new terms. */
   plain?: string[];
   related?: PolicyLink[];
+  /** Master Dashboard Site content page that may replace the built-in text (privacy, terms, refund). */
+  slug?: string;
 }) {
   return (
     <>
       <PageHero eyebrow={`Legal · Updated ${SITE.policyUpdated}`} title={title} intro={intro} crumbs={[{ label: crumb }]} topic="shield" calm />
       <Container className="max-w-3xl py-16" motion="calm">
-        <div className="space-y-10">
+        <MdLegalBody slug={slug ?? ""} fallback={<div className="space-y-10">
           {sections.map((s, i) => (
             <section key={s.h}>
               <h2 className="text-xl font-bold">
@@ -38,7 +42,7 @@ export function PolicyPage({
               </ul>
             </section>
           ))}
-        </div>
+        </div>} />
         {plain && plain.length > 0 && (
           <section className="mt-14 rounded-2xl border border-line bg-surface p-6">
             <h2 className="text-xl font-bold">What this means for you</h2>

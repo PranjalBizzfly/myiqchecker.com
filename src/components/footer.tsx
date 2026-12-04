@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BadgeCheck, CheckCircle2, FileText, LifeBuoy, Mail, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck, CheckCircle2, FileText, LifeBuoy, ShieldCheck, Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 import { SITE } from "@/lib/site";
 import { Logo } from "./logo";
@@ -7,6 +7,7 @@ import { KNOWN_PATHS, pageName, sectionEntries } from "@/content";
 import { SECTIONS, type SectionKey } from "@/content/sections";
 import { CORP_GROUPS } from "@/content/corp";
 import { ScrollTopButton } from "./scroll-top";
+import { MdBadges, MdCards, MdCtaButton, MdEmail, MdGroups, MdLegalLinks, MdPayments, MdSocials, MdText } from "./md-footer";
 
 /** Only ever link to routes that exist. */
 const has = (href: string) => KNOWN_PATHS.has(href);
@@ -118,7 +119,7 @@ export function Footer() {
       {/* Top pill tag sitting on the border */}
       <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2">
         <span className="block whitespace-nowrap rounded-b-2xl rounded-t-md bg-gradient-to-b from-[#6f7ae0] to-[#4f58b8] px-8 py-3 text-sm font-bold italic text-white shadow-[0_10px_40px_-10px_rgba(94,106,210,0.9)]">
-          Every Score, In Plain Sight
+          <MdText part="banner" builtIn="Every Score, In Plain Sight" />
         </span>
       </div>
 
@@ -131,29 +132,22 @@ export function Footer() {
               <Logo light />
             </Link>
             <p className="mt-6 text-[17px] leading-8 text-white/80">
-              Image-Based, Language-Independent IQ Assessment For Individuals And The Organizations That Test Them.
+              <MdText part="description" builtIn="Image-Based, Language-Independent IQ Assessment For Individuals And The Organizations That Test Them." />
             </p>
 
             <h2 className="mt-8 text-[12.5px] font-bold uppercase text-white" style={{ letterSpacing: "0.14em", fontFamily: "var(--font-body), system-ui, sans-serif" }}>
               Follow Us
             </h2>
-            <ul className="mt-4 flex gap-3">
-              {([
+            <MdSocials
+              builtIn={([
                 ["facebook", SITE.social.facebook, "Facebook"],
                 ["instagram", SITE.social.instagram, "Instagram"],
                 ["linkedin", SITE.social.linkedin, "LinkedIn"],
                 ["x", SITE.social.twitter, "X (Twitter)"],
                 ["youtube", SITE.social.youtube, "YouTube"],
-              ] as const).map(([icon, href, label]) => (
-                <li key={icon}>
-                  <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="flex size-10 items-center justify-center rounded-full border border-white/15 text-white/85 transition hover:-translate-y-0.5 hover:border-[color:var(--brand-fg)] hover:text-white">
-                    <SocialIcon name={icon} />
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <ul className="mt-8 space-y-3">
+              ] as const).map(([network, url, label]) => ({ network, url, label, logo: <SocialIcon name={network} /> }))}
+            />
+            <MdCards fallback={<ul className="mt-8 space-y-3">
               {FEATURE_CARDS.filter((c) => has(c.href)).map((c) => (
                 <li key={c.href}>
                   <Link href={c.href} className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition hover:border-[color:var(--brand-fg)]/50 hover:bg-white/[0.06]">
@@ -166,12 +160,10 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
-            </ul>
+            </ul>} />
 
-            <a href={`mailto:${SITE.email.hello}`} className="mt-8 flex items-center gap-3 border-y border-white/10 py-5 text-white/90 hover:text-white">
-              <Mail className="size-4 text-[var(--brand-fg)]" aria-hidden /> {SITE.email.hello}
-            </a>
-            <p className="mt-3 text-[13px] text-white/55">{SITE.hours}</p>
+            <MdEmail builtIn={SITE.email.hello} />
+            <p className="mt-3 text-[13px] text-white/55"><MdText part="hours" builtIn={SITE.hours} /></p>
 
             <div className="mt-8">
               <ColTitle>Results And Reports</ColTitle>
@@ -185,7 +177,7 @@ export function Footer() {
           </div>
 
           {/* Section columns */}
-          <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4 lg:gap-x-8">
+          <MdGroups fallback={<div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4 lg:gap-x-8">
             {MAIN_SECTIONS.filter((s) => s !== "results").map((s) => {
               const entries = sectionEntries(s);
               return (
@@ -200,21 +192,21 @@ export function Footer() {
                 </div>
               );
             })}
-          </div>
+          </div>} />
 
           {/* Why column */}
           <div className="xl:border-l xl:border-white/10 xl:pl-8">
             <ColTitle>Why MyIQChecker</ColTitle>
-            <ul className="space-y-3">
+            <MdBadges fallback={<ul className="space-y-3">
               {WHY.map((w) => (
                 <li key={w} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-[14.5px] font-semibold leading-5 text-white">
                   <CheckCircle2 className="size-4 shrink-0 text-[var(--brand-fg)]" aria-hidden /> {w}
                 </li>
               ))}
-            </ul>
-            <Link href="/contact?topic=org" className="mt-4 flex items-center justify-center gap-2 rounded-full border border-white/20 py-3.5 font-semibold text-white transition hover:border-[color:var(--brand-fg)]">
+            </ul>} />
+            <MdCtaButton fallback={<Link href="/contact?topic=org" className="mt-4 flex items-center justify-center gap-2 rounded-full border border-white/20 py-3.5 font-semibold text-white transition hover:border-[color:var(--brand-fg)]">
               <span className="size-2 rounded-full bg-[var(--brand-fg)] shadow-[0_0_10px_var(--brand-fg)]" aria-hidden /> Talk To Sales <ArrowRight className="size-4" />
-            </Link>
+            </Link>} />
             <a href={SITE.app.login} className="mt-4 flex items-center justify-between rounded-full bg-gradient-to-r from-[#5e6ad2] to-[#7a5ae0] px-6 py-4 font-bold uppercase tracking-[0.12em] text-white shadow-[0_18px_40px_-14px_rgba(94,106,210,0.9)] transition hover:brightness-110">
               Sign In <ArrowUpRight className="size-4" />
             </a>
@@ -254,32 +246,29 @@ export function Footer() {
       <div className="border-y border-white/10 bg-black/30">
         <div className="mx-auto flex max-w-[1800px] flex-col items-start justify-between gap-5 px-5 py-6 sm:px-10 lg:flex-row lg:items-center">
           <nav aria-label="Footer legal" className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[14.5px] text-white/75">
-            {[
-              ["Privacy", "/privacy-policy"],
-              ["Terms", "/terms-of-service"],
-              ["Cookies", "/legal/cookie-notice"],
-              ["Explore All Pages", "/site-map"],
-            ]
-              .filter(([, h]) => has(h))
-              .map(([l, h], i) => (
-                <span key={h} className="flex items-center gap-3">
-                  {i > 0 && <span className="size-1 rounded-full bg-white/30" aria-hidden />}
-                  <Link href={h} className="footer-link hover:text-white">{l}</Link>
-                </span>
-              ))}
+            <MdLegalLinks
+              builtIn={([
+                ["privacy", "Privacy", "/privacy-policy"],
+                ["terms", "Terms", "/terms-of-service"],
+                ["cookies", "Cookies", "/legal/cookie-notice"],
+                ["site-map", "Explore All Pages", "/site-map"],
+                ["our-other-products", "Our Other Products", "/our-other-products"],
+              ] as const)
+                .filter(([, , h]) => has(h))
+                .map(([slug, label, href]) => ({ slug, label, href }))}
+            />
             <span className="flex items-center gap-3">
               <span className="size-1 rounded-full bg-white/30" aria-hidden />
               <a href={SITE.app.login} className="footer-link hover:text-white">Sign In</a>
             </span>
           </nav>
           <div className="flex flex-wrap items-center gap-4">
-            <span className="text-[12.5px] font-bold uppercase tracking-[0.16em] text-white/80">We Accept</span>
-            <PaymentCards />
+            <MdPayments title="We Accept" fallback={<PaymentCards />} marks={{}} />
           </div>
         </div>
       </div>
       <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-5 py-6 text-center text-[14px] text-white/65">
-        <span>© 2026 MyIQChecker. All Rights Reserved.</span>
+        <span><MdText part="copyright" builtIn="© {year} MyIQChecker. All Rights Reserved." /></span>
         <span className="font-semibold text-white">
           Made With{" "}
           <a href="https://mengo.si" target="_blank" rel="noopener noreferrer" className="text-[var(--brand-fg)] underline underline-offset-2 hover:text-white">
@@ -288,7 +277,7 @@ export function Footer() {
         </span>
       </p>
       <p className="flex items-center justify-center gap-2 pb-6 text-[12px] text-white/45">
-        <BadgeCheck className="size-3.5" aria-hidden /> Reports are informational and are not a clinical or diagnostic psychological assessment.
+        <BadgeCheck className="size-3.5" aria-hidden /> <MdText part="disclaimer" builtIn="Reports are informational and are not a clinical or diagnostic psychological assessment." />
       </p>
       <ScrollTopButton />
     </footer>

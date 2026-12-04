@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <PolicyPage
+      slug="privacy"
       crumb="Privacy Policy"
       title="Privacy Policy"
       intro="What data MyIQChecker collects, why, where it's stored, and the rights you have over it."

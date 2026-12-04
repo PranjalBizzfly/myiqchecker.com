@@ -1,0 +1,1728 @@
+{
+  "content": {
+    "header": {
+      "nav": [
+        {
+          "label": "Home",
+          "url": "/"
+        },
+        {
+          "label": "Individuals",
+          "url": "/for-individuals",
+          "children": [
+            {
+              "label": "For Individuals",
+              "url": "/for-individuals"
+            },
+            {
+              "label": "Free Sample Test",
+              "url": "/free-sample-test"
+            },
+            {
+              "label": "How It Works",
+              "url": "/how-it-works"
+            },
+            {
+              "label": "Personal IQ Test",
+              "url": "/individuals/personal-iq-test"
+            },
+            {
+              "label": "Free Trial Walkthrough",
+              "url": "/individuals/free-trial-walkthrough"
+            },
+            {
+              "label": "Signup Process",
+              "url": "/individuals/signup-process"
+            },
+            {
+              "label": "What You Get For $3.99",
+              "url": "/individuals/what-you-get-for-3-99"
+            },
+            {
+              "label": "For Students",
+              "url": "/individuals/for-students"
+            },
+            {
+              "label": "Composite IQ Score",
+              "url": "/results/composite-iq-score"
+            },
+            {
+              "label": "Percentile Rank",
+              "url": "/results/percentile-rank"
+            },
+            {
+              "label": "Bell Curve Placement",
+              "url": "/results/bell-curve-placement"
+            },
+            {
+              "label": "Score Bands",
+              "url": "/results/score-bands"
+            },
+            {
+              "label": "Sub-Skill Bands Overview",
+              "url": "/results/sub-skill-bands-overview"
+            },
+            {
+              "label": "Geographic Benchmark",
+              "url": "/results/geographic-benchmark"
+            },
+            {
+              "label": "Downloading Your PDF",
+              "url": "/results/downloading-your-pdf"
+            },
+            {
+              "label": "Sample Report",
+              "url": "/sample-report"
+            },
+            {
+              "label": "How To Prepare For An Online IQ Test",
+              "url": "/guides/how-to-prepare-for-an-online-iq-test"
+            },
+            {
+              "label": "The Night Before Your IQ Test",
+              "url": "/guides/the-night-before-your-iq-test"
+            },
+            {
+              "label": "Setting Up Your Test Space",
+              "url": "/guides/setting-up-your-test-space"
+            },
+            {
+              "label": "Device And Connection Checklist",
+              "url": "/guides/device-and-connection-checklist"
+            },
+            {
+              "label": "Pacing A 20-Minute Test",
+              "url": "/guides/pacing-a-20-minute-test"
+            },
+            {
+              "label": "Handling Hard Questions",
+              "url": "/guides/handling-hard-questions"
+            },
+            {
+              "label": "Staying Calm During An IQ Test",
+              "url": "/guides/staying-calm-during-an-iq-test"
+            },
+            {
+              "label": "Retaking The Test",
+              "url": "/individuals/retaking-the-test"
+            },
+            {
+              "label": "Tracking Over Time",
+              "url": "/individuals/tracking-over-time"
+            },
+            {
+              "label": "Comparing Attempts",
+              "url": "/individuals/comparing-attempts"
+            },
+            {
+              "label": "Why Scores Vary",
+              "url": "/results/why-scores-vary"
+            },
+            {
+              "label": "Reading Your Report Step By Step",
+              "url": "/guides/reading-your-report-step-by-step"
+            },
+            {
+              "label": "Testing With A Friend",
+              "url": "/individuals/testing-with-a-friend"
+            },
+            {
+              "label": "Refer And Earn",
+              "url": "/individuals/refer-and-earn"
+            }
+          ]
+        },
+        {
+          "label": "Organizations",
+          "url": "/for-organizations",
+          "children": [
+            {
+              "label": "For Organizations",
+              "url": "/for-organizations"
+            },
+            {
+              "label": "Team Assessment Overview",
+              "url": "/organizations/team-assessment-overview"
+            },
+            {
+              "label": "Candidate Assessment",
+              "url": "/organizations/candidate-assessment"
+            },
+            {
+              "label": "Employee Development",
+              "url": "/organizations/employee-development"
+            },
+            {
+              "label": "Recruitment Workflow",
+              "url": "/organizations/recruitment-workflow"
+            },
+            {
+              "label": "HR Teams",
+              "url": "/organizations/hr-teams"
+            },
+            {
+              "label": "Recruiters And Agencies",
+              "url": "/organizations/recruiters-and-agencies"
+            },
+            {
+              "label": "Educators",
+              "url": "/organizations/educators"
+            },
+            {
+              "label": "Bulk Testing",
+              "url": "/organizations/bulk-testing"
+            },
+            {
+              "label": "CSV Bulk Invites",
+              "url": "/organizations/csv-bulk-invites"
+            },
+            {
+              "label": "Magic-Link Invitations",
+              "url": "/organizations/magic-link-invitations"
+            },
+            {
+              "label": "Branded Reports",
+              "url": "/organizations/branded-reports"
+            },
+            {
+              "label": "Owner Role",
+              "url": "/organizations/owner-role"
+            },
+            {
+              "label": "Audit Log",
+              "url": "/organizations/audit-log"
+            },
+            {
+              "label": "Enterprise",
+              "url": "/organizations/enterprise"
+            },
+            {
+              "label": "Sales",
+              "url": "/contact/sales"
+            },
+            {
+              "label": "How Credits Work",
+              "url": "/credits/how-credits-work"
+            },
+            {
+              "label": "Organization Credit Pools",
+              "url": "/credits/organization-credit-pools"
+            },
+            {
+              "label": "Allocating Credits Across Teams",
+              "url": "/credits/allocating-credits-across-teams"
+            },
+            {
+              "label": "Eight-Day Reservation Return",
+              "url": "/credits/eight-day-reservation-return"
+            },
+            {
+              "label": "Credits Never Expire",
+              "url": "/credits/credits-never-expire"
+            },
+            {
+              "label": "Organization Pro-Rata Refunds",
+              "url": "/credits/organization-pro-rata-refunds"
+            },
+            {
+              "label": "Multi-Currency Billing",
+              "url": "/organizations/multi-currency-billing"
+            },
+            {
+              "label": "API Overview",
+              "url": "/api-integrations/api-overview"
+            },
+            {
+              "label": "Webhooks Overview",
+              "url": "/api-integrations/webhooks-overview"
+            },
+            {
+              "label": "Test-Completion Event",
+              "url": "/api-integrations/test-completion-event"
+            },
+            {
+              "label": "Sending Results To Your Tools",
+              "url": "/api-integrations/sending-results-to-your-tools"
+            },
+            {
+              "label": "Planning An Integration",
+              "url": "/api-integrations/planning-an-integration"
+            },
+            {
+              "label": "Security And Data Handling",
+              "url": "/api-integrations/security-and-data-handling"
+            },
+            {
+              "label": "API vs Bulk CSV Invites",
+              "url": "/api-integrations/api-vs-bulk-csv-invites"
+            }
+          ]
+        },
+        {
+          "label": "Learn",
+          "url": "/learn",
+          "children": [
+            {
+              "label": "What Is IQ?",
+              "url": "/learn/what-is-iq"
+            },
+            {
+              "label": "What IQ Tests Measure",
+              "url": "/learn/what-iq-tests-measure"
+            },
+            {
+              "label": "History Of Intelligence Testing",
+              "url": "/learn/history-of-intelligence-testing"
+            },
+            {
+              "label": "IQ Score Ranges And Labels",
+              "url": "/learn/iq-score-ranges-and-labels"
+            },
+            {
+              "label": "Percentiles Explained",
+              "url": "/learn/percentiles-explained"
+            },
+            {
+              "label": "Normal Distribution",
+              "url": "/learn/normal-distribution"
+            },
+            {
+              "label": "Flynn Effect",
+              "url": "/learn/flynn-effect"
+            },
+            {
+              "label": "Common IQ Myths",
+              "url": "/learn/common-iq-myths"
+            },
+            {
+              "label": "General Intelligence (g Factor)",
+              "url": "/learn/general-intelligence-g-factor"
+            },
+            {
+              "label": "Cattell-Horn-Carroll Theory",
+              "url": "/learn/cattell-horn-carroll-theory"
+            },
+            {
+              "label": "Fluid vs Crystallized Intelligence",
+              "url": "/learn/fluid-vs-crystallized-intelligence"
+            },
+            {
+              "label": "Gardner Multiple Intelligences",
+              "url": "/learn/gardner-multiple-intelligences"
+            },
+            {
+              "label": "Emotional Intelligence vs IQ",
+              "url": "/learn/emotional-intelligence-vs-iq"
+            },
+            {
+              "label": "Can You Raise Your IQ?",
+              "url": "/learn/can-you-raise-your-iq"
+            },
+            {
+              "label": "Raven's Progressive Matrices",
+              "url": "/learn/ravens-progressive-matrices"
+            },
+            {
+              "label": "Pattern Recognition",
+              "url": "/cognitive-skills/pattern-recognition"
+            },
+            {
+              "label": "Abstract Reasoning",
+              "url": "/cognitive-skills/abstract-reasoning"
+            },
+            {
+              "label": "Spatial Reasoning",
+              "url": "/cognitive-skills/spatial-reasoning"
+            },
+            {
+              "label": "Working Memory",
+              "url": "/cognitive-skills/working-memory"
+            },
+            {
+              "label": "Processing Speed",
+              "url": "/cognitive-skills/processing-speed"
+            },
+            {
+              "label": "Logical Reasoning",
+              "url": "/cognitive-skills/logical-reasoning"
+            },
+            {
+              "label": "Matrix Reasoning",
+              "url": "/cognitive-skills/matrix-reasoning"
+            },
+            {
+              "label": "Problem Solving",
+              "url": "/cognitive-skills/problem-solving"
+            },
+            {
+              "label": "Science",
+              "url": "/science"
+            },
+            {
+              "label": "Picture-Based Questions",
+              "url": "/platform/picture-based-questions"
+            },
+            {
+              "label": "Scoring Formula",
+              "url": "/platform/scoring-formula"
+            },
+            {
+              "label": "Quarterly Norm Refresh",
+              "url": "/platform/quarterly-norm-refresh"
+            },
+            {
+              "label": "Ten-Page Report",
+              "url": "/platform/ten-page-report"
+            },
+            {
+              "label": "Fairness Review",
+              "url": "/platform/fairness-review"
+            },
+            {
+              "label": "Compare",
+              "url": "/compare"
+            }
+          ]
+        },
+        {
+          "label": "Resources",
+          "url": "/help",
+          "children": [
+            {
+              "label": "Is The Trial Free?",
+              "url": "/help/is-the-trial-free"
+            },
+            {
+              "label": "Can I Retake?",
+              "url": "/help/can-i-retake"
+            },
+            {
+              "label": "Creating An Account",
+              "url": "/help/creating-an-account"
+            },
+            {
+              "label": "Signing In And Password Reset",
+              "url": "/help/signing-in-and-password-reset"
+            },
+            {
+              "label": "Test Interrupted",
+              "url": "/help/test-interrupted"
+            },
+            {
+              "label": "Billing Questions",
+              "url": "/help/billing-questions"
+            },
+            {
+              "label": "Contacting Support",
+              "url": "/help/contacting-support"
+            },
+            {
+              "label": "FAQ",
+              "url": "/faq"
+            },
+            {
+              "label": "Using Assessments In A Learning Context",
+              "url": "/guides/using-assessments-in-a-learning-context"
+            },
+            {
+              "label": "Cohort Testing Setup For Educators",
+              "url": "/guides/cohort-testing-setup-for-educators"
+            },
+            {
+              "label": "Consent For Assessment In Education",
+              "url": "/guides/consent-for-assessment-in-education"
+            },
+            {
+              "label": "Discussing Results With Learners",
+              "url": "/guides/discussing-results-with-learners"
+            },
+            {
+              "label": "Avoiding Labelling Learners",
+              "url": "/guides/avoiding-labelling-learners"
+            },
+            {
+              "label": "Age And Parental Consent Rules",
+              "url": "/guides/age-and-parental-consent-rules"
+            },
+            {
+              "label": "Using Cognitive Assessments Responsibly In Hiring",
+              "url": "/guides/using-cognitive-assessments-responsibly-in-hiring"
+            },
+            {
+              "label": "Privacy Policy",
+              "url": "/privacy-policy"
+            },
+            {
+              "label": "Terms Of Service",
+              "url": "/terms-of-service"
+            },
+            {
+              "label": "Refund Policy",
+              "url": "/refund-policy"
+            },
+            {
+              "label": "Your Data Rights",
+              "url": "/legal/your-data-rights"
+            },
+            {
+              "label": "Data Retention",
+              "url": "/legal/data-retention"
+            },
+            {
+              "label": "Data Location And Security",
+              "url": "/legal/data-location-and-security"
+            },
+            {
+              "label": "Children's Privacy And Age",
+              "url": "/legal/childrens-privacy-and-age"
+            },
+            {
+              "label": "About",
+              "url": "/about"
+            },
+            {
+              "label": "Contact",
+              "url": "/contact"
+            },
+            {
+              "label": "Pricing",
+              "url": "/pricing"
+            },
+            {
+              "label": "Sample Report",
+              "url": "/sample-report"
+            },
+            {
+              "label": "Free Sample Test",
+              "url": "/free-sample-test"
+            },
+            {
+              "label": "Site Map",
+              "url": "/site-map"
+            },
+            {
+              "label": "Our Other Products",
+              "url": "/our-other-products"
+            }
+          ]
+        },
+        {
+          "label": "Pricing",
+          "url": "/pricing"
+        }
+      ],
+      "buttons": [
+        {
+          "label": "Contact",
+          "url": "/contact",
+          "plain": true
+        },
+        {
+          "label": "Sign In",
+          "url": "https://myiqchecker.com/login"
+        },
+        {
+          "label": "Take Free Test",
+          "url": "https://myiqchecker.com/start",
+          "primary": true
+        }
+      ],
+      "search_placeholder": "Search tests, reports, guides...",
+      "show_socials": false,
+      "show_contact": false
+    },
+    "brand": {
+      "banner": "Every Score, In Plain Sight",
+      "description": "Image-Based, Language-Independent IQ Assessment For Individuals And The Organizations That Test Them.",
+      "copyright": "© {year} MyIQChecker. All Rights Reserved.",
+      "disclaimer": "Reports are informational and are not a clinical or diagnostic psychological assessment."
+    },
+    "contact": {
+      "support_email": "hello@myiqchecker.com",
+      "hours": "Mon–Fri · 9:00–18:00 IST"
+    },
+    "socials": {
+      "facebook": "https://facebook.com/myiqchecker",
+      "instagram": "https://instagram.com/myiqchecker",
+      "linkedin": "https://linkedin.com/company/myiqchecker",
+      "x": "https://twitter.com/myiqchecker",
+      "youtube": "https://youtube.com/@myiqchecker"
+    },
+    "social_order": [
+      "facebook",
+      "instagram",
+      "linkedin",
+      "x",
+      "youtube"
+    ],
+    "social_placement": "brand",
+    "groups": [
+      {
+        "title": "Results And Reports",
+        "links": [
+          {
+            "label": "Composite IQ Score",
+            "url": "/results/composite-iq-score"
+          },
+          {
+            "label": "Percentile Rank",
+            "url": "/results/percentile-rank"
+          },
+          {
+            "label": "Bell Curve Placement",
+            "url": "/results/bell-curve-placement"
+          },
+          {
+            "label": "Score Bands",
+            "url": "/results/score-bands"
+          },
+          {
+            "label": "Sub-Skill Bands Overview",
+            "url": "/results/sub-skill-bands-overview"
+          },
+          {
+            "label": "Pattern Recognition Result",
+            "url": "/results/pattern-recognition-result"
+          },
+          {
+            "label": "Abstract Reasoning Result",
+            "url": "/results/abstract-reasoning-result"
+          },
+          {
+            "label": "Symmetry Result",
+            "url": "/results/symmetry-result"
+          },
+          {
+            "label": "All 20 Pages",
+            "url": "/results"
+          }
+        ]
+      },
+      {
+        "title": "Platform",
+        "links": [
+          {
+            "label": "Picture-Based Questions",
+            "url": "/platform/picture-based-questions"
+          },
+          {
+            "label": "Pattern Recognition",
+            "url": "/platform/pattern-recognition"
+          },
+          {
+            "label": "Abstract Reasoning",
+            "url": "/platform/abstract-reasoning"
+          },
+          {
+            "label": "Symmetry",
+            "url": "/platform/symmetry"
+          },
+          {
+            "label": "Visual Sequencing",
+            "url": "/platform/visual-sequencing"
+          },
+          {
+            "label": "Item Selection And Difficulty",
+            "url": "/platform/item-selection-and-difficulty"
+          },
+          {
+            "label": "Scoring Formula",
+            "url": "/platform/scoring-formula"
+          },
+          {
+            "label": "Time Bonus",
+            "url": "/platform/time-bonus"
+          },
+          {
+            "label": "All 20 Pages",
+            "url": "/platform"
+          }
+        ]
+      },
+      {
+        "title": "Individuals",
+        "links": [
+          {
+            "label": "Personal IQ Test",
+            "url": "/individuals/personal-iq-test"
+          },
+          {
+            "label": "Online IQ Testing",
+            "url": "/individuals/online-iq-testing"
+          },
+          {
+            "label": "Free Trial Walkthrough",
+            "url": "/individuals/free-trial-walkthrough"
+          },
+          {
+            "label": "Unlocking The Full Report",
+            "url": "/individuals/unlocking-the-full-report"
+          },
+          {
+            "label": "Signup Process",
+            "url": "/individuals/signup-process"
+          },
+          {
+            "label": "Locked Preview Explained",
+            "url": "/individuals/locked-preview-explained"
+          },
+          {
+            "label": "Retaking The Test",
+            "url": "/individuals/retaking-the-test"
+          },
+          {
+            "label": "Tracking Over Time",
+            "url": "/individuals/tracking-over-time"
+          },
+          {
+            "label": "All 20 Pages",
+            "url": "/individuals"
+          }
+        ]
+      },
+      {
+        "title": "Organizations",
+        "links": [
+          {
+            "label": "Team Assessment Overview",
+            "url": "/organizations/team-assessment-overview"
+          },
+          {
+            "label": "Candidate Assessment",
+            "url": "/organizations/candidate-assessment"
+          },
+          {
+            "label": "Employee Development",
+            "url": "/organizations/employee-development"
+          },
+          {
+            "label": "Bulk Testing",
+            "url": "/organizations/bulk-testing"
+          },
+          {
+            "label": "Credit Pools",
+            "url": "/organizations/credit-pools"
+          },
+          {
+            "label": "CSV Bulk Invites",
+            "url": "/organizations/csv-bulk-invites"
+          },
+          {
+            "label": "Magic-Link Invitations",
+            "url": "/organizations/magic-link-invitations"
+          },
+          {
+            "label": "Candidate Experience",
+            "url": "/organizations/candidate-experience"
+          },
+          {
+            "label": "All 30 Pages",
+            "url": "/organizations"
+          }
+        ]
+      },
+      {
+        "title": "Credits",
+        "links": [
+          {
+            "label": "How Credits Work",
+            "url": "/credits/how-credits-work"
+          },
+          {
+            "label": "Single Test vs 3-Pack",
+            "url": "/credits/single-test-vs-3-pack"
+          },
+          {
+            "label": "Buying Credits",
+            "url": "/credits/buying-credits"
+          },
+          {
+            "label": "Currencies",
+            "url": "/credits/currencies"
+          },
+          {
+            "label": "Transferring Credits To A Friend",
+            "url": "/credits/transferring-credits-to-a-friend"
+          },
+          {
+            "label": "Refer And Earn Credits",
+            "url": "/credits/refer-and-earn-credits"
+          },
+          {
+            "label": "Organization Credit Pools",
+            "url": "/credits/organization-credit-pools"
+          },
+          {
+            "label": "Allocating Credits Across Teams",
+            "url": "/credits/allocating-credits-across-teams"
+          },
+          {
+            "label": "All 15 Pages",
+            "url": "/credits"
+          }
+        ]
+      },
+      {
+        "title": "API Integrations",
+        "links": [
+          {
+            "label": "API Overview",
+            "url": "/api-integrations/api-overview"
+          },
+          {
+            "label": "Webhooks Overview",
+            "url": "/api-integrations/webhooks-overview"
+          },
+          {
+            "label": "Test-Completion Event",
+            "url": "/api-integrations/test-completion-event"
+          },
+          {
+            "label": "Refund Event",
+            "url": "/api-integrations/refund-event"
+          },
+          {
+            "label": "Transfer Event",
+            "url": "/api-integrations/transfer-event"
+          },
+          {
+            "label": "Sending Results To Your Tools",
+            "url": "/api-integrations/sending-results-to-your-tools"
+          },
+          {
+            "label": "Planning An Integration",
+            "url": "/api-integrations/planning-an-integration"
+          },
+          {
+            "label": "Security And Data Handling",
+            "url": "/api-integrations/security-and-data-handling"
+          },
+          {
+            "label": "All 10 Pages",
+            "url": "/api-integrations"
+          }
+        ]
+      },
+      {
+        "title": "Learn",
+        "links": [
+          {
+            "label": "What Is IQ?",
+            "url": "/learn/what-is-iq"
+          },
+          {
+            "label": "What IQ Tests Measure",
+            "url": "/learn/what-iq-tests-measure"
+          },
+          {
+            "label": "History Of Intelligence Testing",
+            "url": "/learn/history-of-intelligence-testing"
+          },
+          {
+            "label": "Binet And Simon",
+            "url": "/learn/binet-and-simon"
+          },
+          {
+            "label": "Stanford-Binet",
+            "url": "/learn/stanford-binet"
+          },
+          {
+            "label": "Wechsler Scales",
+            "url": "/learn/wechsler-scales"
+          },
+          {
+            "label": "Army Alpha And Beta",
+            "url": "/learn/army-alpha-and-beta"
+          },
+          {
+            "label": "Raven's Progressive Matrices",
+            "url": "/learn/ravens-progressive-matrices"
+          },
+          {
+            "label": "All 60 Pages",
+            "url": "/learn"
+          }
+        ]
+      },
+      {
+        "title": "Cognitive Skills",
+        "links": [
+          {
+            "label": "Pattern Recognition",
+            "url": "/cognitive-skills/pattern-recognition"
+          },
+          {
+            "label": "Abstract Reasoning",
+            "url": "/cognitive-skills/abstract-reasoning"
+          },
+          {
+            "label": "Symmetry Perception",
+            "url": "/cognitive-skills/symmetry-perception"
+          },
+          {
+            "label": "Visual Sequencing",
+            "url": "/cognitive-skills/visual-sequencing"
+          },
+          {
+            "label": "Pattern Recognition In Picture Items",
+            "url": "/cognitive-skills/pattern-recognition-in-picture-items"
+          },
+          {
+            "label": "Abstract Reasoning In Picture Items",
+            "url": "/cognitive-skills/abstract-reasoning-in-picture-items"
+          },
+          {
+            "label": "Symmetry In Picture Items",
+            "url": "/cognitive-skills/symmetry-in-picture-items"
+          },
+          {
+            "label": "Visual Sequencing In Picture Items",
+            "url": "/cognitive-skills/visual-sequencing-in-picture-items"
+          },
+          {
+            "label": "All 30 Pages",
+            "url": "/cognitive-skills"
+          }
+        ]
+      },
+      {
+        "title": "Guides",
+        "links": [
+          {
+            "label": "How To Prepare For An Online IQ Test",
+            "url": "/guides/how-to-prepare-for-an-online-iq-test"
+          },
+          {
+            "label": "The Night Before Your IQ Test",
+            "url": "/guides/the-night-before-your-iq-test"
+          },
+          {
+            "label": "Setting Up Your Test Space",
+            "url": "/guides/setting-up-your-test-space"
+          },
+          {
+            "label": "Device And Connection Checklist",
+            "url": "/guides/device-and-connection-checklist"
+          },
+          {
+            "label": "Pacing A 20-Minute Test",
+            "url": "/guides/pacing-a-20-minute-test"
+          },
+          {
+            "label": "Handling Hard Questions",
+            "url": "/guides/handling-hard-questions"
+          },
+          {
+            "label": "Staying Calm During An IQ Test",
+            "url": "/guides/staying-calm-during-an-iq-test"
+          },
+          {
+            "label": "What To Do After Your IQ Test",
+            "url": "/guides/what-to-do-after-your-iq-test"
+          },
+          {
+            "label": "All 40 Pages",
+            "url": "/guides"
+          }
+        ]
+      },
+      {
+        "title": "Help",
+        "links": [
+          {
+            "label": "Is The Trial Free?",
+            "url": "/help/is-the-trial-free"
+          },
+          {
+            "label": "Why Image-Based Questions?",
+            "url": "/help/why-image-based-questions"
+          },
+          {
+            "label": "Which Sub-Skills?",
+            "url": "/help/which-sub-skills"
+          },
+          {
+            "label": "Can I Retake?",
+            "url": "/help/can-i-retake"
+          },
+          {
+            "label": "Currencies",
+            "url": "/help/currencies"
+          },
+          {
+            "label": "Eight-Day Credit Return",
+            "url": "/help/eight-day-credit-return"
+          },
+          {
+            "label": "Organization Roles",
+            "url": "/help/organization-roles"
+          },
+          {
+            "label": "Sending Credits To Another Organization",
+            "url": "/help/sending-credits-to-another-organization"
+          },
+          {
+            "label": "All 20 Pages",
+            "url": "/help"
+          }
+        ]
+      },
+      {
+        "title": "Legal",
+        "links": [
+          {
+            "label": "Data Retention",
+            "url": "/legal/data-retention"
+          },
+          {
+            "label": "Your Data Rights",
+            "url": "/legal/your-data-rights"
+          },
+          {
+            "label": "Children's Privacy And Age",
+            "url": "/legal/childrens-privacy-and-age"
+          },
+          {
+            "label": "Acceptable Use And Honest Testing",
+            "url": "/legal/acceptable-use-and-honest-testing"
+          },
+          {
+            "label": "Credits And Account Terms",
+            "url": "/legal/credits-and-account-terms"
+          },
+          {
+            "label": "Chargebacks And Disputes",
+            "url": "/legal/chargebacks-and-disputes"
+          },
+          {
+            "label": "Data Location And Security",
+            "url": "/legal/data-location-and-security"
+          },
+          {
+            "label": "All 7 Pages",
+            "url": "/legal"
+          }
+        ]
+      },
+      {
+        "title": "Compare",
+        "links": [
+          {
+            "label": "MyIQChecker vs Other IQ Tests",
+            "url": "/compare/myiqchecker-vs-other-iq-tests"
+          },
+          {
+            "label": "All 1 Pages",
+            "url": "/compare"
+          }
+        ]
+      },
+      {
+        "title": "Solutions",
+        "links": [
+          {
+            "label": "For Students",
+            "url": "/individuals/for-students"
+          },
+          {
+            "label": "For Self-Learners",
+            "url": "/individuals/for-self-learners"
+          },
+          {
+            "label": "Adults Returning To Testing",
+            "url": "/individuals/adults-returning-to-testing"
+          },
+          {
+            "label": "HR Teams",
+            "url": "/organizations/hr-teams"
+          },
+          {
+            "label": "Recruiters And Agencies",
+            "url": "/organizations/recruiters-and-agencies"
+          },
+          {
+            "label": "Educators",
+            "url": "/organizations/educators"
+          },
+          {
+            "label": "Enterprise",
+            "url": "/organizations/enterprise"
+          },
+          {
+            "label": "All 7 Pages",
+            "url": "/for-organizations"
+          }
+        ]
+      },
+      {
+        "title": "About Us",
+        "links": [
+          {
+            "label": "Our Story",
+            "url": "/about/our-story"
+          },
+          {
+            "label": "Mission & Vision",
+            "url": "/about/mission-and-vision"
+          },
+          {
+            "label": "Values",
+            "url": "/about/values"
+          },
+          {
+            "label": "Leadership",
+            "url": "/about/leadership"
+          },
+          {
+            "label": "Team",
+            "url": "/about/team"
+          },
+          {
+            "label": "Locations",
+            "url": "/about/locations"
+          },
+          {
+            "label": "Awards & Recognition",
+            "url": "/about/awards-and-recognition"
+          }
+        ]
+      },
+      {
+        "title": "Products & Solutions",
+        "links": [
+          {
+            "label": "Products",
+            "url": "/products"
+          },
+          {
+            "label": "Services",
+            "url": "/services"
+          },
+          {
+            "label": "Solutions",
+            "url": "/solutions"
+          },
+          {
+            "label": "Industries",
+            "url": "/industries"
+          }
+        ]
+      },
+      {
+        "title": "Customers",
+        "links": [
+          {
+            "label": "Customers",
+            "url": "/customers"
+          },
+          {
+            "label": "Case Studies",
+            "url": "/case-studies"
+          },
+          {
+            "label": "Testimonials",
+            "url": "/testimonials"
+          },
+          {
+            "label": "Success Stories",
+            "url": "/success-stories"
+          }
+        ]
+      },
+      {
+        "title": "Resource Library",
+        "links": [
+          {
+            "label": "Resources",
+            "url": "/resources"
+          },
+          {
+            "label": "Blog",
+            "url": "/blog"
+          },
+          {
+            "label": "Insights",
+            "url": "/insights"
+          },
+          {
+            "label": "Reports",
+            "url": "/reports"
+          },
+          {
+            "label": "Whitepapers",
+            "url": "/whitepapers"
+          },
+          {
+            "label": "Webinars",
+            "url": "/webinars"
+          },
+          {
+            "label": "Events",
+            "url": "/events"
+          }
+        ]
+      },
+      {
+        "title": "Partners & Vendors",
+        "links": [
+          {
+            "label": "Partners",
+            "url": "/partners"
+          },
+          {
+            "label": "Become a Partner",
+            "url": "/partners/become-a-partner"
+          },
+          {
+            "label": "Find a Partner",
+            "url": "/partners/find-a-partner"
+          },
+          {
+            "label": "Vendors",
+            "url": "/vendors"
+          },
+          {
+            "label": "Become a Vendor",
+            "url": "/vendors/become-a-vendor"
+          },
+          {
+            "label": "Vendor Requirements",
+            "url": "/vendors/vendor-requirements"
+          },
+          {
+            "label": "Vendor Policies",
+            "url": "/vendors/vendor-policies"
+          },
+          {
+            "label": "Affiliates",
+            "url": "/affiliates"
+          },
+          {
+            "label": "Join Affiliates",
+            "url": "/affiliates/join-affiliates"
+          },
+          {
+            "label": "Affiliate Terms",
+            "url": "/affiliates/affiliate-terms"
+          }
+        ]
+      },
+      {
+        "title": "Corporate",
+        "links": [
+          {
+            "label": "Careers",
+            "url": "/careers"
+          },
+          {
+            "label": "News",
+            "url": "/news"
+          },
+          {
+            "label": "Media",
+            "url": "/media"
+          },
+          {
+            "label": "Investors",
+            "url": "/investors"
+          },
+          {
+            "label": "Sustainability",
+            "url": "/sustainability"
+          },
+          {
+            "label": "ESG",
+            "url": "/esg"
+          },
+          {
+            "label": "CSR",
+            "url": "/csr"
+          },
+          {
+            "label": "Governance",
+            "url": "/governance"
+          }
+        ]
+      },
+      {
+        "title": "Trust & Security",
+        "links": [
+          {
+            "label": "Trust",
+            "url": "/trust"
+          },
+          {
+            "label": "Security",
+            "url": "/trust/security"
+          },
+          {
+            "label": "Privacy",
+            "url": "/trust/privacy"
+          },
+          {
+            "label": "Compliance",
+            "url": "/trust/compliance"
+          },
+          {
+            "label": "Certifications",
+            "url": "/trust/certifications"
+          },
+          {
+            "label": "Responsible Disclosure",
+            "url": "/trust/responsible-disclosure"
+          }
+        ]
+      },
+      {
+        "title": "Feedback & Speak Up",
+        "links": [
+          {
+            "label": "Feedback",
+            "url": "/feedback"
+          },
+          {
+            "label": "Complaints",
+            "url": "/feedback/complaints"
+          },
+          {
+            "label": "Speak Up",
+            "url": "/speak-up"
+          },
+          {
+            "label": "Anonymous Report",
+            "url": "/speak-up/anonymous-report"
+          },
+          {
+            "label": "Ethics",
+            "url": "/speak-up/ethics"
+          },
+          {
+            "label": "Workplace",
+            "url": "/speak-up/workplace"
+          },
+          {
+            "label": "Whistleblower",
+            "url": "/speak-up/whistleblower"
+          }
+        ]
+      },
+      {
+        "title": "Support & Contact",
+        "links": [
+          {
+            "label": "Support",
+            "url": "/support"
+          },
+          {
+            "label": "Help Centre",
+            "url": "/support/help-centre"
+          },
+          {
+            "label": "Support FAQ",
+            "url": "/support/support-faq"
+          },
+          {
+            "label": "Contact Support",
+            "url": "/support/contact-support"
+          },
+          {
+            "label": "Sales",
+            "url": "/contact/sales"
+          },
+          {
+            "label": "Media",
+            "url": "/contact/media"
+          },
+          {
+            "label": "Partnerships",
+            "url": "/contact/partnerships"
+          },
+          {
+            "label": "Locations",
+            "url": "/contact/locations"
+          }
+        ]
+      },
+      {
+        "title": "Legal Documents",
+        "links": [
+          {
+            "label": "Terms Summary",
+            "url": "/legal/terms-summary"
+          },
+          {
+            "label": "Privacy Summary",
+            "url": "/legal/privacy-summary"
+          },
+          {
+            "label": "Cookie Notice",
+            "url": "/legal/cookie-notice"
+          },
+          {
+            "label": "Accessibility",
+            "url": "/legal/accessibility"
+          },
+          {
+            "label": "Notices",
+            "url": "/legal/notices"
+          },
+          {
+            "label": "Disclaimer",
+            "url": "/legal/disclaimer"
+          },
+          {
+            "label": "Licenses",
+            "url": "/legal/licenses"
+          },
+          {
+            "label": "Data Processing Agreement",
+            "url": "/legal/data-processing-agreement"
+          }
+        ]
+      },
+      {
+        "title": "Customer Ecosystem",
+        "links": [
+          {
+            "label": "Account",
+            "url": "/ecosystem/account"
+          },
+          {
+            "label": "Portal",
+            "url": "/ecosystem/portal"
+          },
+          {
+            "label": "Support",
+            "url": "/ecosystem/support"
+          },
+          {
+            "label": "Community",
+            "url": "/ecosystem/community"
+          },
+          {
+            "label": "Academy",
+            "url": "/ecosystem/academy"
+          },
+          {
+            "label": "Billing",
+            "url": "/ecosystem/billing"
+          },
+          {
+            "label": "Onboarding",
+            "url": "/ecosystem/onboarding"
+          },
+          {
+            "label": "Feedback",
+            "url": "/ecosystem/feedback"
+          }
+        ]
+      },
+      {
+        "title": "Business Ecosystem",
+        "links": [
+          {
+            "label": "Partners",
+            "url": "/ecosystem/partners"
+          },
+          {
+            "label": "Vendors",
+            "url": "/ecosystem/vendors"
+          },
+          {
+            "label": "Affiliates",
+            "url": "/ecosystem/affiliates"
+          },
+          {
+            "label": "Resellers",
+            "url": "/ecosystem/resellers"
+          },
+          {
+            "label": "Marketplace",
+            "url": "/ecosystem/marketplace"
+          },
+          {
+            "label": "Procurement",
+            "url": "/ecosystem/procurement"
+          }
+        ]
+      },
+      {
+        "title": "Technology Ecosystem",
+        "links": [
+          {
+            "label": "Developers",
+            "url": "/ecosystem/developers"
+          },
+          {
+            "label": "Docs",
+            "url": "/ecosystem/docs"
+          },
+          {
+            "label": "API",
+            "url": "/ecosystem/api"
+          },
+          {
+            "label": "Status",
+            "url": "/ecosystem/status"
+          },
+          {
+            "label": "Integrations",
+            "url": "/ecosystem/integrations"
+          },
+          {
+            "label": "Sandbox",
+            "url": "/ecosystem/sandbox"
+          },
+          {
+            "label": "Labs",
+            "url": "/ecosystem/labs"
+          },
+          {
+            "label": "Changelog",
+            "url": "/ecosystem/changelog"
+          }
+        ]
+      },
+      {
+        "title": "Corporate Ecosystem",
+        "links": [
+          {
+            "label": "Careers",
+            "url": "/ecosystem/careers"
+          },
+          {
+            "label": "Trust",
+            "url": "/ecosystem/trust"
+          },
+          {
+            "label": "Media",
+            "url": "/ecosystem/media"
+          },
+          {
+            "label": "Investors",
+            "url": "/ecosystem/investors"
+          },
+          {
+            "label": "Sustainability",
+            "url": "/ecosystem/sustainability"
+          }
+        ]
+      },
+      {
+        "title": "Deals & Offers",
+        "links": [
+          {
+            "label": "Black Friday",
+            "url": "/deals/black-friday"
+          },
+          {
+            "label": "Cyber Monday",
+            "url": "/deals/cyber-monday"
+          },
+          {
+            "label": "11.11 Singles' Day",
+            "url": "/deals/11-11-singles-day"
+          },
+          {
+            "label": "Christmas",
+            "url": "/deals/christmas"
+          },
+          {
+            "label": "New Year",
+            "url": "/deals/new-year"
+          },
+          {
+            "label": "Boxing Day",
+            "url": "/deals/boxing-day"
+          },
+          {
+            "label": "Year-End Clearance",
+            "url": "/deals/year-end-clearance"
+          },
+          {
+            "label": "Easter",
+            "url": "/deals/easter"
+          },
+          {
+            "label": "Valentine's Day",
+            "url": "/deals/valentines-day"
+          },
+          {
+            "label": "Summer Sale",
+            "url": "/deals/summer-sale"
+          },
+          {
+            "label": "Back to Business",
+            "url": "/deals/back-to-business"
+          },
+          {
+            "label": "Spring Sale",
+            "url": "/deals/spring-sale"
+          },
+          {
+            "label": "Anniversary",
+            "url": "/deals/anniversary"
+          },
+          {
+            "label": "Founders' Day",
+            "url": "/deals/founders-day"
+          },
+          {
+            "label": "Flash Sale",
+            "url": "/deals/flash-sale"
+          },
+          {
+            "label": "Lifetime Deal",
+            "url": "/deals/lifetime-deal"
+          },
+          {
+            "label": "Startups & Small Business",
+            "url": "/deals/startups-and-small-business"
+          },
+          {
+            "label": "World Productivity Day",
+            "url": "/deals/world-productivity-day"
+          },
+          {
+            "label": "Halloween",
+            "url": "/deals/halloween"
+          },
+          {
+            "label": "Secret Deal",
+            "url": "/deals/secret-deal"
+          }
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "title": "Free Sample Test",
+        "subtitle": "20 Questions, 20 Minutes",
+        "badge": "Try",
+        "url": "/free-sample-test"
+      },
+      {
+        "title": "10-Page Report",
+        "subtitle": "Composite IQ And Sub-Skills",
+        "badge": "Report",
+        "url": "/sample-report"
+      },
+      {
+        "title": "Privacy And Security",
+        "subtitle": "AES-256 And TLS 1.3",
+        "badge": "Secure",
+        "url": "/platform/privacy-and-security"
+      },
+      {
+        "title": "Help Centre",
+        "subtitle": "Guides And Answers",
+        "badge": "Support",
+        "url": "/help"
+      }
+    ],
+    "payment_groups": [
+      {
+        "title": "We Accept",
+        "items": [
+          {
+            "label": "Mastercard"
+          },
+          {
+            "label": "Maestro"
+          },
+          {
+            "label": "Diners Club"
+          },
+          {
+            "label": "PayPal"
+          },
+          {
+            "label": "American Express"
+          },
+          {
+            "label": "Visa"
+          }
+        ]
+      }
+    ],
+    "badges": [
+      "Picture-Based, Language-Independent Items",
+      "Published Scoring Formula",
+      "10-Page PDF With Sub-Skill Bands",
+      "Pay Per Test, No Subscription"
+    ],
+    "cta": {
+      "button": {
+        "label": "Talk To Sales",
+        "url": "/contact?topic=org"
+      }
+    }
+  },
+  "layout": {
+    "header": {
+      "colors": {
+        "background": "#08090a",
+        "text": "#c9cbd2",
+        "link": "#c9cbd2"
+      },
+      "style": {
+        "h": 64,
+        "size": 14,
+        "weight": 500,
+        "align": "center",
+        "btn": {
+          "bg": "#5e6ad2",
+          "color": "#ffffff",
+          "r": 999
+        }
+      }
+    },
+    "footer": {
+      "colors": {
+        "background": "#07080f",
+        "text": "#ffffffcc",
+        "heading": "#ffffff",
+        "link": "#ffffffb3"
+      },
+      "place": {
+        "cards": "brand",
+        "badges": "col:Why MyIQChecker",
+        "socials": "brand",
+        "legal": "bottom",
+        "copyright": "center",
+        "cta": "col:Why MyIQChecker"
+      },
+      "brand_order": [
+        "desc",
+        "socials",
+        "cards"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "slug": "privacy",
+      "title": "Privacy Policy",
+      "mode": "link",
+      "url": "/privacy-policy"
+    },
+    {
+      "slug": "terms",
+      "title": "Terms Of Service",
+      "mode": "link",
+      "url": "/terms-of-service"
+    },
+    {
+      "slug": "refund",
+      "title": "Refund Policy",
+      "mode": "link",
+      "url": "/refund-policy"
+    },
+    {
+      "slug": "cookies",
+      "title": "Cookie Notice",
+      "mode": "link",
+      "url": "/legal/cookie-notice"
+    }
+  ]
+}

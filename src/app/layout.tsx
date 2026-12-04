@@ -8,7 +8,8 @@ import "./typography.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { SITE } from "@/lib/site";
-import { THEME_INIT_SCRIPT } from "@/components/theme-toggle";
+import { MD_MODE_INIT_SCRIPT, THEME_INIT_SCRIPT } from "@/components/theme-toggle";
+import { MD_DASHBOARD_URL, MD_PUBLIC_KEY } from "@/lib/md-config";
 import { AnimationGate } from "@/components/fx/animation-gate";
 import { TextMotion } from "@/components/type/text-motion";
 import { RouteScrollReset } from "@/components/route-scroll-reset";
@@ -50,6 +51,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        {/* Master Dashboard: starting theme for Help, then the one connector tag (every page, signed out too) */}
+        <script dangerouslySetInnerHTML={{ __html: MD_MODE_INIT_SCRIPT }} />
+        {MD_PUBLIC_KEY && <script src={`${MD_DASHBOARD_URL}/md.js`} data-key={MD_PUBLIC_KEY} defer />}
       </head>
       <body className="flex min-h-screen flex-col">
         <a

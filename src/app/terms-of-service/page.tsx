@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <PolicyPage
+      slug="terms"
       crumb="Terms Of Service"
       title="Terms Of Service"
       intro="The rules for using MyIQChecker. By using the service you accept these terms."

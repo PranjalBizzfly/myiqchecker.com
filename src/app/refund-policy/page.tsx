@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <PolicyPage
+      slug="refund"
       crumb="Refund Policy"
       title="Refund Policy"
       intro="In short: unused credits can be refunded, credits that have been used can't, and the trial is always free."

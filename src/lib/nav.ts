@@ -265,6 +265,7 @@ export const NAV: NavItem[] = [
           { label: "Sample Report", href: "/sample-report" },
           { label: "Free Sample Test", href: "/free-sample-test" },
           { label: "Site Map", href: "/site-map" },
+          { label: "Our Other Products", href: "/our-other-products" },
         ],
       },
     ],

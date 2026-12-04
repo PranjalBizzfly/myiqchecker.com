@@ -1,6 +1,7 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
+import { setMdMode } from "@/lib/md";
 
 /** Flips between light and dark, remembers the choice, and otherwise follows the system setting. */
 export function ThemeToggle() {
@@ -10,6 +11,7 @@ export function ThemeToggle() {
       root.dataset.theme ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     const next = current === "dark" ? "light" : "dark";
     root.dataset.theme = next;
+    setMdMode(next);
     try {
       localStorage.setItem("theme", next);
     } catch {
@@ -37,3 +39,6 @@ export function ThemeToggle() {
  * theme. Midnight (dark) is the default identity; visitors can switch to light with the toggle.
  */
 export const THEME_INIT_SCRIPT = `document.documentElement.classList.add("js");try{if(location.pathname==="/"&&!sessionStorage.getItem("myiq-intro-seen"))document.documentElement.classList.add("intro-pending")}catch(e){}try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}`;
+
+/** Runs after THEME_INIT_SCRIPT: tells Master Dashboard's Help which theme the page starts in. */
+export const MD_MODE_INIT_SCRIPT = `window.__mdMode=document.documentElement.dataset.theme==="light"?"light":"dark";`;
