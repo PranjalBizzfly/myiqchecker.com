@@ -60,6 +60,11 @@ export default function Page() {
           Individual USD prices as published on myiqchecker.com. Local-currency prices appear at checkout. Organization pricing is quoted by our sales team.
         </p>
 
+        <Link href="/pricing/fair-price-guarantee" className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-6 py-5 transition hover:border-brand">
+          <span><strong className="block text-lg">Fair Price Guarantee</strong><span className="text-sm text-ink-2">See how pricing may be adjusted for your country.</span></span>
+          <span className="font-semibold text-brand-fg">View the policy →</span>
+        </Link>
+
         <section className="mt-16">
           <h2 className="mb-6 text-2xl font-bold">Individual vs organization</h2>
           <PlanCompare rows={ROWS} />

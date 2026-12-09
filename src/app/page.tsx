@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Building2,
   CheckCircle2,
+  MessageCircleQuestion,
   Clock,
   Coins,
   FileText,
@@ -132,6 +133,19 @@ export default function Home() {
               <li>No card needed</li>
               <li>Lifetime access to reports</li>
             </ul>
+            <div className="tm-cta mt-8 flex items-center gap-4 rounded-2xl border border-brand/30 bg-brand/10 p-4" style={{ ["--tm-d" as string]: "1550ms" }}>
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand/15 ring-1 ring-inset ring-brand/30" aria-hidden>
+                <MessageCircleQuestion className="size-5 text-brand-fg" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold">Have a question? Ask me anything.</p>
+                <p className="text-sm text-ink-2">
+                  <Link href="/ama#ask" className="font-semibold text-brand-fg underline-offset-4 hover:underline">Ask anonymously</Link>
+                  {" · "}
+                  <Link href="/ama#answers" className="font-semibold text-brand-fg underline-offset-4 hover:underline">Read the answers</Link>
+                </p>
+              </div>
+            </div>
           </div>
           <div className="relative h-[360px] sm:h-[460px] lg:h-[620px]">
             <MatrixHeroVisual />

@@ -5,6 +5,7 @@ import "./sections.css";
 import "./premium-3d.css";
 import "./intro.css";
 import "./typography.css";
+import "./footer-recognition.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { SITE } from "@/lib/site";

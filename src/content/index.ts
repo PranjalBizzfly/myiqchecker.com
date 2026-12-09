@@ -123,8 +123,13 @@ export const STATIC_ROUTES: { path: string; title: string }[] = [
   { path: "/terms-of-service", title: "Terms Of Service" },
   { path: "/refund-policy", title: "Refund Policy" },
   { path: "/free-sample-test", title: "Free Sample Test" },
+  { path: "/ama", title: "Ask Me Anything" },
   { path: "/site-map", title: "Site Map" },
   { path: "/our-other-products", title: "Our Other Products" },
+  { path: "/recognition", title: "Recognition" },
+  { path: "/pricing/fair-price-guarantee", title: "Fair Price Guarantee" },
+  { path: "/myiqchecker", title: "MyIQChecker Overview" },
+  { path: "/integrations", title: "Integrations" },
 ];
 
 /** The one name of the page at `href` (query and hash ignored), or undefined if unknown. */

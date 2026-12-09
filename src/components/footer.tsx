@@ -135,6 +135,13 @@ export function Footer() {
               <MdText part="description" builtIn="Image-Based, Language-Independent IQ Assessment For Individuals And The Organizations That Test Them." />
             </p>
 
+            <Link href="/recognition" className="fx-recog">
+              <span className="fx-recog-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="9" r="6" /><path d="M8.5 14 7 22l5-3 5 3-1.5-8" /></svg>
+              </span>
+              <span className="fx-recog-txt"><small>Recognition</small><b>View Our Recognition</b></span>
+            </Link>
+
             <h2 className="mt-8 text-[12.5px] font-bold uppercase text-white" style={{ letterSpacing: "0.14em", fontFamily: "var(--font-body), system-ui, sans-serif" }}>
               Follow Us
             </h2>
@@ -253,6 +260,9 @@ export function Footer() {
                 ["cookies", "Cookies", "/legal/cookie-notice"],
                 ["site-map", "Explore All Pages", "/site-map"],
                 ["our-other-products", "Our Other Products", "/our-other-products"],
+                ["fair-price-guarantee", "Fair Price Guarantee", "/pricing/fair-price-guarantee"],
+                ["myiqchecker-overview", "MyIQChecker Overview", "/myiqchecker"],
+                ["app-integrations", "App Integrations", "/integrations"],
               ] as const)
                 .filter(([, , h]) => has(h))
                 .map(([slug, label, href]) => ({ slug, label, href }))}

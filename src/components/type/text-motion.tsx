@@ -78,7 +78,13 @@ export function TextMotion() {
     let count = 0;
     const siblingIndex = new Map<Element, number>();
     document.querySelectorAll<HTMLElement>(AUTO_SELECTOR).forEach((el) => {
-      if (count >= MAX_AUTO || el.hasAttribute("data-tm-auto") || el.closest(SKIP)) return;
+      // Already marked on an earlier run (React dev double-effect, route change) but never revealed:
+      // re-observe it, otherwise it would stay hidden forever.
+      if (el.hasAttribute("data-tm-auto")) {
+        if (!el.hasAttribute("data-tm-in")) io.observe(el);
+        return;
+      }
+      if (count >= MAX_AUTO || el.closest(SKIP)) return;
       // Nested matches (a <p> inside an <li>) animate with their parent
       if (el.parentElement?.closest("[data-tm-auto]")) return;
       const r = el.getBoundingClientRect();
