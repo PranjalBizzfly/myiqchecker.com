@@ -1,10 +1,10 @@
 import Link from "next/link";
+import { Price } from "@/components/price";
 import type { Metadata } from "next";
 import {
   ArrowRight,
   Building2,
   CheckCircle2,
-  MessageCircleQuestion,
   Clock,
   Coins,
   FileText,
@@ -38,7 +38,6 @@ import { MAIN_FAQ, TESTIMONIALS } from "@/content/shared";
 import { SITE } from "@/lib/site";
 import { IntroGate } from "@/components/intro/intro-gate";
 import { AnimatedHeading, AnimatedText, CharacterReveal } from "@/components/type/split-text";
-import { AnimatedCounter } from "@/components/type/animated-counter";
 
 export const metadata: Metadata = {
   title: { absolute: "MyIQChecker — Image-based IQ test for individuals and organizations" },
@@ -133,19 +132,6 @@ export default function Home() {
               <li>No card needed</li>
               <li>Lifetime access to reports</li>
             </ul>
-            <div className="tm-cta mt-8 flex items-center gap-4 rounded-2xl border border-brand/30 bg-brand/10 p-4" style={{ ["--tm-d" as string]: "1550ms" }}>
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand/15 ring-1 ring-inset ring-brand/30" aria-hidden>
-                <MessageCircleQuestion className="size-5 text-brand-fg" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="font-semibold">Have a question? Ask me anything.</p>
-                <p className="text-sm text-ink-2">
-                  <Link href="/ama#ask" className="font-semibold text-brand-fg underline-offset-4 hover:underline">Ask anonymously</Link>
-                  {" · "}
-                  <Link href="/ama#answers" className="font-semibold text-brand-fg underline-offset-4 hover:underline">Read the answers</Link>
-                </p>
-              </div>
-            </div>
           </div>
           <div className="relative h-[360px] sm:h-[460px] lg:h-[620px]">
             <MatrixHeroVisual />
@@ -437,7 +423,7 @@ export default function Home() {
           <ScrollReveal className="max-w-2xl">
             <Eyebrow>Pricing</Eyebrow>
             <AnimatedHeading text="Pay for tests, not subscriptions" effect="flip" className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl" />
-            <p className="mt-4 leading-7 text-ink-2">Prices are shown in your local currency at checkout. The pricing page always has the current prices.</p>
+            <p className="mt-4 leading-7 text-ink-2">Prices are shown in your local currency, detected from your country. The exact amount is confirmed at checkout.</p>
           </ScrollReveal>
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {[
@@ -452,7 +438,7 @@ export default function Home() {
                     <CoinStack coins={c.coins} label={c.top} />
                     <p className="mt-4 text-sm font-semibold text-muted">{c.t}</p>
                     <p className="font-display text-3xl font-bold">
-                      {c.p.startsWith("$") ? <AnimatedCounter value={Number(c.p.slice(1))} decimals={c.p.includes(".") ? 2 : 0} prefix="$" /> : c.p}
+                      {c.p === "$3.99" ? <Price item="single" /> : c.p === "$9.99" ? <Price item="pack" /> : c.p}
                     </p>
                     <p className="mt-2 flex-1 text-sm leading-6 text-ink-2">{c.d}</p>
                     <a href={c.href} className="mt-5 text-sm font-semibold text-brand-fg hover:underline">{c.cta} →</a>
@@ -461,7 +447,7 @@ export default function Home() {
               </ScrollReveal>
             ))}
           </div>
-          <p className="mt-4 text-xs text-muted">USD prices as published on myiqchecker.com. Organization pricing is quoted by the sales team.</p>
+          <p className="mt-4 text-xs text-muted">Published in USD and shown converted to your currency (≈). Organization pricing is quoted by the sales team.</p>
         </Container>
       </section>
 
@@ -548,7 +534,7 @@ export default function Home() {
             <p className="mt-4 text-ink-2">Can&apos;t find your answer? We reply within one business day.</p>
             <div className="mt-6 flex gap-3">
               <Button href="/faq" variant="secondary">See all questions</Button>
-              <Button href="/contact" variant="ghost">Contact us</Button>
+              <Button href="/contact" variant="ghost">Contact Us</Button>
             </div>
             <QuestionCube />
           </ScrollReveal>

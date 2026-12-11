@@ -174,7 +174,7 @@ export function Header() {
             <ThemeToggle />
             <MdHeaderButtons buttons={mdh.buttons} fallback={<>
             <Link href="/contact" className="hidden whitespace-nowrap px-3 py-2 text-sm font-semibold text-ink-2 hover:text-ink 2xl:block">
-              Contact
+              Contact Us
             </Link>
             <a
               href={SITE.app.login}
@@ -327,7 +327,7 @@ export function Header() {
               )}
               <li className="py-3">
                 <Link href="/contact" className="font-semibold">
-                  Contact
+                  Contact Us
                 </Link>
               </li>
             </ul>}

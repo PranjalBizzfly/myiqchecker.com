@@ -82,7 +82,7 @@ export const pages: CorpPage[] = [
       "Focus on process: setup, invitations, review and decisions",
       "No individual candidate results are ever disclosed",
       "Studies are added as they become available",
-      "Want to share your experience? Email hello@myiqchecker.com"
+      "Want to share your experience? Email contact@myiqchecker.com"
     ],
     sections: [
       {
@@ -123,7 +123,7 @@ export const pages: CorpPage[] = [
       {
         heading: "Share your story",
         paragraphs: [
-          "If your organization has used MyIQChecker and would like to be featured, email hello@myiqchecker.com. We will agree the scope with you, send a draft for review, and publish nothing you have not approved.",
+          "If your organization has used MyIQChecker and would like to be featured, email contact@myiqchecker.com. We will agree the scope with you, send a draft for review, and publish nothing you have not approved.",
           "You can withdraw a published study at any time by contacting the same address."
         ]
       }
@@ -151,7 +151,7 @@ export const pages: CorpPage[] = [
       "No paid, incentivized or invented testimonials",
       "Critical feedback is welcome and used to improve the test",
       "Judge the test on its published method, not on praise",
-      "Send feedback to hello@myiqchecker.com"
+      "Send feedback to contact@myiqchecker.com"
     ],
     sections: [
       {
@@ -184,7 +184,7 @@ export const pages: CorpPage[] = [
       {
         heading: "Organizations",
         paragraphs: [
-          "HR teams, recruiters and educators who would like to share their experience can email hello@myiqchecker.com. We can publish a short attributed comment, or work with you on a fuller case study.",
+          "HR teams, recruiters and educators who would like to share their experience can email contact@myiqchecker.com. We can publish a short attributed comment, or work with you on a fuller case study.",
           "We never publish anything about your candidates, and we will not name your organization without permission."
         ]
       },
@@ -198,7 +198,7 @@ export const pages: CorpPage[] = [
     ],
     faqs: [
       { q: "Do you pay for reviews?", a: "No. We do not pay for or reward positive testimonials." },
-      { q: "Can I remove a testimonial I gave?", a: "Yes. Email hello@myiqchecker.com and we will take it down." },
+      { q: "Can I remove a testimonial I gave?", a: "Yes. Email contact@myiqchecker.com and we will take it down." },
       { q: "How can I judge the test without reviews?", a: "Read the published scoring method on the science page, view the sample report and take the free 20-question trial." }
     ],
     related: ["/customers", "/science", "/sample-report", "/free-sample-test", "/contact"],
@@ -257,7 +257,7 @@ export const pages: CorpPage[] = [
       {
         heading: "Tell us your story",
         paragraphs: [
-          "If MyIQChecker helped you or your team, email hello@myiqchecker.com. We will agree what is shared, send you the draft and publish only with your approval.",
+          "If MyIQChecker helped you or your team, email contact@myiqchecker.com. We will agree what is shared, send you the draft and publish only with your approval.",
           "You can ask us to remove a published story at any time."
         ]
       }
@@ -393,7 +393,7 @@ export const pages: CorpPage[] = [
       {
         heading: "Suggest a topic",
         paragraphs: [
-          "If there is a question about IQ testing or your report that you would like answered, email hello@myiqchecker.com. Common questions often become posts or help articles.",
+          "If there is a question about IQ testing or your report that you would like answered, email contact@myiqchecker.com. Common questions often become posts or help articles.",
           "Follow MyIQChecker on Twitter or LinkedIn to hear when new posts go live."
         ]
       }
@@ -460,14 +460,14 @@ export const pages: CorpPage[] = [
         heading: "Read more now",
         paragraphs: [
           "The science page sets out the scoring formula and validity targets. The learn section explains what IQ tests measure, and the guides explain how to prepare.",
-          "To suggest a topic, email hello@myiqchecker.com."
+          "To suggest a topic, email contact@myiqchecker.com."
         ]
       }
     ],
     faqs: [
       { q: "How are insights different from the blog?", a: "Insights are longer analytical pieces on assessment and interpretation; the blog includes shorter posts and product updates." },
       { q: "Do insights include research data?", a: "Only when it can be stated accurately. MyIQChecker uses anonymized aggregates to improve the question bank and never publishes individual results." },
-      { q: "Can organizations request a topic?", a: "Yes. Email hello@myiqchecker.com or sales@myiqchecker.com." }
+      { q: "Can organizations request a topic?", a: "Yes. Email contact@myiqchecker.com or sales@myiqchecker.com." }
     ],
     related: ["/blog", "/science", "/learn/what-iq-tests-measure", "/for-organizations", "/reports"],
     cta: "learn",
@@ -527,7 +527,7 @@ export const pages: CorpPage[] = [
       {
         heading: "Requests",
         paragraphs: [
-          "Researchers, educators or organizations with questions about methodology can email hello@myiqchecker.com. Security questions go to security@myiqchecker.com.",
+          "Researchers, educators or organizations with questions about methodology can email contact@myiqchecker.com. Security questions go to security@myiqchecker.com.",
           "We publish only what we can state accurately and support with data."
         ]
       }
@@ -664,7 +664,7 @@ export const pages: CorpPage[] = [
         heading: "Stay informed",
         paragraphs: [
           "Upcoming sessions are announced on this page and on MyIQChecker's Twitter and LinkedIn accounts.",
-          "If you have a topic you would like covered, email hello@myiqchecker.com."
+          "If you have a topic you would like covered, email contact@myiqchecker.com."
         ]
       }
     ],
@@ -689,7 +689,7 @@ export const pages: CorpPage[] = [
     keyPoints: [
       "Events listed only once confirmed",
       "Topics: fair assessment, language independence, responsible use",
-      "Speaking requests to hello@myiqchecker.com",
+      "Speaking requests to contact@myiqchecker.com",
       "Online webinars are listed separately"
     ],
     sections: [
@@ -716,7 +716,7 @@ export const pages: CorpPage[] = [
       {
         heading: "Invite us to speak",
         paragraphs: [
-          "If you organize an event for HR, recruiting, education or general audiences interested in cognitive testing, email hello@myiqchecker.com with the audience, format and date.",
+          "If you organize an event for HR, recruiting, education or general audiences interested in cognitive testing, email contact@myiqchecker.com with the audience, format and date.",
           "We will tell you honestly whether we can contribute something useful to your audience."
         ]
       },
@@ -737,8 +737,8 @@ export const pages: CorpPage[] = [
     ],
     faqs: [
       { q: "Are there upcoming events?", a: "Confirmed events are listed on this page. If none are shown, none are currently announced." },
-      { q: "Can MyIQChecker run a session at our school or company?", a: "Email hello@myiqchecker.com or sales@myiqchecker.com with details." },
-      { q: "Do you sponsor events?", a: "Contact hello@myiqchecker.com and we will reply with what we can offer." }
+      { q: "Can MyIQChecker run a session at our school or company?", a: "Email contact@myiqchecker.com or sales@myiqchecker.com with details." },
+      { q: "Do you sponsor events?", a: "Contact contact@myiqchecker.com and we will reply with what we can offer." }
     ],
     related: ["/webinars", "/resources", "/about", "/contact", "/free-sample-test"],
     cta: "learn",

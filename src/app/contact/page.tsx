@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Clock, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import { Button, Container, FaqList, PageHero } from "@/components/ui";
 import { DetailGrid, ProseSection } from "@/components/page-sections";
 import { ContactForm } from "@/components/contact-form";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact the MyIQChecker team",
+  title: "Contact Us",
   description:
-    "Contact MyIQChecker about organization pricing, partnerships, support, billing or privacy. Email support Mon–Fri 9:00–18:00 IST, replies within one business day.",
+    "Contact Us about organization pricing, partnerships, support, billing or privacy. Email support Mon–Fri 9:00–18:00 IST, replies within one business day.",
   alternates: { canonical: "/contact" },
 };
 
@@ -37,7 +37,7 @@ async function Form({ searchParams }: { searchParams: Promise<{ topic?: string |
 export default function Page({ searchParams }: PageProps<"/contact">) {
   return (
     <>
-      <PageHero eyebrow="Talk to our team" title="Contact" intro="For organization pricing, partnerships, or anything the FAQ doesn't cover." crumbs={[{ label: "Contact" }]} topic="people" calm />
+      <PageHero eyebrow="Talk to our team" title="Contact Us" intro="For organization pricing, partnerships, or anything the FAQ doesn't cover." crumbs={[{ label: "Contact Us" }]} topic="people" calm />
       <Container className="grid gap-12 py-16 lg:grid-cols-[1fr_1.3fr]">
         <div className="space-y-4">
           <div className="flex gap-4 rounded-2xl border border-line bg-surface p-5">
@@ -48,7 +48,6 @@ export default function Page({ searchParams }: PageProps<"/contact">) {
               <p className="mt-1 text-sm text-ink-2">For anything: support, billing, organizations, partnerships or data requests. We reply within one business day.</p>
             </div>
           </div>
-          <p className="flex items-center gap-2 text-sm text-ink-2"><Clock className="size-4" aria-hidden /> Support hours: {SITE.hours}</p>
         </div>
         <Suspense fallback={<div className="h-96 rounded-3xl border border-line bg-surface" />}>
           <Form searchParams={searchParams as Promise<{ topic?: string | string[] }>} />

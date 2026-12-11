@@ -314,3 +314,4 @@ body:has(.mq){overflow-x:clip}
 
 /* The overview page has its own footer; hide the site-wide master footer here. */
 body:has(.mq) > footer:not(.mq-f){display:none}
+.mq-f .sf-bottom{margin-top:20px;padding-bottom:8px}

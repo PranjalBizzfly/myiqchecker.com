@@ -3,7 +3,6 @@
  * prefers-reduced-motion via sections.css). Every piece illustrates a verified product fact.
  */
 import Link from "next/link";
-import { AnimatedCounter } from "../type/animated-counter";
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 
@@ -21,36 +20,8 @@ export function Cube3D({ size = 120, faces, spin = "slow", className = "" }: { s
   );
 }
 
-/** 1 · The test at a glance: tiles that flip in on reveal and turn over on hover to explain. */
-export function GlanceTiles() {
-  const tiles = [
-    { n: "20", u: "questions", d: "Picture-based items in the free trial, drawn across four sub-skills." },
-    { n: "20", u: "minutes", d: "Total time for the trial. Answers save automatically as you go." },
-    { n: "4", u: "sub-skills", d: "Pattern recognition, abstract reasoning, symmetry, visual sequencing." },
-    { n: "10", u: "page report", d: "Composite IQ, bell curve, sub-skill bands, benchmark and narrative." },
-    { n: "8", u: "day return", d: "Unused organization reservations return to the credit pool automatically." },
-    { n: "6+", u: "currencies", d: "INR, USD, GBP, EUR, AED, SGD and more, auto-detected." },
-  ];
-  return (
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-      {tiles.map((t, i) => (
-        <div key={t.u} className="p3-flip" style={{ ["--i" as string]: i }} tabIndex={0}>
-          <div className="p3-flip-inner">
-            <div className="p3-flip-front">
-              <span className="font-display text-5xl font-bold tracking-tight text-ink">
-                <AnimatedCounter value={parseInt(t.n, 10)} suffix={t.n.endsWith("+") ? "+" : ""} duration={1100 + i * 120} />
-              </span>
-              <span className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-muted">{t.u}</span>
-            </div>
-            <div className="p3-flip-back">
-              <p className="text-sm leading-6 text-ink-2">{t.d}</p>
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
+/** 1 · The test at a glance lives in glance-tiles.tsx (client component: click/tap to flip). */
+export { GlanceTiles } from "@/components/home/glance-tiles";
 
 /** 2 · Language independence: greetings in six languages on a rotating cube around a picture item. */
 export function LanguageCube() {

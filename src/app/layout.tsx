@@ -14,6 +14,7 @@ import { MD_DASHBOARD_URL, MD_PUBLIC_KEY } from "@/lib/md-config";
 import { AnimationGate } from "@/components/fx/animation-gate";
 import { TextMotion } from "@/components/type/text-motion";
 import { RouteScrollReset } from "@/components/route-scroll-reset";
+import { AmaWidget } from "@/components/ama/ama-widget";
 import { SalesforgeTracking } from "@/components/salesforge-tracking";
 
 export const viewport: Viewport = {
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <TextMotion />
         <RouteScrollReset />
         <SalesforgeTracking />
+        <AmaWidget />
       </body>
     </html>
   );

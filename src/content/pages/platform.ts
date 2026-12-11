@@ -1000,7 +1000,7 @@ export const pages: ContentPage[] = [
       {
         heading: "Before you pay",
         paragraphs: [
-          "Check the local-currency price shown at checkout, and decide whether a single test or a 3-pack suits you better. If you only want to try the format, start with the free trial: 20 questions in 20 minutes with no card needed. If you have a billing question, billing@myiqchecker.com handles payment and refund queries, and general questions go to hello@myiqchecker.com, which replies within one business day. Hours are Monday to Friday, 9:00 to 18:00 IST.",
+          "Check the local-currency price shown at checkout, and decide whether a single test or a 3-pack suits you better. If you only want to try the format, start with the free trial: 20 questions in 20 minutes with no card needed. If you have a billing question, billing@myiqchecker.com handles payment and refund queries, and general questions go to contact@myiqchecker.com, which replies within one business day. Hours are Monday to Friday, 9:00 to 18:00 IST.",
         ],
       },
       {

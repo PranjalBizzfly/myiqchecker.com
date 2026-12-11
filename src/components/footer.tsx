@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BadgeCheck, CheckCircle2, FileText, LifeBuoy, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, FileText, LifeBuoy, Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 import { SITE } from "@/lib/site";
 import { Logo } from "./logo";
@@ -19,7 +19,6 @@ const MAIN_SECTIONS: SectionKey[] = ["platform", "individuals", "organizations",
 const FEATURE_CARDS: { icon: ReactNode; title: string; sub: string; badge: string; href: string }[] = [
   { icon: <Sparkles className="size-4" />, title: "Free Sample Test", sub: "20 Questions, 20 Minutes", badge: "Try", href: "/free-sample-test" },
   { icon: <FileText className="size-4" />, title: "10-Page Report", sub: "Composite IQ And Sub-Skills", badge: "Report", href: "/sample-report" },
-  { icon: <ShieldCheck className="size-4" />, title: "Privacy And Security", sub: "AES-256 And TLS 1.3", badge: "Secure", href: "/platform/privacy-and-security" },
   { icon: <LifeBuoy className="size-4" />, title: "Help Centre", sub: "Guides And Answers", badge: "Support", href: "/help" },
 ];
 
@@ -170,7 +169,6 @@ export function Footer() {
             </ul>} />
 
             <MdEmail builtIn={SITE.email.hello} />
-            <p className="mt-3 text-[13px] text-white/55"><MdText part="hours" builtIn={SITE.hours} /></p>
 
             <div className="mt-8">
               <ColTitle>Results And Reports</ColTitle>
@@ -285,9 +283,6 @@ export function Footer() {
             mengo.si
           </a>
         </span>
-      </p>
-      <p className="flex items-center justify-center gap-2 pb-6 text-[12px] text-white/45">
-        <BadgeCheck className="size-3.5" aria-hidden /> <MdText part="disclaimer" builtIn="Reports are informational and are not a clinical or diagnostic psychological assessment." />
       </p>
       <ScrollTopButton />
     </footer>

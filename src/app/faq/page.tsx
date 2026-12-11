@@ -96,7 +96,7 @@ export default function Page() {
         </section>
         <div className="mt-10 flex flex-wrap gap-3">
           <Button href="/help">Browse the help centre</Button>
-          <Button href="/contact" variant="secondary">Contact support</Button>
+          <Button href="/contact" variant="secondary">Contact Us</Button>
         </div>
       </Container>
     </>

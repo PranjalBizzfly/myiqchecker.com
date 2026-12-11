@@ -27,10 +27,8 @@ const AUTO_SELECTOR = [
   "main figcaption",
   "main dt",
   "main dd",
-  "footer h2",
-  "footer h3",
-  "footer p",
-  "footer li",
+  // The footer is deliberately NOT here: hundreds of footer items stayed invisible until an observer
+  // revealed them, so a fast scroll showed an empty footer. It is plain, instantly readable HTML.
 ].join(",");
 
 // Regions that already run their own motion, are interactive, or must never be delayed

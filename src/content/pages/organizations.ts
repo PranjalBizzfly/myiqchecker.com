@@ -2580,7 +2580,7 @@ export const pages: ContentPage[] = [
       {
         heading: "Other contacts",
         paragraphs: [
-          "For general questions, hello@myiqchecker.com aims to reply within one business day. Billing questions go to billing@, support issues to support@, and privacy questions to privacy@myiqchecker.com.",
+          "For general questions, contact@myiqchecker.com aims to reply within one business day. Billing questions go to billing@, support issues to support@, and privacy questions to privacy@myiqchecker.com.",
           "Preparing those details in the first message usually shortens the back-and-forth considerably.",
           "If you are unsure what to ask, start with candidate numbers, regions and timeline; the sales team can guide the rest."
         ]
@@ -2613,7 +2613,7 @@ export const pages: ContentPage[] = [
       },
       {
         q: "How quickly will sales reply?",
-        a: "Replies come during business hours, Monday to Friday, 9:00 to 18:00 IST. General questions to hello@ aim for a reply within one business day."
+        a: "Replies come during business hours, Monday to Friday, 9:00 to 18:00 IST. General questions to contact@ aim for a reply within one business day."
       },
       {
         q: "Can we try the product before speaking to sales?",

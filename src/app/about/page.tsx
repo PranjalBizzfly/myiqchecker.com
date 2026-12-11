@@ -89,7 +89,7 @@ export default function Page() {
       </Container>
       <Container className="flex flex-wrap gap-3 pb-6">
         <Button href={SITE.app.start}>Take free test</Button>
-        <Button href="/contact" variant="secondary">Contact us</Button>
+        <Button href="/contact" variant="secondary">Contact Us</Button>
       </Container>
       <CtaBand />
     </>

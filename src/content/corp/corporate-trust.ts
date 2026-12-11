@@ -7,7 +7,7 @@ export const pages: CorpPage[] = [
     title: "Careers at MyIQChecker",
     metaTitle: "Careers at MyIQChecker: Working With Us",
     metaDescription:
-      "How MyIQChecker thinks about hiring, the kinds of skills an assessment platform needs, and how to get in touch about future roles at hello@myiqchecker.com.",
+      "How MyIQChecker thinks about hiring, the kinds of skills an assessment platform needs, and how to get in touch about future roles at contact@myiqchecker.com.",
     eyebrow: "Company",
     intro:
       "MyIQChecker builds a picture-based, language-independent IQ assessment used by individuals and organizations. This page explains how we approach hiring and the kind of work involved. We do not list open roles here unless they exist, and none are published at the moment.",
@@ -15,7 +15,7 @@ export const pages: CorpPage[] = [
     keyPoints: [
       "No open roles are published right now",
       "Roles are posted here when they open, with full details",
-      "Speculative interest can go to hello@myiqchecker.com",
+      "Speculative interest can go to contact@myiqchecker.com",
       "We never charge candidates or ask for payment to apply",
       "Hiring follows the same fairness thinking as our product",
     ],
@@ -50,7 +50,7 @@ export const pages: CorpPage[] = [
       {
         heading: "Registering interest",
         paragraphs: [
-          "If you would like to be considered when something opens, email hello@myiqchecker.com with a short note about the area you work in and a link to your CV or portfolio. Please keep it brief; we read everything but may not be able to reply individually while there are no open roles.",
+          "If you would like to be considered when something opens, email contact@myiqchecker.com with a short note about the area you work in and a link to your CV or portfolio. Please keep it brief; we read everything but may not be able to reply individually while there are no open roles.",
           "We keep speculative applications only as long as needed to consider them, and you can ask privacy@myiqchecker.com to delete your details at any time.",
         ],
       },
@@ -64,7 +64,7 @@ export const pages: CorpPage[] = [
     ],
     faqs: [
       { q: "Are you hiring?", a: "No roles are published at the moment. Any opening will be listed on this page with full details." },
-      { q: "Can I send my CV anyway?", a: "Yes. Email hello@myiqchecker.com with a short note and a link to your CV. We may not reply individually while nothing is open." },
+      { q: "Can I send my CV anyway?", a: "Yes. Email contact@myiqchecker.com with a short note and a link to your CV. We may not reply individually while nothing is open." },
       { q: "Do you offer internships?", a: "None are published. If that changes, they will appear here." },
       { q: "Someone offered me a job and asked for a fee. Is it real?", a: "No. We never charge candidates. Forward the message to security@myiqchecker.com." },
     ],
@@ -87,7 +87,7 @@ export const pages: CorpPage[] = [
       "Product, policy and service updates are posted here",
       "Policy changes are also reflected in the policy's updated date",
       "No announcements are published yet",
-      "Press questions go to hello@myiqchecker.com",
+      "Press questions go to contact@myiqchecker.com",
     ],
     sections: [
       {
@@ -121,7 +121,7 @@ export const pages: CorpPage[] = [
         heading: "For journalists and researchers",
         paragraphs: [
           "If you are writing about online IQ testing or cognitive assessment and want to understand how MyIQChecker works, the /science and /media pages are the best starting points. They describe the test format and its limits without marketing gloss.",
-          "Requests for comment can go to hello@myiqchecker.com. Please include your publication, deadline and the questions you want answered.",
+          "Requests for comment can go to contact@myiqchecker.com. Please include your publication, deadline and the questions you want answered.",
         ],
       },
       {
@@ -135,7 +135,7 @@ export const pages: CorpPage[] = [
     faqs: [
       { q: "How will I know if the Privacy Policy changes?", a: "The policy shows its last-updated date, and material changes will be summarised here." },
       { q: "Is there a press release archive?", a: "Not yet. Nothing has been published as a press release." },
-      { q: "Who handles press enquiries?", a: "Email hello@myiqchecker.com with your publication and deadline." },
+      { q: "Who handles press enquiries?", a: "Email contact@myiqchecker.com with your publication and deadline." },
     ],
     related: ["/media", "/privacy-policy", "/terms-of-service", "/about"],
     cta: "learn",
@@ -150,14 +150,14 @@ export const pages: CorpPage[] = [
       "Accurate facts for journalists writing about MyIQChecker: how the picture-based test works, what it does not claim, data handling and how to request comment.",
     eyebrow: "Company",
     intro:
-      "If you are writing about MyIQChecker, this page gives you the facts we stand behind and the claims we do not make. Press enquiries go to hello@myiqchecker.com.",
+      "If you are writing about MyIQChecker, this page gives you the facts we stand behind and the claims we do not make. Press enquiries go to contact@myiqchecker.com.",
     layout: "feature",
     keyPoints: [
       "Picture-based, language-independent IQ assessment",
       "Results delivered as a 10-page PDF report",
       "AES-256 at rest, TLS 1.3 in transit",
       "Data stored in the EU (Frankfurt) or India (Mumbai)",
-      "Enquiries to hello@myiqchecker.com",
+      "Enquiries to contact@myiqchecker.com",
     ],
     sections: [
       {
@@ -196,14 +196,14 @@ export const pages: CorpPage[] = [
       {
         heading: "Requesting comment or assets",
         paragraphs: [
-          "Email hello@myiqchecker.com with your name, publication, deadline and questions. Our hours are Mon-Fri, 9:00-18:00 IST, so allow for time zones on short deadlines.",
+          "Email contact@myiqchecker.com with your name, publication, deadline and questions. Our hours are Mon-Fri, 9:00-18:00 IST, so allow for time zones on short deadlines.",
           "A formal press kit with logos and screenshots is not yet published. Ask for specific assets and we will share what is available.",
         ],
       },
     ],
     faqs: [
-      { q: "Can I take the test to review it?", a: "Yes. The free 20-question trial is available to anyone. For full report access for review purposes, email hello@myiqchecker.com." },
-      { q: "Is there a press kit?", a: "Not yet published. Ask hello@myiqchecker.com for specific assets." },
+      { q: "Can I take the test to review it?", a: "Yes. The free 20-question trial is available to anyone. For full report access for review purposes, email contact@myiqchecker.com." },
+      { q: "Is there a press kit?", a: "Not yet published. Ask contact@myiqchecker.com for specific assets." },
       { q: "Is the test clinically validated?", a: "Please rely only on what /science states. Do not describe it as a clinical instrument." },
     ],
     related: ["/news", "/science", "/about", "/trust"],
@@ -224,7 +224,7 @@ export const pages: CorpPage[] = [
     keyPoints: [
       "No financial or funding information is published",
       "No shares are offered through this website",
-      "Business enquiries go to hello@myiqchecker.com",
+      "Business enquiries go to contact@myiqchecker.com",
       "Beware of anyone offering investment in our name",
     ],
     sections: [
@@ -245,7 +245,7 @@ export const pages: CorpPage[] = [
       {
         heading: "Business and partnership enquiries",
         paragraphs: [
-          "If you are interested in working with us, for example as a partner, reseller or organization customer, email sales@myiqchecker.com. For general company enquiries, use hello@myiqchecker.com.",
+          "If you are interested in working with us, for example as a partner, reseller or organization customer, email sales@myiqchecker.com. For general company enquiries, use contact@myiqchecker.com.",
           "Please describe who you are and what you are proposing. We read every message, though we may not be able to respond to every approach.",
         ],
       },
@@ -454,12 +454,12 @@ export const pages: CorpPage[] = [
       {
         heading: "Community and giving",
         paragraphs: [
-          "We have not published any charitable partnerships, donations or volunteering programmes. If we start one, it will be described here with real details. Ideas or partnership proposals can go to hello@myiqchecker.com.",
+          "We have not published any charitable partnerships, donations or volunteering programmes. If we start one, it will be described here with real details. Ideas or partnership proposals can go to contact@myiqchecker.com.",
         ],
       },
     ],
     faqs: [
-      { q: "Do you donate tests to schools or charities?", a: "No such programme is published. Proposals can be sent to hello@myiqchecker.com." },
+      { q: "Do you donate tests to schools or charities?", a: "No such programme is published. Proposals can be sent to contact@myiqchecker.com." },
       { q: "Is the test fair to non-native speakers?", a: "It is picture-based to reduce language effects. See /platform/fairness-review for how bias is reviewed." },
       { q: "Can children take the test?", a: "Users must be 13 or older, and under-18s need parental consent." },
     ],

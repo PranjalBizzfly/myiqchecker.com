@@ -3,16 +3,17 @@
 import Link from "next/link";
 import type { MouseEvent } from "react";
 import { SITE } from "@/lib/site";
+import { FooterBottom } from "@/components/footer-bottom";
 
 /* Footer for /myiqchecker. Every link goes to a section on this page or an existing route.
    Social icons only for the profiles listed as confirmed in site.ts (X and LinkedIn). */
 
 type L = { label: string; href: string };
 const COLS: { title: string; links: L[] }[] = [
-  { title: "Product", links: [{ label: "Features", href: "#mq-showcase" }, { label: "How It Works", href: "#mq-engine" }, { label: "Pricing", href: "#mq-pricing" }, { label: "Free Sample Test", href: "/free-sample-test" }] },
-  { title: "Company", links: [{ label: "About", href: "/about" }, { label: "Contact", href: "/contact" }, { label: "Recognition", href: "/recognition" }] },
+  { title: "Product", links: [{ label: "Features", href: "#mq-showcase" }, { label: "How It Works", href: "#mq-engine" }, { label: "Pricing", href: "#mq-pricing" }, { label: "Deals & Offers", href: "/pricing#deals" }, { label: "Free Sample Test", href: "/free-sample-test" }] },
+  { title: "Company", links: [{ label: "About Us", href: "/about" }, { label: "Contact Us", href: "/contact" }, { label: "Awards & Recognition", href: "/recognition" }] },
   { title: "Resources", links: [{ label: "FAQ", href: "#mq-faq" }, { label: "Help Centre", href: "/help" }, { label: "Sample Report", href: "/sample-report" }, { label: "The Science", href: "/science" }] },
-  { title: "Legal", links: [{ label: "Privacy Policy", href: "/privacy-policy" }, { label: "Terms Of Service", href: "/terms-of-service" }, { label: "Refund Policy", href: "/refund-policy" }, { label: "Fair Price Guarantee", href: "/pricing/fair-price-guarantee" }] },
+  { title: "Legal", links: [{ label: "Privacy Policy", href: "/privacy-policy" }, { label: "Terms & Conditions", href: "/terms-of-service" }, { label: "Refund Policy", href: "/refund-policy" }, { label: "Fair Price Guarantee", href: "/pricing/fair-price-guarantee" }] },
 ];
 
 const toSection = (e: MouseEvent<HTMLAnchorElement>, hash: string) => {
@@ -55,7 +56,6 @@ export function MqFooter() {
           </nav>
         </div>
         <div className="mq-f-bar">
-          <p>Reports are informational and are not a clinical or diagnostic psychological assessment.</p>
           <div>
             <Link href="/">Main Website</Link>
             <Link href="/integrations">App Integrations</Link>
@@ -63,6 +63,7 @@ export function MqFooter() {
             <a href="#mq-top" onClick={(e) => toSection(e, "#mq-top")}>Back To Top ↑</a>
           </div>
         </div>
+        <FooterBottom />
       </div>
     </footer>
   );

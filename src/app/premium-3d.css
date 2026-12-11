@@ -28,15 +28,19 @@
 @keyframes p3-shadow { 50% { transform: scaleX(0.75); opacity: 0.6; } }
 
 /* ───── Glance flip tiles ───── */
-.p3-flip { perspective: 900px; height: 150px; outline: none; }
+.p3-flip { display: block; width: 100%; perspective: 900px; height: 150px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.p3-flip:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 22px; }
 .p3-flip-inner { position: relative; height: 100%; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
-.p3-flip:hover .p3-flip-inner, .p3-flip:focus-visible .p3-flip-inner { transform: rotateY(180deg); }
+/* click/tap state is authoritative; hover only previews on real hover devices and never fights a click */
+.p3-flip[data-flipped="true"] .p3-flip-inner { transform: rotateY(180deg); }
+@media (hover: hover) and (pointer: fine) { .p3-flip[data-flipped="false"]:not([data-lock]):hover .p3-flip-inner { transform: rotateY(180deg); } }
 .p3-flip-front, .p3-flip-back { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); backface-visibility: hidden; }
 .p3-flip-front { background: linear-gradient(160deg, var(--surface), var(--brand-soft)); box-shadow: 0 24px 40px -28px rgba(30, 34, 90, 0.6); }
 .p3-flip-back { transform: rotateY(180deg); border-color: rgba(143, 150, 216, 0.5); }
 .js [data-reveal] .p3-flip-inner { transform: rotateX(-90deg); opacity: 0; transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s; transition-delay: calc(var(--i) * 90ms); }
 .js [data-reveal="in"] .p3-flip-inner { transform: none; opacity: 1; }
-.js [data-reveal="in"] .p3-flip:hover .p3-flip-inner, .js [data-reveal="in"] .p3-flip:focus-visible .p3-flip-inner { transform: rotateY(180deg); transition-delay: 0s; }
+.js [data-reveal="in"] .p3-flip[data-flipped="true"] .p3-flip-inner { transform: rotateY(180deg); transition-delay: 0s; }
+@media (hover: hover) and (pointer: fine) { .js [data-reveal="in"] .p3-flip[data-flipped="false"]:not([data-lock]):hover .p3-flip-inner { transform: rotateY(180deg); transition-delay: 0s; } }
 
 /* ───── Language cube ───── */
 .p3-orbit-ring { position: absolute; width: 300px; height: 300px; border-radius: 999px; border: 1px dashed rgba(143, 150, 216, 0.35); transform: rotateX(72deg); animation: glyph-spin 30s linear infinite; }

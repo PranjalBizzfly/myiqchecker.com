@@ -7,7 +7,7 @@ import { AwardBadge, Medallion } from "@/components/recognition/AwardBadge";
 import { RecognitionSection } from "@/components/recognition/RecognitionSection";
 
 export const metadata: Metadata = {
-  title: "Recognition",
+  title: "Awards & Recognition",
   description: "Awards and recognition for MyIQChecker. Verified awards are published here once received, along with the review platforms where MyIQChecker may be reviewed.",
   alternates: { canonical: "/recognition" },
 };

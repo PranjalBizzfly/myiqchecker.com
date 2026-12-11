@@ -50,14 +50,14 @@ export const pages: CorpPage[] = [
         heading: "Where the story goes next",
         paragraphs: [
           "We keep improving the question bank using anonymized aggregates only. Individual results are never sold, and individual answers are never used to train third-party AI models.",
-          "Company milestones and history beyond what is described here are published on this site as they become available. If you have a question about MyIQChecker's background, write to hello@myiqchecker.com."
+          "Company milestones and history beyond what is described here are published on this site as they become available. If you have a question about MyIQChecker's background, write to contact@myiqchecker.com."
         ]
       }
     ],
     faqs: [
       { q: "What makes MyIQChecker different from other online IQ tests?", a: "It uses only picture-based items, publishes its scoring formula, re-fits norms quarterly and avoids gamified or flattering results. Reports state plainly that they are informational, not clinical." },
       { q: "Is MyIQChecker a clinical assessment?", a: "No. Reports are informational. IQ does not measure creativity, social skills, motivation or domain knowledge, and the site says so plainly." },
-      { q: "Who can I contact about the company?", a: "General questions go to hello@myiqchecker.com. Press, partnership and organizational enquiries can also start there or through the contact page." }
+      { q: "Who can I contact about the company?", a: "General questions go to contact@myiqchecker.com. Press, partnership and organizational enquiries can also start there or through the contact page." }
     ],
     related: ["/about", "/about/mission-and-vision", "/about/values", "/science", "/how-it-works"],
     cta: "learn",
@@ -115,7 +115,7 @@ export const pages: CorpPage[] = [
       {
         heading: "Holding ourselves accountable",
         paragraphs: [
-          "If you think something on the site or in a report falls short of this mission, we want to hear about it. Product feedback can go to hello@myiqchecker.com, and privacy concerns to privacy@myiqchecker.com.",
+          "If you think something on the site or in a report falls short of this mission, we want to hear about it. Product feedback can go to contact@myiqchecker.com, and privacy concerns to privacy@myiqchecker.com.",
           "We review feedback during business hours, Monday to Friday, 9:00 to 18:00 IST, and update public pages when our approach changes."
         ]
       }
@@ -204,7 +204,7 @@ export const pages: CorpPage[] = [
       "Leadership is accountable to the published principles",
       "Scoring, privacy and pricing decisions are documented publicly",
       "Profiles are added as they are published",
-      "Questions can go to hello@myiqchecker.com today"
+      "Questions can go to contact@myiqchecker.com today"
     ],
     sections: [
       {
@@ -237,7 +237,7 @@ export const pages: CorpPage[] = [
       {
         heading: "Contacting leadership",
         paragraphs: [
-          "General and press enquiries go to hello@myiqchecker.com. Organizational and partnership discussions go to sales@myiqchecker.com. Legal matters go to legal@myiqchecker.com, and security reports to security@myiqchecker.com.",
+          "General and press enquiries go to contact@myiqchecker.com. Organizational and partnership discussions go to sales@myiqchecker.com. Legal matters go to legal@myiqchecker.com, and security reports to security@myiqchecker.com.",
           "Messages are reviewed Monday to Friday, 9:00 to 18:00 IST, and routed to the right person."
         ]
       },
@@ -306,14 +306,14 @@ export const pages: CorpPage[] = [
         heading: "Team profiles and careers",
         paragraphs: [
           "Individual team profiles are not yet published. When they are, they will appear on this page with each person's role.",
-          "If you are interested in working with MyIQChecker, write to hello@myiqchecker.com with a short note about the kind of work you do."
+          "If you are interested in working with MyIQChecker, write to contact@myiqchecker.com with a short note about the kind of work you do."
         ]
       }
     ],
     faqs: [
       { q: "How do I reach support?", a: "Email support@myiqchecker.com. The team responds Monday to Friday, 9:00 to 18:00 IST." },
       { q: "Does the team see my individual answers?", a: "Question-bank improvements use anonymized aggregates. Individual answers are never sold or used to train third-party AI models." },
-      { q: "Is MyIQChecker hiring?", a: "Openings are posted when available. You can send an introduction to hello@myiqchecker.com." }
+      { q: "Is MyIQChecker hiring?", a: "Openings are posted when available. You can send an introduction to contact@myiqchecker.com." }
     ],
     related: ["/about/leadership", "/about/our-story", "/help", "/contact", "/about"],
     cta: "learn",
@@ -356,7 +356,7 @@ export const pages: CorpPage[] = [
           "For the fastest help, use the address that matches your question so it goes straight to the right team."
         ],
         bullets: [
-          "General: hello@myiqchecker.com",
+          "General: contact@myiqchecker.com",
           "Support: support@myiqchecker.com",
           "Sales and organizations: sales@myiqchecker.com",
           "Billing: billing@myiqchecker.com"
@@ -432,7 +432,7 @@ export const pages: CorpPage[] = [
       {
         heading: "Media and nominations",
         paragraphs: [
-          "If you are a journalist, researcher or organizer who would like information about MyIQChecker, write to hello@myiqchecker.com. We can explain the method and share publicly available material.",
+          "If you are a journalist, researcher or organizer who would like information about MyIQChecker, write to contact@myiqchecker.com. We can explain the method and share publicly available material.",
           "We respond Monday to Friday, 9:00 to 18:00 IST."
         ]
       },

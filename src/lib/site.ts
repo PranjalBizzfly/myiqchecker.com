@@ -9,7 +9,7 @@ export const SITE = {
     login: "https://myiqchecker.com/login",
   },
   email: {
-    hello: "hello@myiqchecker.com",
+    hello: "contact@myiqchecker.com",
     sales: "sales@myiqchecker.com",
     support: "support@myiqchecker.com",
     billing: "billing@myiqchecker.com",

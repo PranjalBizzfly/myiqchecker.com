@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Price } from "@/components/price";
 import { Check, FileText, Gift, Layers, LineChart, RefreshCw, Sparkles } from "lucide-react";
 import { Button, Container, CtaBand, LinkCard, PageHero, Testimonial } from "@/components/ui";
 import { sectionEntries } from "@/content";
@@ -48,19 +49,19 @@ export default function Page() {
           <div>
             <h2 className="text-3xl font-bold">Pay per test, not per month</h2>
             <p className="mt-3 leading-7 text-ink-2">
-              Prices are shown in your local currency at checkout, detected from your country (INR, GBP, EUR, AED, SGD and more).
-              The live pricing page always has the current prices.
+              Prices are shown in your local currency, detected from your country (INR, GBP, EUR, AED, SGD and more).
+              The exact amount is always confirmed at checkout.
             </p>
             <div className="mt-8"><Testimonial {...aarav} /></div>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
             {[
-              { n: "Single test", p: "$3.99", f: ["1 full IQ test", "10-page PDF report", "Lifetime access"] },
-              { n: "3-pack", p: "$9.99", f: ["3 full IQ tests", "Save 17%", "Transfer 1 to a friend"], hl: true },
+              { n: "Single test", p: "single", f: ["1 full IQ test", "10-page PDF report", "Lifetime access"] },
+              { n: "3-pack", p: "pack", f: ["3 full IQ tests", "Save 17%", "Transfer 1 to a friend"], hl: true },
             ].map((plan) => (
               <div key={plan.n} className={`rounded-3xl border p-6 ${plan.hl ? "border-brand bg-brand-soft" : "border-line bg-surface"}`}>
                 <h3 className="font-semibold">{plan.n}</h3>
-                <p className="mt-2 font-display text-4xl font-bold">{plan.p}</p>
+                <p className="mt-2 font-display text-4xl font-bold"><Price item={plan.p as "single" | "pack"} /></p>
                 <ul className="mt-5 space-y-2 text-sm">
                   {plan.f.map((f) => (
                     <li key={f} className="flex gap-2"><Check className="size-4 text-ok" aria-hidden /> {f}</li>
@@ -69,7 +70,7 @@ export default function Page() {
                 <a href={SITE.app.signup} className="mt-6 block rounded-full bg-ink py-2.5 text-center text-sm font-semibold text-bg">Get started</a>
               </div>
             ))}
-            <p className="text-xs text-muted sm:col-span-2">USD prices as published on myiqchecker.com. Your checkout total may differ by currency.</p>
+            <p className="text-xs text-muted sm:col-span-2">Published in USD and shown converted to your currency (≈). The exact amount is confirmed at checkout.</p>
           </div>
         </section>
 

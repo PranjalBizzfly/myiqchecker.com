@@ -2,7 +2,7 @@
  * Every lead form on the site that is sent to Salesforge. Adding a form = one entry here, plus one
  * `sendLeadToSalesforge("<id>", …)` call in its server handler.
  *
- * Not sent: none. The site has one lead form (contact). The free sample test, site search and
+ * Lead forms: contact. The free sample test, site search and
  * theme controls are not lead forms. There are no third-party embedded forms.
  */
 export type SalesforgeForm = {

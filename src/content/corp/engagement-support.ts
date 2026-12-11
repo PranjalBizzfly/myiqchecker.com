@@ -13,7 +13,7 @@ export const pages: CorpPage[] = [
       "Feedback from test-takers, HR teams and educators shapes how MyIQChecker improves. This page explains what kinds of feedback help most, where to send it, and what happens after you do.",
     layout: "feature",
     keyPoints: [
-      "General feedback goes to hello@myiqchecker.com",
+      "General feedback goes to contact@myiqchecker.com",
       "Problems with a test or account go to support@myiqchecker.com",
       "Specific examples help far more than general impressions",
       "Formal complaints have their own process at /feedback/complaints",
@@ -44,7 +44,7 @@ export const pages: CorpPage[] = [
       {
         heading: "Where to send it",
         paragraphs: [
-          "This site has no feedback form. For general suggestions and comments, email hello@myiqchecker.com. If something is actually broken, such as a test that would not load or a report that did not arrive, email support@myiqchecker.com so it reaches the people who can fix it.",
+          "This site has no feedback form. For general suggestions and comments, email contact@myiqchecker.com. If something is actually broken, such as a test that would not load or a report that did not arrive, email support@myiqchecker.com so it reaches the people who can fix it.",
           "Billing comments go to billing@myiqchecker.com, privacy comments to privacy@myiqchecker.com, and anything that looks like a security weakness to security@myiqchecker.com.",
         ],
       },
@@ -64,7 +64,7 @@ export const pages: CorpPage[] = [
       },
     ],
     faqs: [
-      { q: "Is there a feedback form?", a: "No. This site has no backend forms, so feedback goes by email to hello@myiqchecker.com, or to support@myiqchecker.com if something is not working." },
+      { q: "Is there a feedback form?", a: "No. This site has no backend forms, so feedback goes by email to contact@myiqchecker.com, or to support@myiqchecker.com if something is not working." },
       { q: "Will I get a reply?", a: "Messages are read during business hours. Questions and problems get a reply; general suggestions may not always get an individual response, but they are reviewed." },
       { q: "Can feedback change my score?", a: "No. Feedback about a question does not change a completed result. If you believe a result is wrong because of a technical fault, contact support@myiqchecker.com with details." },
     ],
@@ -881,13 +881,13 @@ export const pages: CorpPage[] = [
     title: "Media and Press Enquiries",
     metaTitle: "Media and Press Enquiries for MyIQChecker",
     metaDescription:
-      "Journalists and researchers can contact MyIQChecker about press enquiries, interviews and information on its image-based IQ assessment via hello@.",
+      "Journalists and researchers can contact MyIQChecker about press enquiries, interviews and information on its image-based IQ assessment via contact@.",
     eyebrow: "Contact",
     intro:
       "Journalists, bloggers and researchers writing about cognitive testing can contact MyIQChecker for information and comment. This page explains how to make a media enquiry.",
     layout: "steps",
     keyPoints: [
-      "Media enquiries go to hello@myiqchecker.com",
+      "Media enquiries go to contact@myiqchecker.com",
       "Put \"Media\" and your deadline in the subject line",
       "How scores are calculated is published on /science",
       "We do not share individual test-takers' results",
@@ -895,7 +895,7 @@ export const pages: CorpPage[] = [
     steps: [
       { title: "Check published information", text: "The about and science pages explain what MyIQChecker is and how scores are calculated." },
       { title: "Prepare your request", text: "Outlet, topic, angle, the questions you want answered and your deadline." },
-      { title: "Email hello@myiqchecker.com", text: "Start the subject with \"Media\" and include your deadline." },
+      { title: "Email contact@myiqchecker.com", text: "Start the subject with \"Media\" and include your deadline." },
       { title: "Agree the format", text: "Written answers or a conversation, depending on what the team can offer." },
     ],
     sections: [
@@ -938,7 +938,7 @@ export const pages: CorpPage[] = [
       },
     ],
     faqs: [
-      { q: "Is there a press office phone number?", a: "No. Media enquiries are handled by email at hello@myiqchecker.com." },
+      { q: "Is there a press office phone number?", a: "No. Media enquiries are handled by email at contact@myiqchecker.com." },
       { q: "Can I take the test for a review?", a: "Mention this in your email; the team can discuss access for review purposes." },
       { q: "Can you share average scores?", a: "Ask by email. We do not share individual results, and any aggregate figures would only be shared if the team can stand behind them." },
     ],
@@ -1060,7 +1060,7 @@ export const pages: CorpPage[] = [
           "Tests and accounts: support@myiqchecker.com",
           "Organizations: sales@myiqchecker.com",
           "Billing: billing@myiqchecker.com",
-          "General: hello@myiqchecker.com",
+          "General: contact@myiqchecker.com",
         ],
       },
       {

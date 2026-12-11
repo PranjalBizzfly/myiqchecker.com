@@ -291,7 +291,7 @@ export const pages: CorpPage[] = [
     keyPoints: [
       "We consider suppliers of software, infrastructure, services and content",
       "Data protection and security are central to every vendor decision",
-      "Introductions go to hello@myiqchecker.com",
+      "Introductions go to contact@myiqchecker.com",
       "Requirements and policies are published on this site",
       "No engagement is final until terms are agreed in writing",
     ],
@@ -319,7 +319,7 @@ export const pages: CorpPage[] = [
       {
         heading: "How to introduce your company",
         paragraphs: [
-          "Email hello@myiqchecker.com with a short introduction: what you offer, who you already serve, and why you think it is relevant to MyIQChecker. Please avoid large attachments in a first message; a link to your website or a short summary is enough.",
+          "Email contact@myiqchecker.com with a short introduction: what you offer, who you already serve, and why you think it is relevant to MyIQChecker. Please avoid large attachments in a first message; a link to your website or a short summary is enough.",
           "If there is a potential fit, we will reply and ask for more detail. The become-a-vendor page sets out the process step by step.",
         ],
       },
@@ -341,7 +341,7 @@ export const pages: CorpPage[] = [
     faqs: [
       {
         q: "Do you accept unsolicited sales calls?",
-        a: "We prefer a short email to hello@myiqchecker.com. It lets us review your offer properly and reply when there is a genuine fit.",
+        a: "We prefer a short email to contact@myiqchecker.com. It lets us review your offer properly and reply when there is a genuine fit.",
       },
       {
         q: "How long does vendor review take?",
@@ -368,7 +368,7 @@ export const pages: CorpPage[] = [
       "Becoming a supplier to MyIQChecker starts with a short email. If there is a fit, we ask for the information we need to assess security and data handling, agree terms in writing and then onboard you.",
     layout: "steps",
     keyPoints: [
-      "Start with an introduction to hello@myiqchecker.com",
+      "Start with an introduction to contact@myiqchecker.com",
       "Be ready to describe how you handle data and security",
       "Terms are agreed and signed before any work begins",
       "Invoices follow the process set out in your agreement",
@@ -380,7 +380,7 @@ export const pages: CorpPage[] = [
       },
       {
         title: "Send an introduction",
-        text: "Email hello@myiqchecker.com with the subject line 'Vendor introduction', a short summary of what you offer, relevant experience and a link to your website.",
+        text: "Email contact@myiqchecker.com with the subject line 'Vendor introduction', a short summary of what you offer, relevant experience and a link to your website.",
       },
       {
         title: "Initial review",
@@ -445,7 +445,7 @@ export const pages: CorpPage[] = [
     faqs: [
       {
         q: "Is there a supplier registration portal?",
-        a: "No. This site has no backend form, so introductions are made by email to hello@myiqchecker.com.",
+        a: "No. This site has no backend form, so introductions are made by email to contact@myiqchecker.com.",
       },
       {
         q: "Do you require a confidentiality agreement?",
@@ -617,7 +617,7 @@ export const pages: CorpPage[] = [
       },
       {
         q: "Can I mention MyIQChecker on my website?",
-        a: "Only with our written permission. Email hello@myiqchecker.com to ask.",
+        a: "Only with our written permission. Email contact@myiqchecker.com to ask.",
       },
     ],
     related: ["/vendors", "/vendors/become-a-vendor", "/vendors/vendor-requirements", "/privacy-policy", "/terms-of-service"],
@@ -640,7 +640,7 @@ export const pages: CorpPage[] = [
       "Different from refer & earn for individual account holders",
       "Rewards and conditions are confirmed in writing on application",
       "Honest, non-clinical descriptions of the test are required",
-      "Apply by emailing hello@myiqchecker.com",
+      "Apply by emailing contact@myiqchecker.com",
     ],
     sections: [
       {
@@ -680,7 +680,7 @@ export const pages: CorpPage[] = [
       {
         heading: "How to join",
         paragraphs: [
-          "Read the affiliate terms summary and the joining steps, then email hello@myiqchecker.com with details of your audience and how you plan to recommend MyIQChecker. The team works Monday to Friday, 9:00 to 18:00 IST.",
+          "Read the affiliate terms summary and the joining steps, then email contact@myiqchecker.com with details of your audience and how you plan to recommend MyIQChecker. The team works Monday to Friday, 9:00 to 18:00 IST.",
           "If your application is accepted, the specific rewards, tracking arrangements and conditions are confirmed in writing before you start.",
         ],
       },
@@ -715,7 +715,7 @@ export const pages: CorpPage[] = [
       "Joining the affiliate programme takes a short email and a review. We look at your audience and how you plan to describe MyIQChecker, and if it is a fit, we confirm the rewards and conditions in writing.",
     layout: "steps",
     keyPoints: [
-      "Apply by email to hello@myiqchecker.com",
+      "Apply by email to contact@myiqchecker.com",
       "Tell us about your audience and channels",
       "We review fit and how the product will be described",
       "Rewards and conditions are confirmed in writing before you start",
@@ -731,7 +731,7 @@ export const pages: CorpPage[] = [
       },
       {
         title: "Email your application",
-        text: "Send an email to hello@myiqchecker.com with the subject line 'Affiliate application', your name, links to your channels, a description of your audience and how you plan to promote MyIQChecker.",
+        text: "Send an email to contact@myiqchecker.com with the subject line 'Affiliate application', your name, links to your channels, a description of your audience and how you plan to promote MyIQChecker.",
       },
       {
         title: "Review",
@@ -792,7 +792,7 @@ export const pages: CorpPage[] = [
     faqs: [
       {
         q: "Is there an online sign-up form?",
-        a: "No. This site has no backend form, so affiliate applications are made by email to hello@myiqchecker.com.",
+        a: "No. This site has no backend form, so affiliate applications are made by email to contact@myiqchecker.com.",
       },
       {
         q: "Do I need a minimum audience size?",
@@ -890,7 +890,7 @@ export const pages: CorpPage[] = [
       },
       {
         q: "Who do I contact with questions about the terms?",
-        a: "Email hello@myiqchecker.com, or legal@myiqchecker.com for questions about the written agreement itself.",
+        a: "Email contact@myiqchecker.com, or legal@myiqchecker.com for questions about the written agreement itself.",
       },
     ],
     related: ["/affiliates", "/affiliates/join-affiliates", "/terms-of-service", "/privacy-policy", "/individuals/refer-and-earn"],

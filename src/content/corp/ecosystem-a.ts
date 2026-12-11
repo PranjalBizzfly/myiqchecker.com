@@ -174,7 +174,7 @@ export const pages: CorpPage[] = [
         "Which address to use",
         [
           "All addresses are at myiqchecker.com. Picking the right one helps your message reach the people who can answer it.",
-          "The site states that hello@ replies within one business day, privacy@ within 30 days, and that refunds handled by billing@ are processed within 7 business days. It does not state a response time for support@.",
+          "The site states that contact@ replies within one business day, privacy@ within 30 days, and that refunds handled by billing@ are processed within 7 business days. It does not state a response time for support@.",
         ],
         [
           "support@ for tests and accounts",
@@ -182,7 +182,7 @@ export const pages: CorpPage[] = [
           "privacy@ for data requests",
           "security@ for vulnerabilities",
           "sales@ for organizations and 500+ candidates",
-          "hello@ for general questions",
+          "contact@ for general questions",
         ],
       ),
       s(
@@ -237,7 +237,7 @@ export const pages: CorpPage[] = [
       "Intended for discussion, not official support",
       "Would cover cognitive skills, results and team practice",
       "Would follow the same privacy principles as the product",
-      "Register interest at hello@myiqchecker.com",
+      "Register interest at contact@myiqchecker.com",
     ],
     sections: [
       s("What the community is meant to be", [
@@ -261,7 +261,7 @@ export const pages: CorpPage[] = [
         "Ideas raised in the community would feed into the feedback process described on the feedback page. None of this exists yet, and details may change before launch.",
       ]),
       s("How to register interest", [
-        "If you would like to take part, or help shape how the community works, email hello@myiqchecker.com with a short note about who you are and what you would want from it. The site says hello@ replies within one business day.",
+        "If you would like to take part, or help shape how the community works, email contact@myiqchecker.com with a short note about who you are and what you would want from it. The site says contact@ replies within one business day.",
         "Until a community exists, the help centre, the learning material on this site and email support are the places to go.",
       ]),
     ],
@@ -300,7 +300,7 @@ export const pages: CorpPage[] = [
       "Structured learning for individuals and organizations",
       "Would build on existing guides and science pages",
       "No certifications are offered today",
-      "Register interest at hello@myiqchecker.com",
+      "Register interest at contact@myiqchecker.com",
     ],
     sections: [
       s("What the academy is meant to be", [
@@ -324,7 +324,7 @@ export const pages: CorpPage[] = [
         "Nothing in a future course would change how the test is scored. Learning about a test format is different from changing what it measures, and the academy would be honest about that.",
       ]),
       s("How to register interest", [
-        "Email hello@myiqchecker.com if you would like to hear when the academy opens or have a topic you want covered. Organizations interested in training for their teams can write to sales@myiqchecker.com.",
+        "Email contact@myiqchecker.com if you would like to hear when the academy opens or have a topic you want covered. Organizations interested in training for their teams can write to sales@myiqchecker.com.",
         "Feedback on the existing guides is also welcome, since those will form the basis of any academy content.",
       ]),
     ],
@@ -496,14 +496,14 @@ export const pages: CorpPage[] = [
     layout: "feature",
     keyPoints: [
       "Feedback is collected by email today",
-      "General ideas: hello@myiqchecker.com",
+      "General ideas: contact@myiqchecker.com",
       "Bugs and test problems: support@myiqchecker.com",
       "A public voting board is planned, not live",
       "Security issues go privately to security@",
     ],
     sections: [
       s("Where to send feedback today", [
-        "Suggestions about the test, reports, pricing or the website can go to hello@myiqchecker.com, which the site says replies within one business day. If your feedback is about something that broke during a test or in your account, send it to support@myiqchecker.com so it can be investigated.",
+        "Suggestions about the test, reports, pricing or the website can go to contact@myiqchecker.com, which the site says replies within one business day. If your feedback is about something that broke during a test or in your account, send it to support@myiqchecker.com so it can be investigated.",
         "Organizations with feedback about the portal, roles or invitations can write to support@ for current problems and sales@ for larger needs such as SSO or white-label.",
       ]),
       s(
@@ -530,7 +530,7 @@ export const pages: CorpPage[] = [
     faqs: [
       {
         q: "Will I get a reply to my suggestion?",
-        a: "hello@ aims to reply within one business day. A reply does not guarantee the idea will be built.",
+        a: "contact@ aims to reply within one business day. A reply does not guarantee the idea will be built.",
       },
       {
         q: "Can I vote on ideas now?",
@@ -615,7 +615,7 @@ export const pages: CorpPage[] = [
     title: "Vendor portal (planned)",
     metaTitle: "Vendor Portal: Planned Area for MyIQChecker Suppliers",
     metaDescription:
-      "The planned vendor portal would handle onboarding, documents and payments for suppliers to MyIQChecker. It is not live; vendors can contact hello@ or legal@.",
+      "The planned vendor portal would handle onboarding, documents and payments for suppliers to MyIQChecker. It is not live; vendors can contact contact@ or legal@.",
     eyebrow: "Ecosystem · vendors.myiqchecker.com",
     intro:
       "vendors.myiqchecker.com is the planned area for companies and freelancers who supply services to MyIQChecker, rather than customers who buy tests. It is not live yet. Vendor contact happens by email today.",
@@ -623,7 +623,7 @@ export const pages: CorpPage[] = [
     keyPoints: [
       "Planned, not live",
       "For suppliers to MyIQChecker, not customers",
-      "General vendor enquiries: hello@myiqchecker.com",
+      "General vendor enquiries: contact@myiqchecker.com",
       "Contracts and terms: legal@myiqchecker.com",
       "Security and data handling would be part of vendor review",
     ],
@@ -645,7 +645,7 @@ export const pages: CorpPage[] = [
         "Questions about data handling go to privacy@myiqchecker.com, and security matters to security@myiqchecker.com.",
       ]),
       s("How vendors make contact today", [
-        "Introduce your services to hello@myiqchecker.com, which the site says replies within one business day. Contract and legal questions go to legal@myiqchecker.com, and invoice queries for existing engagements to billing@myiqchecker.com.",
+        "Introduce your services to contact@myiqchecker.com, which the site says replies within one business day. Contract and legal questions go to legal@myiqchecker.com, and invoice queries for existing engagements to billing@myiqchecker.com.",
         "Unsolicited pitches are read, but there is no guarantee of a response beyond acknowledgement when there is no current need.",
       ]),
       s("How the portal would connect to the ecosystem", [
@@ -656,7 +656,7 @@ export const pages: CorpPage[] = [
     faqs: [
       {
         q: "Can I register as a vendor online?",
-        a: "Not yet. The vendor portal is planned. Email hello@myiqchecker.com to introduce your services.",
+        a: "Not yet. The vendor portal is planned. Email contact@myiqchecker.com to introduce your services.",
       },
       {
         q: "Who do I send an invoice query to?",
@@ -688,7 +688,7 @@ export const pages: CorpPage[] = [
       "Refer & earn is available to individuals today",
       "Refer & earn pays bonus credits, not cash",
       "No affiliate commission rates are published",
-      "Register interest at hello@myiqchecker.com",
+      "Register interest at contact@myiqchecker.com",
     ],
     sections: [
       s("Refer & earn, available today", [
@@ -712,7 +712,7 @@ export const pages: CorpPage[] = [
         "Refer & earn bonus credits are the only referral reward described on the live site today.",
       ]),
       s("How to register interest", [
-        "Email hello@myiqchecker.com with a link to your site or channel, your audience and how you would like to feature MyIQChecker. Organizations that want to offer assessment to clients should look at the partner hub instead.",
+        "Email contact@myiqchecker.com with a link to your site or channel, your audience and how you would like to feature MyIQChecker. Organizations that want to offer assessment to clients should look at the partner hub instead.",
         "If you mostly want to share with friends, refer & earn already covers that.",
       ]),
     ],
@@ -814,7 +814,7 @@ export const pages: CorpPage[] = [
       "Would list integrations and partner services",
       "Listings would be reviewed for accuracy and privacy",
       "Integration questions today: sales@myiqchecker.com",
-      "General interest: hello@myiqchecker.com",
+      "General interest: contact@myiqchecker.com",
     ],
     sections: [
       s("What the marketplace would be", [
@@ -838,7 +838,7 @@ export const pages: CorpPage[] = [
         "Larger deployments needing SSO or white-label go through sales@myiqchecker.com.",
       ]),
       s("How to register interest", [
-        "Builders and service providers who would like to be listed can email hello@myiqchecker.com. Organizations looking for a specific integration can write to sales@myiqchecker.com describing the system and workflow.",
+        "Builders and service providers who would like to be listed can email contact@myiqchecker.com. Organizations looking for a specific integration can write to sales@myiqchecker.com describing the system and workflow.",
         "That interest helps decide what the marketplace should include first.",
       ]),
     ],

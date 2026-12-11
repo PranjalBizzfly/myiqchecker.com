@@ -77,7 +77,8 @@ export function AmaForm() {
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="ama-name" className="text-sm font-semibold">Your name <span className="font-normal text-muted">(optional)</span></label>
-          <input id="ama-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={LIMITS.name} autoComplete="name" disabled={anonymous || status === "sending"} placeholder={anonymous ? "Hidden for anonymous questions" : "Your name"} className={field} />
+          <input id="ama-name" aria-invalid={!!errors.name} value={name} onChange={(e) => setName(e.target.value)} maxLength={LIMITS.name} autoComplete="name" disabled={anonymous || status === "sending"} placeholder={anonymous ? "Hidden for anonymous questions" : "Your name"} className={field} />
+          {err("name")}
         </div>
         <div>
           <label htmlFor="ama-email" className="text-sm font-semibold">Email <span className="font-normal text-muted">(optional, for follow-up)</span></label>

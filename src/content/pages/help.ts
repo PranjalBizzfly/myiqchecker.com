@@ -1368,7 +1368,7 @@ export const pages: ContentPage[] = [
       "Mon to Fri, 9:00 to 18:00 IST",
       "Email only; no phone published",
       "Pick the address that matches your topic",
-      "hello@ replies within one business day",
+      "contact@ replies within one business day",
     ],
     sections: [
       {
@@ -1381,7 +1381,7 @@ export const pages: ContentPage[] = [
           "security@ for vulnerabilities",
           "legal@ for legal matters",
           "sales@ for organization and 500+ candidate enquiries",
-          "hello@ for general questions (reply within one business day)",
+          "contact@ for general questions (reply within one business day)",
         ],
       },
       {
@@ -1393,7 +1393,7 @@ export const pages: ContentPage[] = [
       {
         heading: "Response times",
         paragraphs: [
-          "The site states response times for hello@ and privacy@, and a processing time for billing@ refunds. It does not state one for support@. Messages sent outside business hours are handled on the next business day.",
+          "The site states response times for contact@ and privacy@, and a processing time for billing@ refunds. It does not state one for support@. Messages sent outside business hours are handled on the next business day.",
           "Keep one email thread per issue and reply within it rather than starting a new message. That keeps the history together, which saves time for you and for the team. If your question spans topics, for example a failed test that also needs a refund, send it to support@ and mention the billing part; the live site does not describe how teams route messages between addresses, so naming both topics clearly is the safest approach.",
         ],
       },
@@ -1424,7 +1424,7 @@ export const pages: ContentPage[] = [
       },
       {
         "q": "How quickly will support@ reply?",
-        "a": "The site does not give a response time for support@. It does say hello@ replies within one business day and privacy@ within 30 days, and billing@ processes refunds within 7 business days. Messages sent at weekends are handled on the next business day."
+        "a": "The site does not give a response time for support@. It does say contact@ replies within one business day and privacy@ within 30 days, and billing@ processes refunds within 7 business days. Messages sent at weekends are handled on the next business day."
       },
       {
         "q": "Which address for a refund?",

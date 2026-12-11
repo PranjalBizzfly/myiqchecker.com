@@ -364,7 +364,7 @@ export const pages: ContentPage[] = [
         paragraphs: [
           "Liability is capped at the amount you paid in the previous 12 months or USD 100, whichever is greater. The Terms are governed by Indian law, with the courts of Bengaluru having jurisdiction.",
           "Whether individual credits expire is not stated on the live site; ask billing@myiqchecker.com.",
-          "Before buying, decide how many tests you are likely to use. A single test suits a one-off check, while a 3-pack suits a retake later or giving one test to a friend. Organizations can split pool credits across roles, teams or campaigns, so it helps to plan allocations before a large round of invites. If you are not sure which option fits, email hello@myiqchecker.com, which replies within one business day.",
+          "Before buying, decide how many tests you are likely to use. A single test suits a one-off check, while a 3-pack suits a retake later or giving one test to a friend. Organizations can split pool credits across roles, teams or campaigns, so it helps to plan allocations before a large round of invites. If you are not sure which option fits, email contact@myiqchecker.com, which replies within one business day.",
         ],
       },
       {

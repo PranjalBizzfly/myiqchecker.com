@@ -109,7 +109,8 @@ body {
   color: var(--ink);
   transition: background-color 0.2s ease, color 0.2s ease;
   font-family: var(--font-body), system-ui, sans-serif;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden makes body its own scroll container under html's clip and breaks downward scrolling */
+  overflow-x: clip;
 }
 
 h1,

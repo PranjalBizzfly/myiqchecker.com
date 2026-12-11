@@ -609,7 +609,7 @@ const EXTRA_FAQS: Record<string, NonNullable<ContentPage["faqs"]>> = {
     { q: "Are API security details published?", a: "No. They are part of the technical documentation provided on request to organizations with API access." },
   ],
   "api-access-pro-tier": [
-    { q: "How quickly will sales reply?", a: "The team works Monday to Friday, 9:00 to 18:00 IST. General enquiries to hello@myiqchecker.com receive a reply within one business day." },
+    { q: "How quickly will sales reply?", a: "The team works Monday to Friday, 9:00 to 18:00 IST. General enquiries to contact@myiqchecker.com receive a reply within one business day." },
     { q: "Is API access priced publicly?", a: "No. Organization pricing is not published on the website; it is agreed directly with sales." },
   ],
   "api-vs-bulk-csv-invites": [

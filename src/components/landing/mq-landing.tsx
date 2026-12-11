@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Price } from "@/components/price";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 import { SITE } from "@/lib/site";
@@ -402,10 +403,10 @@ function Pricing() {
   return (
     <section className="mq-sec" id="mq-pricing">
       <div className="mq-wrap">
-        <Head center kicker="Pricing" title="Pay for the tests" accent="you take." lead="No subscriptions for individuals. Organizations buy a pool. USD prices as published on the pricing page; your local price appears at checkout." />
+        <Head center kicker="Pricing" title="Pay for the tests" accent="you take." lead="No subscriptions for individuals. Organizations buy a pool. Prices are shown in your local currency, detected from your country; the exact amount is confirmed at checkout." />
         <div className="mq-price">
-          <Reveal><Tilt className="mq-plan"><h3>Free Trial</h3><p className="mq-amt">$0</p><p>20 questions, 20 minutes, no card. Locked overall-score preview.</p><Btn href={SITE.app.start}>Take Free Test</Btn></Tilt></Reveal>
-          <Reveal delay={80}><Tilt className="mq-plan mq-plan-hot"><span className="mq-flag">Most flexible</span><h3>Individuals</h3><p className="mq-amt">$3.99 <small>single test</small></p><p><strong>$9.99</strong> 3-pack · save 17% · transfer 1 to a friend. Full 10-page report with lifetime access for each test.</p><Btn href={SITE.app.signup}>Create Account</Btn></Tilt></Reveal>
+          <Reveal><Tilt className="mq-plan"><h3>Free Trial</h3><p className="mq-amt">Free</p><p>20 questions, 20 minutes, no card. Locked overall-score preview.</p><Btn href={SITE.app.start}>Take Free Test</Btn></Tilt></Reveal>
+          <Reveal delay={80}><Tilt className="mq-plan mq-plan-hot"><span className="mq-flag">Most flexible</span><h3>Individuals</h3><p className="mq-amt"><Price item="single" /> <small>single test</small></p><p><strong><Price item="pack" /></strong> 3-pack · save 17% · transfer 1 to a friend. Full 10-page report with lifetime access for each test.</p><Btn href={SITE.app.signup}>Create Account</Btn></Tilt></Reveal>
           <Reveal delay={160}><Tilt className="mq-plan"><h3>Organizations</h3><p className="mq-amt">Credit pools</p><p>Bulk pricing in your currency. Credits never expire. Above 500 candidates: bespoke pricing, SSO and white-label.</p><Btn href="/contact?topic=org">Contact Sales</Btn></Tilt></Reveal>
         </div>
         <p className="mq-note mq-center">See <Link href="/pricing" className="mq-link">full pricing</Link> and the <Link href="/pricing/fair-price-guarantee" className="mq-link">Fair Price Guarantee</Link>.</p>

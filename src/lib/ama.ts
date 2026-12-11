@@ -128,15 +128,21 @@ export function clean(s: string, max: number): string {
 }
 
 export type SubmitInput = { name: string; email: string; category: string; question: string; anonymous: boolean; website?: string };
-export type SubmitErrors = Partial<Record<"email" | "category" | "question" | "form", string>>;
+export type SubmitErrors = Partial<Record<"name" | "email" | "category" | "question" | "form", string>>;
 
 export function validate(i: SubmitInput): SubmitErrors {
   const e: SubmitErrors = {};
   const q = clean(i.question, LIMITS.question + 1);
   if (!q) e.question = "Please type your question.";
-  else if (q.length < LIMITS.minQuestion) e.question = `Please add a little more detail (at least ${LIMITS.minQuestion} characters).`;
+  else if (q.length < LIMITS.minQuestion) e.question = `Please add a little more detail (at least ${LIMITS.minQuestion} characters, ${q.length} so far).`;
   else if (q.length > LIMITS.question) e.question = `Please keep it under ${LIMITS.question} characters.`;
-  if (i.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(i.email.trim())) e.email = "That email address does not look right.";
+  else if ((q.match(/\p{L}/gu) ?? []).length < 5 || q.split(" ").filter((w) => /\p{L}/u.test(w)).length < 2) e.question = "Please write your question in words, at least two of them.";
+  else if (/(.)\1{7,}/u.test(q)) e.question = "That looks like repeated characters. Please rephrase your question.";
+  else if ((q.match(/https?:\/\/|www\./gi) ?? []).length > 1) e.question = "Please include at most one link in your question.";
+  const name = i.name.trim();
+  if (!i.anonymous && name && (name.length < 2 || name.length > LIMITS.name || !/^[\p{L}][\p{L}\s'.-]*$/u.test(name))) e.name = "Use 2 to 60 letters, spaces, apostrophes, hyphens or full stops.";
+  const em = i.email.trim();
+  if (!i.anonymous && em && (em.length > LIMITS.email || !/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/.test(em) || /\.\./.test(em))) e.email = "Please enter a valid email, like name@example.com.";
   if (!CATEGORIES.includes(i.category as Category)) e.category = "Please choose a category.";
   return e;
 }

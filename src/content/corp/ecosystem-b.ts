@@ -490,7 +490,7 @@ export const pages: CorpPage[] = [
       "Experiments would be clearly separated from the scored test",
       "The official assessment and report are not affected by Labs",
       "The science behind the test is explained under /science",
-      "Ideas and feedback go to hello@myiqchecker.com",
+      "Ideas and feedback go to contact@myiqchecker.com",
     ],
     sections: [
       {
@@ -529,7 +529,7 @@ export const pages: CorpPage[] = [
       {
         heading: "Sharing ideas now",
         paragraphs: [
-          "If you have an idea you would like to see explored, write to hello@myiqchecker.com. Organizations with a specific need can also raise it with sales@myiqchecker.com.",
+          "If you have an idea you would like to see explored, write to contact@myiqchecker.com. Organizations with a specific need can also raise it with sales@myiqchecker.com.",
           "We read suggestions, but we cannot promise that any particular idea will appear in Labs or in the product.",
         ],
       },
@@ -545,7 +545,7 @@ export const pages: CorpPage[] = [
       },
       {
         q: "Where do I send ideas?",
-        a: "Write to hello@myiqchecker.com.",
+        a: "Write to contact@myiqchecker.com.",
       },
     ],
     related: ["/science", "/platform", "/ecosystem/changelog", "/about"],
@@ -644,7 +644,7 @@ export const pages: CorpPage[] = [
     keyPoints: [
       "Careers information lives at /careers",
       "No specific openings are listed on this page",
-      "Interest can be expressed through hello@myiqchecker.com",
+      "Interest can be expressed through contact@myiqchecker.com",
       "Work spans assessment science, product and customer support",
       "We do not ask candidates to pay for anything",
     ],
@@ -671,7 +671,7 @@ export const pages: CorpPage[] = [
       {
         heading: "How to express interest",
         paragraphs: [
-          "Visit /careers for the latest information. If there is nothing that fits, you can write to hello@myiqchecker.com with a short note about yourself and the kind of work you are interested in.",
+          "Visit /careers for the latest information. If there is nothing that fits, you can write to contact@myiqchecker.com with a short note about yourself and the kind of work you are interested in.",
           "We cannot promise a reply to every message, but we read them.",
         ],
       },
@@ -697,7 +697,7 @@ export const pages: CorpPage[] = [
       },
       {
         q: "Do you accept speculative applications?",
-        a: "You can write to hello@myiqchecker.com. We read messages but cannot reply to every one.",
+        a: "You can write to contact@myiqchecker.com. We read messages but cannot reply to every one.",
       },
       {
         q: "Will I need to take an IQ test to apply?",
@@ -806,7 +806,7 @@ export const pages: CorpPage[] = [
       "Press information lives at /media",
       "Facts about the test are on /platform and /science",
       "Describe it as image-based and language-independent",
-      "Enquiries go to hello@myiqchecker.com",
+      "Enquiries go to contact@myiqchecker.com",
       "We avoid overstated claims about what IQ scores mean",
     ],
     sections: [
@@ -846,7 +846,7 @@ export const pages: CorpPage[] = [
       {
         heading: "Making an enquiry",
         paragraphs: [
-          "Write to hello@myiqchecker.com with your publication, deadline and questions. Office hours are Monday to Friday, 9:00 to 18:00 IST.",
+          "Write to contact@myiqchecker.com with your publication, deadline and questions. Office hours are Monday to Friday, 9:00 to 18:00 IST.",
           "Questions about data or privacy in a story can be directed to privacy@myiqchecker.com.",
         ],
       },
@@ -854,7 +854,7 @@ export const pages: CorpPage[] = [
     faqs: [
       {
         q: "Is there a press kit?",
-        a: "Check /media for what is currently available, or ask at hello@myiqchecker.com.",
+        a: "Check /media for what is currently available, or ask at contact@myiqchecker.com.",
       },
       {
         q: "Can you share user statistics?",
@@ -862,7 +862,7 @@ export const pages: CorpPage[] = [
       },
       {
         q: "Can I take the test for a review?",
-        a: "Anyone can try the free sample test. For a full review, contact hello@myiqchecker.com.",
+        a: "Anyone can try the free sample test. For a full review, contact contact@myiqchecker.com.",
       },
     ],
     related: ["/media", "/about", "/science", "/free-sample-test"],
@@ -885,7 +885,7 @@ export const pages: CorpPage[] = [
       "No financial figures are published here",
       "The business serves individuals and organizations",
       "Revenue comes from individual tests and organization credits",
-      "Enquiries go to hello@myiqchecker.com",
+      "Enquiries go to contact@myiqchecker.com",
     ],
     sections: [
       {
@@ -924,7 +924,7 @@ export const pages: CorpPage[] = [
       {
         heading: "Making contact",
         paragraphs: [
-          "Investor enquiries can be sent to hello@myiqchecker.com. Please include who you represent and what you would like to discuss.",
+          "Investor enquiries can be sent to contact@myiqchecker.com. Please include who you represent and what you would like to discuss.",
           "Legal questions can go to legal@myiqchecker.com.",
         ],
       },
@@ -932,7 +932,7 @@ export const pages: CorpPage[] = [
     faqs: [
       {
         q: "Is MyIQChecker publicly listed?",
-        a: "This site does not describe any listing. Ask at hello@myiqchecker.com.",
+        a: "This site does not describe any listing. Ask at contact@myiqchecker.com.",
       },
       {
         q: "Where can I see financial results?",
@@ -940,7 +940,7 @@ export const pages: CorpPage[] = [
       },
       {
         q: "Who should I contact about investment?",
-        a: "Write to hello@myiqchecker.com.",
+        a: "Write to contact@myiqchecker.com.",
       },
     ],
     related: ["/investors", "/about", "/for-organizations", "/ecosystem/trust"],
@@ -963,7 +963,7 @@ export const pages: CorpPage[] = [
       "The test is fully online, with no paper booklets",
       "Reports are digital PDFs",
       "No emissions figures or environmental certifications are claimed",
-      "Questions go to hello@myiqchecker.com",
+      "Questions go to contact@myiqchecker.com",
     ],
     sections: [
       {
@@ -1001,7 +1001,7 @@ export const pages: CorpPage[] = [
       {
         heading: "Asking questions",
         paragraphs: [
-          "If your organization needs sustainability information for a supplier review, write to sales@myiqchecker.com. General questions can go to hello@myiqchecker.com.",
+          "If your organization needs sustainability information for a supplier review, write to sales@myiqchecker.com. General questions can go to contact@myiqchecker.com.",
           "We will tell you what we know and be clear about what we do not.",
         ],
       },
