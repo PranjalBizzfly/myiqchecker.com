@@ -1,3 +1,4 @@
+import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { Clock, FileText, Globe2, Lock, Mail, Repeat, Scale, ScrollText, Users, Wallet, Webhook } from "lucide-react";
 import { Button, Container, CtaBand, LinkCard, PageHero, Testimonial } from "@/components/ui";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   title: "IQ assessment for organizations, HR and recruiters",
   description:
     "Pool assessment credits, invite candidates in bulk by CSV or magic link, and get branded 10-page reports with language-neutral, normalized scores.",
-  alternates: { canonical: "/for-organizations" },
+  alternates: { canonical: toUrl("/for-organizations") },
 };
 
 const CORE = [

@@ -26,9 +26,9 @@ async function rates(): Promise<Record<string, number> | null> {
  */
 export async function GET(req: Request) {
   const h = req.headers;
-  const country = (h.get("x-vercel-ip-country") || h.get("cf-ipcountry") || h.get("x-country-code") || "").toUpperCase();
+  const country = (h.get("cf-ipcountry") || h.get("x-vercel-ip-country") || h.get("cloudfront-viewer-country") || h.get("x-country-code") || "").toUpperCase();
   return Response.json(
-    { country: /^[A-Z]{2}$/.test(country) ? country : null, rates: await rates() },
+    { country: /^[A-Z]{2}$/.test(country) && country !== "XX" && country !== "T1" ? country : null, rates: await rates() },
     { headers: { "Cache-Control": "private, max-age=3600" } },
   );
 }

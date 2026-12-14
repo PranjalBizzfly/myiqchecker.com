@@ -1,7 +1,8 @@
 "use client";
 
+import { toUrl } from "@/lib/urls";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, LayoutGrid, Search } from "lucide-react";
 
@@ -67,7 +68,7 @@ export function SiteSearch({ placeholder }: { placeholder?: string } = {}) {
 
   function go(path: string) {
     close();
-    router.push(path);
+    router.push(toUrl(path));
   }
 
   return (
@@ -76,11 +77,11 @@ export function SiteSearch({ placeholder }: { placeholder?: string } = {}) {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Search the site"
-        className="flex h-10 w-10 items-center justify-center gap-2.5 rounded-full border border-line bg-surface-2/60 text-sm font-semibold text-ink transition hover:border-brand/60 hover:bg-surface-2 xl:w-auto xl:justify-start xl:pl-4 xl:pr-2"
+        className="flex size-9 items-center justify-center gap-2.5 rounded-full border border-line bg-surface-2/60 text-[13px] font-semibold text-ink transition hover:border-brand/60 hover:bg-surface-2 min-[1400px]:w-[180px] min-[1400px]:justify-start min-[1400px]:pl-3.5 min-[1400px]:pr-1.5 2xl:w-[200px]"
       >
         <Search className="size-4 text-ink-2" aria-hidden />
-        <span className="hidden xl:inline">Search</span>
-        <kbd className="ml-3 hidden size-6 place-items-center rounded-md border border-line bg-surface font-sans text-xs font-medium text-ink-2 xl:grid">
+        <span className="hidden min-[1400px]:inline">Search</span>
+        <kbd className="ml-auto hidden size-6 place-items-center rounded-md border border-line bg-surface font-sans text-xs font-medium text-ink-2 min-[1400px]:grid">
           /
         </kbd>
       </button>

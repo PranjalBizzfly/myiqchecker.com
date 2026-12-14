@@ -1,3 +1,4 @@
+import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { PolicyPage } from "@/components/policy";
 
@@ -5,7 +6,7 @@ export const metadata: Metadata = {
   title: "Terms of Service",
   description:
     "MyIQChecker Terms of Service: eligibility, accounts, honest use, credits, intellectual property, acceptable use, liability and governing law.",
-  alternates: { canonical: "/terms-of-service" },
+  alternates: { canonical: toUrl("/terms-of-service") },
 };
 
 export default function Page() {

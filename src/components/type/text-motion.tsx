@@ -1,5 +1,6 @@
 "use client";
 
+import { toPath } from "@/lib/urls";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
@@ -9,7 +10,7 @@ import { usePathname } from "next/navigation";
  * 1. Observes every view-triggered text block ([data-tm-trigger="view"]) with a single shared
  *    IntersectionObserver and sets data-tm-in when it scrolls in.
  * 2. Progressive enhancement for all 300 pages: headings, paragraphs, list items, quotes and
- *    figure captions inside <main> and the footer that are BELOW the fold get a light, category-aware
+ *    figure captions inside <main> (never the footer) that are BELOW the fold get a light, category-aware
  *    reveal (data-tm-auto). Anything already on screen is left untouched, so nothing ever flickers
  *    from visible to hidden.
  * 3. Cursor-responsive tilt for headings marked data-tm-tilt (fine pointers only, one listener).
@@ -32,7 +33,7 @@ const AUTO_SELECTOR = [
 ].join(",");
 
 // Regions that already run their own motion, are interactive, or must never be delayed
-const SKIP = ".tm, .tilt-card, .tm-block, .tm-scroll, [data-tm-skip], nav, details, .p3-flip, svg, [aria-hidden='true'], [role='dialog'], form, .intro-root, [data-reveal] [data-reveal]";
+const SKIP = "footer, .tm, .tilt-card, .tm-block, .tm-scroll, [data-tm-skip], nav, details, .p3-flip, svg, [aria-hidden='true'], [role='dialog'], form, .intro-root, [data-reveal] [data-reveal]";
 
 const MAX_AUTO = 600;
 
@@ -45,7 +46,7 @@ function autoKind(el: HTMLElement): string {
 }
 
 export function TextMotion() {
-  const pathname = usePathname();
+  const pathname = toPath(usePathname());
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

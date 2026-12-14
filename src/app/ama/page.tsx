@@ -1,3 +1,4 @@
+import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { Clock, MessageSquareText, ShieldCheck } from "lucide-react";
 import { Container, PageHero } from "@/components/ui";
@@ -7,7 +8,7 @@ import { AmaPublicList } from "@/components/ama/ama-public-list";
 export const metadata: Metadata = {
   title: "Ask Me Anything (AMA) — MyIQChecker",
   description: "Ask your question about IQ testing, cognitive skills, careers and more. Questions are reviewed, and published answers appear on this page.",
-  alternates: { canonical: "/ama" },
+  alternates: { canonical: toUrl("/ama") },
 };
 
 const STEPS = [

@@ -1,13 +1,12 @@
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CheckCircle2, FileText, LifeBuoy, Sparkles } from "lucide-react";
+import Link from "@/components/link";
+import { CheckCircle2, FileText, LifeBuoy, Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 import { SITE } from "@/lib/site";
-import { Logo } from "./logo";
 import { KNOWN_PATHS, pageName, sectionEntries } from "@/content";
 import { SECTIONS, type SectionKey } from "@/content/sections";
 import { CORP_GROUPS } from "@/content/corp";
-import { ScrollTopButton } from "./scroll-top";
-import { MdBadges, MdCards, MdCtaButton, MdEmail, MdGroups, MdLegalLinks, MdPayments, MdSocials, MdText } from "./md-footer";
+import { MdBadges, MdCards, MdEmail, MdGroups, MdPayments, MdSocials, MdText } from "./md-footer";
+import { SOCIAL_LINKS, SocialIcon } from "./social-links";
 
 /** Only ever link to routes that exist. */
 const has = (href: string) => KNOWN_PATHS.has(href);
@@ -33,27 +32,6 @@ const SOLUTIONS: string[] = [
   "/organizations/educators",
   "/organizations/enterprise",
 ];
-
-function SocialIcon({ name }: { name: "facebook" | "instagram" | "linkedin" | "x" | "youtube" }) {
-  const p: Record<string, ReactNode> = {
-    facebook: <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z" fill="currentColor" />,
-    instagram: (
-      <>
-        <rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
-        <circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" strokeWidth="1.8" />
-        <circle cx="16.9" cy="7.1" r="1.1" fill="currentColor" />
-      </>
-    ),
-    linkedin: <path d="M6.9 8.6H4.1V20h2.8V8.6zM5.5 4a1.6 1.6 0 1 0 0 3.3 1.6 1.6 0 0 0 0-3.3zM20 13.4c0-3-1.6-4.9-4.2-4.9-1.4 0-2.4.8-2.8 1.5V8.6h-2.7V20H13v-6c0-1.5.6-2.6 2-2.6 1.3 0 1.9 1 1.9 2.6v6H20v-6.6z" fill="currentColor" />,
-    x: <path d="M17.6 4h2.7l-5.9 6.8L21.3 20h-5.4l-4.3-5.6L6.7 20H4l6.3-7.2L3.7 4h5.5l3.9 5.1L17.6 4zm-1 14.4h1.5L8.3 5.5H6.7l9.9 12.9z" fill="currentColor" />,
-    youtube: <path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z" fill="currentColor" />,
-  };
-  return (
-    <svg viewBox="0 0 24 24" className="size-4" aria-hidden>
-      {p[name]}
-    </svg>
-  );
-}
 
 /** Payment brand badges (simple marks; no logos downloaded). */
 function PaymentCards() {
@@ -84,11 +62,9 @@ function PaymentCards() {
 
 function ColTitle({ children }: { children: ReactNode }) {
   return (
-    <div className="mb-4 border-b border-white/10">
-      <h2 className="pb-3 text-[12.5px] font-bold uppercase text-white" style={{ letterSpacing: "0.14em", fontFamily: "var(--font-body), system-ui, sans-serif" }}>
-        {children}
-      </h2>
-      <span className="-mb-px block h-[2px] w-8 bg-[var(--brand-fg)]" aria-hidden />
+    <div className="ft-head">
+      <h2>{children}</h2>
+      <span aria-hidden />
     </div>
   );
 }
@@ -96,25 +72,123 @@ function ColTitle({ children }: { children: ReactNode }) {
 function FootLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <li>
-      <Link href={href} className="footer-link text-[14.5px] leading-6 text-white/70 transition-colors hover:text-white">
-        {children}
-      </Link>
+      <Link href={href} className="footer-link ft-link">{children}</Link>
     </li>
   );
 }
 
-function AllPill({ href, count }: { href: string; count: number }) {
+type Group = { title: string; links: { href: string; label: string }[]; all?: string };
+/** A slice of a group inside one column: the heading goes with the first slice, the button with the last. */
+type Part = { group: Group; from: number; to: number };
+
+/* Section 1 sizes in px (they mirror .ft-* in footer-recognition.css). Links never wrap, so heights are predictable. */
+const HEAD = 43, LINE = 21, BUTTON = 40, GAP = 36;
+
+/** Flows the groups through the columns, newspaper style, at the lowest height that holds them all. */
+function flow(groups: Group[], starts: number[]): Part[][] {
+  const fill = (limit: number): Part[][] | null => {
+    const cols: Part[][] = starts.map(() => []);
+    const used = [...starts];
+    let c = 0;
+    for (const group of groups) {
+      const n = group.links.length;
+      const button = group.all ? BUTTON : 0;
+      let from = 0;
+      while (from < n) {
+        if (c >= cols.length) return null;
+        const top = used[c] + (used[c] ? GAP : 0) + (from === 0 ? HEAD : 0);
+        const left = n - from;
+        const room = Math.floor((limit - top) / LINE);
+        // Everything, or a slice that leaves at least two links with the button
+        const take = top + left * LINE + button <= limit ? left : Math.min(room, left - 2);
+        // A heading keeps at least three links under it
+        if (take < (from === 0 ? Math.min(3, n) : Math.min(2, left))) {
+          c++;
+          continue;
+        }
+        cols[c].push({ group, from, to: from + take });
+        from += take;
+        used[c] = top + take * LINE + (from === n ? button : 0);
+        if (from < n) c++;
+      }
+    }
+    return cols;
+  };
+  for (let limit = 300; limit < 6000; limit += 4) {
+    const cols = fill(limit);
+    if (cols) return cols;
+  }
+  return starts.map((_, i) => (i ? [] : groups.map((group) => ({ group, from: 0, to: group.links.length }))));
+}
+
+function AllPill({ href, name }: { href: string; name: string }) {
+  const label = `All ${name}`;
   return (
-    <Link href={href} className="mt-4 inline-flex rounded-full border border-[color:var(--brand-fg)]/50 px-3.5 py-1.5 text-[13px] font-semibold text-[var(--brand-fg)] transition hover:bg-[var(--brand-fg)] hover:text-[#0b0c1a]">
-      All {count} {count === 1 ? "Page" : "Pages"}
+    <Link href={href} className="ft-all" title={label} aria-label={label}>
+      <span>{label}</span>
     </Link>
   );
 }
 
+function Parts({ parts, className }: { parts: Part[]; className?: string }) {
+  return (
+    <div className={className}>
+      {parts.map(({ group, from, to }) => (
+        <div key={`${group.title}-${from}`} className="ft-group">
+          {from === 0 && <ColTitle>{group.title}</ColTitle>}
+          <ul>
+            {group.links.slice(from, to).map((l) => (
+              <FootLink key={l.href} href={l.href}>{l.label}</FootLink>
+            ))}
+          </ul>
+          {to === group.links.length && group.all && <AllPill href={group.all} name={group.title} />}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Lower grid, in the standard order. There is no separate "Contact" group: those links sit under Support. */
+const CORP_ORDER = ["about", "offerings", "customers", "library", "partners", "corporate", "trust", "engagement", "support", "legal-docs", "eco-customer", "eco-business", "eco-tech", "eco-corporate", "deals"];
+
+/** Splits the groups, in order, into at most `count` columns whose tallest is as short as possible. */
+function columns<T extends { pages: unknown[] }>(groups: T[], count: number): T[][] {
+  const size = (g: T) => HEAD + g.pages.length * LINE + 32;
+  for (let limit = Math.max(...groups.map(size)); ; limit += 4) {
+    const out: T[][] = [[]];
+    let h = 0;
+    for (const g of groups) {
+      if (h && h + size(g) > limit) {
+        out.push([]);
+        h = 0;
+      }
+      out[out.length - 1].push(g);
+      h += size(g);
+    }
+    if (out.length <= count) return out;
+  }
+}
+
 export function Footer() {
   const solutions = SOLUTIONS.filter(has);
+  const section = (s: SectionKey): Group => ({
+    title: SECTIONS[s].label,
+    links: sectionEntries(s).slice(0, PER_SECTION).map((e) => ({ href: e.path, label: pageName(e.path) ?? e.path })),
+    all: `/${s}`,
+  });
+  const groups: Group[] = [
+    section("results"),
+    ...MAIN_SECTIONS.filter((s) => s !== "results").map(section),
+    { title: "Solutions", links: solutions.map((p) => ({ href: p, label: pageName(p) ?? p })), all: "/for-organizations" },
+    { title: "Pricing", links: [{ href: "/pricing/fair-price-guarantee", label: "Fair Price Guarantee" }] },
+  ].filter((g) => g.links.length > 0);
+  // Starting heights are the fixed items: left (badge, social, cards, email) and right ("Why" boxes)
+  const columnsUpper = flow(groups, [491, 0, 0, 0, 378]);
+  const [left, ...middle] = columnsUpper.slice(0, 4);
+  const right = columnsUpper[4] ?? [];
+  const corp = columns(CORP_ORDER.flatMap((k) => CORP_GROUPS.filter((g) => g.key === k && g.pages.length > 0)), 5);
   return (
-    <footer className="on-panel relative isolate mt-10 border-t border-white/10 bg-[#07080f] text-white/80">
+    <footer className="site-footer relative isolate mt-10 border-t border-ft-line text-ft-ink-2">
       {/* Top pill tag sitting on the border */}
       <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2">
         <span className="block whitespace-nowrap rounded-b-2xl rounded-t-md bg-gradient-to-b from-[#6f7ae0] to-[#4f58b8] px-8 py-3 text-sm font-bold italic text-white shadow-[0_10px_40px_-10px_rgba(94,106,210,0.9)]">
@@ -122,18 +196,11 @@ export function Footer() {
         </span>
       </div>
 
-      <div className="mx-auto max-w-[1800px] px-5 pb-10 pt-20 sm:px-10">
-        {/* ───────── Upper: brand · sections · why ───────── */}
-        <div className="grid gap-12 xl:grid-cols-[340px_minmax(0,1fr)_240px]">
+      <div className="mx-auto max-w-[1800px] px-5 pb-1 pt-20 sm:px-10">
+        {/* ───────── Upper: brand · link groups · why ───────── */}
+        <div className="ft-upper">
           {/* Brand column */}
-          <div className="xl:border-r xl:border-white/10 xl:pr-10">
-            <Link href="/" aria-label="MyIQChecker home">
-              <Logo light />
-            </Link>
-            <p className="mt-6 text-[17px] leading-8 text-white/80">
-              <MdText part="description" builtIn="Image-Based, Language-Independent IQ Assessment For Individuals And The Organizations That Test Them." />
-            </p>
-
+          <div className="min-w-0">
             <Link href="/recognition" className="fx-recog">
               <span className="fx-recog-ico" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="9" r="6" /><path d="M8.5 14 7 22l5-3 5 3-1.5-8" /></svg>
@@ -141,150 +208,95 @@ export function Footer() {
               <span className="fx-recog-txt"><small>Recognition</small><b>View Our Recognition</b></span>
             </Link>
 
-            <h2 className="mt-8 text-[12.5px] font-bold uppercase text-white" style={{ letterSpacing: "0.14em", fontFamily: "var(--font-body), system-ui, sans-serif" }}>
+            <h2 className="mt-8 text-[12.5px] font-bold uppercase text-ft-ink" style={{ letterSpacing: "0.14em", fontFamily: "var(--font-body), system-ui, sans-serif" }}>
               Follow Us
             </h2>
-            <MdSocials
-              builtIn={([
-                ["facebook", SITE.social.facebook, "Facebook"],
-                ["instagram", SITE.social.instagram, "Instagram"],
-                ["linkedin", SITE.social.linkedin, "LinkedIn"],
-                ["x", SITE.social.twitter, "X (Twitter)"],
-                ["youtube", SITE.social.youtube, "YouTube"],
-              ] as const).map(([network, url, label]) => ({ network, url, label, logo: <SocialIcon name={network} /> }))}
-            />
-            <MdCards fallback={<ul className="mt-8 space-y-3">
+            <MdSocials builtIn={SOCIAL_LINKS.map((s) => ({ ...s, logo: <SocialIcon name={s.network} /> }))} />
+            <MdCards fallback={<ul className="mt-6 space-y-2">
               {FEATURE_CARDS.filter((c) => has(c.href)).map((c) => (
                 <li key={c.href}>
-                  <Link href={c.href} className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition hover:border-[color:var(--brand-fg)]/50 hover:bg-white/[0.06]">
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[var(--brand-fg)]/15 text-[var(--brand-fg)]">{c.icon}</span>
+                  <Link href={c.href} className="group flex items-center gap-2.5 rounded-lg border border-ft-line bg-ft-card px-3 py-2 transition hover:border-[color:var(--brand-fg)]/50 hover:bg-ft-hover">
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[var(--brand-fg)]/15 text-[var(--brand-fg)]">{c.icon}</span>
                     <span className="min-w-0 flex-1">
-                      <span className="block font-semibold text-white">{c.title}</span>
-                      <span className="block text-[13px] text-white/60">{c.sub}</span>
+                      <span className="block text-[13px] font-semibold leading-4 text-ft-ink">{c.title}</span>
+                      <span className="block text-[11px] leading-4 text-ft-muted">{c.sub}</span>
                     </span>
-                    <span className="rounded-full bg-[var(--brand-fg)]/15 px-2.5 py-1 text-[11.5px] font-semibold text-[var(--brand-fg)]">{c.badge}</span>
+                    <span className="rounded-full bg-[var(--brand-fg)]/15 px-2 py-0.5 text-[10.5px] font-semibold text-[var(--brand-fg)]">{c.badge}</span>
                   </Link>
                 </li>
               ))}
             </ul>} />
 
             <MdEmail builtIn={SITE.email.hello} />
-
-            <div className="mt-8">
-              <ColTitle>Results And Reports</ColTitle>
-              <ul className="space-y-2.5">
-                {sectionEntries("results").slice(0, PER_SECTION).map((e) => (
-                  <FootLink key={e.path} href={e.path}>{pageName(e.path)}</FootLink>
-                ))}
-              </ul>
-              <AllPill href="/results" count={sectionEntries("results").length} />
-            </div>
+            <Parts parts={left} className="ft-flow hidden xl:block" />
           </div>
 
           {/* Section columns */}
-          <MdGroups fallback={<div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4 lg:gap-x-8">
-            {MAIN_SECTIONS.filter((s) => s !== "results").map((s) => {
-              const entries = sectionEntries(s);
-              return (
-                <div key={s}>
-                  <ColTitle>{SECTIONS[s].label}</ColTitle>
-                  <ul className="space-y-2.5">
-                    {entries.slice(0, PER_SECTION).map((e) => (
-                      <FootLink key={e.path} href={e.path}>{pageName(e.path)}</FootLink>
-                    ))}
-                  </ul>
-                  <AllPill href={`/${s}`} count={entries.length} />
-                </div>
-              );
-            })}
-          </div>} />
+          <div className="hidden min-w-0 xl:block">
+            <MdGroups fallback={<div className="grid grid-cols-3 gap-x-6">
+              {middle.map((parts, i) => (
+                <Parts key={i} parts={parts} className="min-w-0" />
+              ))}
+            </div>} />
+          </div>
 
           {/* Why column */}
-          <div className="xl:border-l xl:border-white/10 xl:pl-8">
+          <div className="min-w-0">
             <ColTitle>Why MyIQChecker</ColTitle>
             <MdBadges fallback={<ul className="space-y-3">
               {WHY.map((w) => (
-                <li key={w} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-[14.5px] font-semibold leading-5 text-white">
+                <li key={w} className="flex items-center gap-3 rounded-xl border border-ft-line bg-ft-card px-4 py-3.5 text-[14.5px] font-semibold leading-5 text-ft-ink">
                   <CheckCircle2 className="size-4 shrink-0 text-[var(--brand-fg)]" aria-hidden /> {w}
                 </li>
               ))}
             </ul>} />
-            <MdCtaButton fallback={<Link href="/contact?topic=org" className="mt-4 flex items-center justify-center gap-2 rounded-full border border-white/20 py-3.5 font-semibold text-white transition hover:border-[color:var(--brand-fg)]">
-              <span className="size-2 rounded-full bg-[var(--brand-fg)] shadow-[0_0_10px_var(--brand-fg)]" aria-hidden /> Talk To Sales <ArrowRight className="size-4" />
-            </Link>} />
-            <a href={SITE.app.login} className="mt-4 flex items-center justify-between rounded-full bg-gradient-to-r from-[#5e6ad2] to-[#7a5ae0] px-6 py-4 font-bold uppercase tracking-[0.12em] text-white shadow-[0_18px_40px_-14px_rgba(94,106,210,0.9)] transition hover:brightness-110">
-              Sign In <ArrowUpRight className="size-4" />
-            </a>
 
-            {solutions.length > 0 && (
-              <div className="mt-10">
-                <ColTitle>Solutions</ColTitle>
-                <ul className="space-y-2.5">
-                  {solutions.map((p) => (
-                    <FootLink key={p} href={p}>{pageName(p)}</FootLink>
-                  ))}
-                </ul>
-                <AllPill href="/for-organizations" count={solutions.length} />
-              </div>
-            )}
+            <Parts parts={right} className="ft-flow hidden xl:block" />
           </div>
+
+          {/* Below desktop width: the same groups, whole, in balanced columns */}
+          <Parts parts={groups.map((group) => ({ group, from: 0, to: group.links.length }))} className="ft-small xl:hidden" />
         </div>
 
         {/* ───────── Corporate mega-grid ───────── */}
-        <div className="mt-16 border-t border-white/10 pt-14">
-          <div className="columns-2 gap-x-6 [column-fill:balance] lg:columns-3 lg:gap-x-10 xl:columns-5">
-            {CORP_GROUPS.filter((g) => g.pages.length > 0).map((g) => (
-              <div key={g.key} className="mb-12 break-inside-avoid">
-                <ColTitle>{g.label}</ColTitle>
-                <ul className="space-y-2.5">
-                  {g.pages.filter((p) => has(p.path)).map((p) => (
-                    <FootLink key={p.path} href={p.path}>{pageName(p.path)}</FootLink>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+        <div className="ft-lower">
+          {corp.map((col, i) => (
+            <div key={i}>
+              {col.map((g) => (
+                <div key={g.key} className="ft-group">
+                  <ColTitle>{g.label}</ColTitle>
+                  <ul>
+                    {g.pages.filter((p) => has(p.path)).map((p) => (
+                      <FootLink key={p.path} href={p.path}>{pageName(p.path)}</FootLink>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
 
       {/* ───────── Bottom bar ───────── */}
-      <div className="border-y border-white/10 bg-black/30">
-        <div className="mx-auto flex max-w-[1800px] flex-col items-start justify-between gap-5 px-5 py-6 sm:px-10 lg:flex-row lg:items-center">
-          <nav aria-label="Footer legal" className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[14.5px] text-white/75">
-            <MdLegalLinks
-              builtIn={([
-                ["privacy", "Privacy", "/privacy-policy"],
-                ["terms", "Terms", "/terms-of-service"],
-                ["cookies", "Cookies", "/legal/cookie-notice"],
-                ["site-map", "Explore All Pages", "/site-map"],
-                ["our-other-products", "Our Other Products", "/our-other-products"],
-                ["fair-price-guarantee", "Fair Price Guarantee", "/pricing/fair-price-guarantee"],
-                ["myiqchecker-overview", "MyIQChecker Overview", "/myiqchecker"],
-                ["app-integrations", "App Integrations", "/integrations"],
-              ] as const)
-                .filter(([, , h]) => has(h))
-                .map(([slug, label, href]) => ({ slug, label, href }))}
-            />
-            <span className="flex items-center gap-3">
-              <span className="size-1 rounded-full bg-white/30" aria-hidden />
-              <a href={SITE.app.login} className="footer-link hover:text-white">Sign In</a>
-            </span>
-          </nav>
-          <div className="flex flex-wrap items-center gap-4">
-            <MdPayments title="We Accept" fallback={<PaymentCards />} marks={{}} />
-          </div>
-        </div>
+      <div className="ft-cards">
+        <MdPayments title="We Accept" fallback={<PaymentCards />} marks={{}} />
       </div>
-      <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-5 py-6 text-center text-[14px] text-white/65">
-        <span><MdText part="copyright" builtIn="© {year} MyIQChecker. All Rights Reserved." /></span>
-        <span className="font-semibold text-white">
-          Made With{" "}
-          <a href="https://mengo.si" target="_blank" rel="noopener noreferrer" className="text-[var(--brand-fg)] underline underline-offset-2 hover:text-white">
-            mengo.si
-          </a>
-        </span>
-      </p>
-      <ScrollTopButton />
+      <div className="ft-bottom">
+        <p className="ft-copy"><MdText part="copyright" builtIn="© {year} MyIQChecker. All Rights Reserved." /></p>
+        <p className="ft-made">
+          Made with{" "}
+          <a href="https://mengo.si" target="_blank" rel="noopener noreferrer">mengo.si</a>
+        </p>
+        <nav aria-label="Footer legal" className="ft-legal">
+          <Link href="/privacy-policy" className="footer-link">Privacy Policy</Link>
+          <span aria-hidden>·</span>
+          <Link href="/terms-of-service" className="footer-link">Terms and Conditions</Link>
+          <span aria-hidden>·</span>
+          <Link href="/api-integrations" className="footer-link">API Integration</Link>
+          <span aria-hidden>·</span>
+          <Link href="/site-map" className="footer-link">Sitemap</Link>
+        </nav>
+      </div>
     </footer>
   );
 }

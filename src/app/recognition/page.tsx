@@ -1,5 +1,6 @@
+import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/link";
 import type { CSSProperties } from "react";
 import "./recognition.css";
 import { verifiedAwards, recognitionPlatforms, recognitionThemes } from "@/content/recognition";
@@ -9,7 +10,7 @@ import { RecognitionSection } from "@/components/recognition/RecognitionSection"
 export const metadata: Metadata = {
   title: "Awards & Recognition",
   description: "Awards and recognition for MyIQChecker. Verified awards are published here once received, along with the review platforms where MyIQChecker may be reviewed.",
-  alternates: { canonical: "/recognition" },
+  alternates: { canonical: toUrl("/recognition") },
 };
 
 const Icon = ({ d }: { d: string }) => (

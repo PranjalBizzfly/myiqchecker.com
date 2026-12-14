@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SITE } from "@/lib/site";
+import { LogoMark } from "@/components/logo";
 
 // Shown once per browser session, about 0.7 seconds after load. Closing it reveals the page underneath.
 const KEY = "mq-promo-dismissed";
@@ -70,7 +71,7 @@ export function MqPopup({ onExplore }: { onExplore: () => void }) {
         </div>
 
         <div className="mq-pop-body">
-          <div className="mq-pop-brand"><span className="mq-mark">iq</span><span>MyIQChecker</span><em>IQ Assessment</em></div>
+          <div className="mq-pop-brand"><LogoMark /><span>MyIQChecker</span><em>IQ Assessment</em></div>
           <h2 id="mq-pop-title" className="mq-pop-title">Find out where you <span className="mq-grad">really stand</span>.</h2>
           <p id="mq-pop-desc" className="mq-pop-desc">
             A picture-based, language-independent IQ test. Take the free 20-question trial, then unlock a 10-page report with your composite IQ, percentile rank and sub-skill bands whenever you want.

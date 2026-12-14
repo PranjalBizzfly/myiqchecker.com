@@ -2,7 +2,7 @@
  * Premium CSS-3D building blocks for the homepage (no WebGL; server-rendered; motion off under
  * prefers-reduced-motion via sections.css). Every piece illustrates a verified product fact.
  */
-import Link from "next/link";
+import Link from "@/components/link";
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 

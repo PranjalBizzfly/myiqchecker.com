@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/link";
 import { ChevronDown, Search } from "lucide-react";
 
 export type DirGroup = { key: string; title: string; pages: { title: string; path: string }[] };

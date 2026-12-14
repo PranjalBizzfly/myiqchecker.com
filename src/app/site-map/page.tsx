@@ -1,3 +1,4 @@
+import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { STATIC_ROUTES, sectionEntries } from "@/content";
 import { SECTION_ORDER, SECTIONS } from "@/content/sections";
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   title: "Site Map",
   description:
     "Browse every MyIQChecker page: platform features, individual and organization testing, credits, API, results, IQ explainers, guides, help and policies.",
-  alternates: { canonical: "/site-map" },
+  alternates: { canonical: toUrl("/site-map") },
 };
 
 export default function Page() {

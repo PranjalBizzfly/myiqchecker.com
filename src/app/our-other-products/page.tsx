@@ -1,10 +1,11 @@
+import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Our Other Products",
   description: "Other software we build.",
-  alternates: { canonical: "/our-other-products" },
+  alternates: { canonical: toUrl("/our-other-products") },
 };
 
 /** Filled by Master Dashboard (md.js) inside the placeholder: products, search and filters. */

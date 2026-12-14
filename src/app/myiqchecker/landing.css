@@ -1,4 +1,4 @@
-/* /myiqchecker landing page + promo popup. Site tokens (light and dark); hero, final CTA and footer are always-dark midnight bands. */
+/* /myiqchecker landing page + promo popup. Site tokens (light and dark); the hero follows the theme; final CTA and footer keep their own styles. */
 .mq{--mq-ease:cubic-bezier(.22,1,.36,1);--mq-ring:color-mix(in srgb,var(--brand) 38%,var(--line));--mq-card:color-mix(in srgb,var(--surface) 88%,transparent);--mq-grad:linear-gradient(120deg,#5e6ad2,#8b7bff);color:var(--ink);overflow-x:clip}
 .mq-wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
 
@@ -315,3 +315,8 @@ body:has(.mq){overflow-x:clip}
 /* The overview page has its own footer; hide the site-wide master footer here. */
 body:has(.mq) > footer:not(.mq-f){display:none}
 .mq-f .sf-bottom{margin-top:20px;padding-bottom:8px}
+/* floating cards on the hero in light mode */
+:root[data-theme="light"] .mq-holo{background:color-mix(in srgb,var(--surface) 82%,transparent);box-shadow:0 24px 50px -28px rgb(22 26 64/.45)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .mq-holo{background:color-mix(in srgb,var(--surface) 82%,transparent);box-shadow:0 24px 50px -28px rgb(22 26 64/.45)}}
+:root[data-theme="light"] .mq-hero .mq-grad{background-image:linear-gradient(110deg,#4f58b8,#7a5ae0,#0e7490,#7a5ae0,#4f58b8)}
+:root[data-theme="light"] .mq-hero .mq-ticks svg{color:#0e7490}

@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { toUrl } from "@/lib/urls";
+import Link from "@/components/link";
 import { ChevronRight, ArrowRight, Quote } from "lucide-react";
 import type { ReactNode } from "react";
 import { SITE } from "@/lib/site";
@@ -58,7 +59,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
       "@type": "ListItem",
       position: i + 1,
       name: c.label,
-      ...(c.href ? { item: `${SITE.url}${c.href}` } : {}),
+      ...(c.href ? { item: `${SITE.url}${toUrl(c.href)}` } : {}),
     })),
   };
   return (
@@ -113,9 +114,9 @@ export function PageHero({
 }) {
   if (topic) visual = <Hero3D topic={topic} seed={title} fallback={<TopicVisual topic={topic} calm={calm} />} />;
   return (
-    <section className="midnight on-panel relative isolate overflow-hidden border-b border-white/10">
+    <section className="hero-band relative isolate overflow-hidden border-b border-line">
       <NeuralBackdrop seed={title} className="-z-10 opacity-70 [mask-image:linear-gradient(to_right,transparent_5%,rgba(0,0,0,.25)_35%,black_70%)]" />
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent to-black/20" aria-hidden />
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent to-black/5 dark:to-black/20" aria-hidden />
       <Container className={`py-14 sm:py-20 ${visual ? "grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]" : ""}`}>
         <div>
           {crumbs && <Breadcrumbs items={crumbs} />}
@@ -215,7 +216,7 @@ export function CtaBand({ kind = "individual" }: { kind?: keyof typeof CTA_COPY 
             <WordReveal as="h2" text={c.title} effect="flip" stagger={60} className="text-2xl font-bold sm:text-3xl" />
             <AnimatedText effect="blur" delay={250} className="mt-3 text-white/75">{c.text}</AnimatedText>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href={c.primary.href} className="tm-btn-host inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-panel hover:bg-white/90">
+              <a href={toUrl(c.primary.href)} className="tm-btn-host inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-panel hover:bg-white/90">
                 <AnimatedButtonText>{c.primary.label}</AnimatedButtonText> <ArrowRight className="size-4" />
               </a>
               <Link href={c.secondary.href} className="tm-btn-host inline-flex items-center rounded-full border border-white/25 px-5 py-3 text-sm font-semibold hover:bg-white/10">

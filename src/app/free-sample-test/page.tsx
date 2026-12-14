@@ -1,3 +1,4 @@
+import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { Clock, Image as ImageIcon, Lock, Wifi } from "lucide-react";
 import { Button, Container, CtaBand, FaqList, PageHero } from "@/components/ui";
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   title: "Free sample IQ questions and the free 20-question trial",
   description:
     "Try three practice picture-based questions with instant feedback, then take MyIQChecker's free 20-question, 20-minute IQ trial. No card needed.",
-  alternates: { canonical: "/free-sample-test" },
+  alternates: { canonical: toUrl("/free-sample-test") },
 };
 
 export default function Page() {

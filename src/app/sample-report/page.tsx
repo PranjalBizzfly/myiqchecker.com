@@ -1,3 +1,4 @@
+import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { Button, Container, CtaBand, FaqList, PageHero } from "@/components/ui";
 import { DetailGrid, ProseSection } from "@/components/page-sections";
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   title: "Sample IQ report — what the 10-page PDF includes",
   description:
     "See what's inside a MyIQChecker report: composite IQ, bell-curve placement, four sub-skill bands, a geographic benchmark, narrative and branded layouts.",
-  alternates: { canonical: "/sample-report" },
+  alternates: { canonical: toUrl("/sample-report") },
 };
 
 const SECTIONS = [

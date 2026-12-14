@@ -1,3 +1,4 @@
+import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { PolicyPage } from "@/components/policy";
 
@@ -5,7 +6,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "How MyIQChecker collects, uses, stores and protects account, test and payment data, where it is stored, how long it is kept and your rights.",
-  alternates: { canonical: "/privacy-policy" },
+  alternates: { canonical: toUrl("/privacy-policy") },
 };
 
 export default function Page() {

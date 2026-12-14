@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { countryName, countryOfZone } from "@/lib/time";
 import { BASE_PRICES, CURRENCIES, LOCAL_PRICE_OVERRIDES, currencyForCountry, currencyInfo, type PriceKey } from "@/content/pricing";
 
 /**
@@ -8,8 +9,9 @@ import { BASE_PRICES, CURRENCIES, LOCAL_PRICE_OVERRIDES, currencyForCountry, cur
  * Server HTML and first paint show the verified USD price (no layout shift, no hydration mismatch);
  * once the visitor's country is known the same element shows their currency.
  */
-type State = { currency: string; rates: Record<string, number> | null; ready: boolean };
-const SERVER: State = { currency: "USD", rates: null, ready: false };
+export type Source = "network" | "timezone" | "language" | "default";
+type State = { currency: string; rates: Record<string, number> | null; ready: boolean; country: string | null; source: Source; chosen: boolean };
+const SERVER: State = { currency: "USD", rates: null, ready: false, country: null, source: "default", chosen: false };
 let state: State = SERVER;
 const listeners = new Set<() => void>();
 let started = false;
@@ -24,19 +26,17 @@ const subscribe = (l: () => void) => {
   return () => listeners.delete(l);
 };
 
-/** Country from the browser alone: time zone first (most reliable for India), then language region. */
-function guessCountry(): string | null {
+/** Country from the browser alone: time zone first, then the region in the language setting. */
+function guessCountry(): { country: string | null; source: Source } {
   try {
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    if (tz === "Asia/Calcutta" || tz === "Asia/Kolkata") return "IN";
-    if (tz === "Asia/Dubai") return "AE";
-    if (tz === "Asia/Singapore") return "SG";
-    if (tz === "Europe/London") return "GB";
-    const region = new Intl.Locale(navigator.language).maximize().region;
-    return region ?? null;
+    const byZone = countryOfZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
+    if (byZone) return { country: byZone, source: "timezone" };
+    const region = navigator.language.split("-").find((part) => /^[A-Z]{2}$/.test(part));
+    if (region) return { country: region, source: "language" };
   } catch {
-    return null;
+    /* fall through to USD */
   }
+  return { country: null, source: "default" };
 }
 
 function start() {
@@ -49,14 +49,19 @@ function start() {
     /* storage blocked */
   }
   const valid = (c: string | null) => !!c && CURRENCIES.some((x) => x.code === c);
-  if (valid(saved)) set({ currency: saved! });
-  else set({ currency: currencyForCountry(guessCountry()) }); // instant guess; the server header refines it below
+  const guess = guessCountry();
+  // instant guess; the hosting platform's country header refines it below
+  set({ ...guess, chosen: valid(saved), currency: valid(saved) ? saved! : currencyForCountry(guess.country) });
   fetch("/api/pricing-context")
     .then((r) => (r.ok ? r.json() : null))
     .then((j: { country: string | null; rates: Record<string, number> | null } | null) => {
       const patch: Partial<State> = { ready: true };
       if (j?.rates) patch.rates = j.rates;
-      if (!valid(saved) && j?.country) patch.currency = currencyForCountry(j.country);
+      if (j?.country) {
+        patch.country = j.country;
+        patch.source = "network";
+        if (!state.chosen) patch.currency = currencyForCountry(j.country);
+      }
       set(patch);
     })
     .catch(() => set({ ready: true }));
@@ -68,7 +73,7 @@ export function setCurrency(code: string) {
   } catch {
     /* storage blocked */
   }
-  set({ currency: code });
+  set({ currency: code, chosen: true });
 }
 
 export function useCurrency() {
@@ -108,12 +113,30 @@ export function Price({ item, className = "" }: { item: PriceKey; className?: st
   );
 }
 
-/** Currency picker + the honest footnote. Detected automatically; the visitor can still change it. */
+const SOURCE_TEXT: Record<Source, string> = {
+  network: "from your network location",
+  timezone: "from your time zone",
+  language: "from your browser language",
+  default: "default",
+};
+
+/** No approved organization price exists, so only the currency of the quote is stated. */
+export function CustomQuote() {
+  const s = useCurrency();
+  return <>Custom Quote, quoted in {s.currency}</>;
+}
+
+/** The bar above the plans: detected country, where it came from, currency, and a manual override. */
 export function CurrencyControl() {
   const s = useCurrency();
   const p = priceIn("single", s);
   return (
-    <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-2" data-currency-control>
+    <div className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-line bg-surface px-4 py-3 text-sm text-ink-2" data-currency-control>
+      <span aria-live="polite">
+        <strong className="text-ink">{s.country ? countryName(s.country) : "Country not detected"}</strong> ({SOURCE_TEXT[s.source]}) · prices in{" "}
+        <strong className="text-ink">{s.currency}</strong>
+        {s.chosen && " (your choice)"}
+      </span>
       <label className="flex items-center gap-2">
         <span className="font-semibold text-ink">Currency</span>
         <select

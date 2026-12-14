@@ -1,21 +1,25 @@
-import Link from "next/link";
+import { toUrl } from "@/lib/urls";
+import Link from "@/components/link";
 import type { Metadata } from "next";
 import { Button, Container, CtaBand, FaqList, PageHero } from "@/components/ui";
 import { SITE } from "@/lib/site";
-import { Price, CurrencyControl } from "@/components/price";
-import { CORP_PAGES } from "@/content/corp";
+import { Price, CurrencyControl, CustomQuote } from "@/components/price";
+import { OffersButton, SeasonalDeals } from "@/components/offers/seasonal-deals";
+import { COUNTRIES, DISCOUNTS_APPROVED, TIERS } from "@/content/fair-price";
 import { DetailGrid, ProseSection } from "@/components/page-sections";
 import { PlanCompare }from "@/components/plan-compare";
 import { TiltCard } from "@/components/fx/tilt-card";
+import { FairPriceTable } from "@/components/fair-price-table";
+import "./fair-price-guarantee/fair-price.css";
 
 export const metadata: Metadata = {
   title: "Pricing — pay for the tests you take",
   description:
     "MyIQChecker pricing: a free 20-question trial, single tests and 3-packs for individuals, and bulk credit pools for organizations. No subscriptions.",
-  alternates: { canonical: "/pricing" },
+  alternates: { canonical: toUrl("/pricing") },
 };
 
-const DEALS = CORP_PAGES.filter((p) => p.path.startsWith("/deals/"));
+const rate = (t: (typeof TIERS)[number]) => (t.id === "review" ? "Case By Case" : t.discount === 0 ? "List Price" : DISCOUNTS_APPROVED && t.discount != null ? `${t.discount}% Off` : "Rate To Be Confirmed");
 
 const ROWS: [string, boolean, boolean][] = [
   ["Free 20-question trial", true, true],
@@ -37,11 +41,13 @@ export default function Page() {
     <>
       <PageHero eyebrow="Pay for the tests you take" title="Pricing" intro="No subscriptions for individuals. Organizations buy a pool. Top up whenever you like. Currency is detected from your country." crumbs={[{ label: "Pricing" }]} topic="coins" />
       <Container className="py-16">
+        <CurrencyControl />
         <div className="grid gap-6 lg:grid-cols-3">
           <TiltCard className="h-full rounded-3xl" max={5}><div className="h-full rounded-3xl border border-line bg-surface p-7">
             <h2 className="font-semibold">Free trial</h2>
             <p className="mt-2 font-display text-4xl font-bold">Free</p>
             <p className="mt-3 text-sm text-ink-2">20 questions, 20 minutes, no card. Locked overall-score preview.</p>
+            <p className="mt-2 text-xs font-semibold text-muted">Billing: nothing to pay</p>
             <div className="mt-6"><Button href={SITE.app.start}>Take free test</Button></div>
           </div></TiltCard>
           <TiltCard className="h-full rounded-3xl lg:-translate-y-3" max={5}><div className="relative h-full overflow-hidden rounded-3xl border border-brand bg-brand-soft p-7 shadow-2xl shadow-brand/20">
@@ -50,47 +56,58 @@ export default function Page() {
             <p className="mt-2"><Price item="single" className="font-display text-4xl font-bold" /> <span className="text-sm text-ink-2">single test</span></p>
             <p className="mt-1 text-sm"><strong><Price item="pack" /></strong> 3-pack · save 17% · transfer 1 to a friend</p>
             <p className="mt-3 text-sm text-ink-2">Full 10-page report with lifetime access for each test.</p>
+            <p className="mt-2 text-xs font-semibold text-muted">Billing: one-off payment per purchase, no subscription</p>
             <div className="mt-6"><Button href={SITE.app.signup}>Create account</Button></div>
           </div></TiltCard>
           <TiltCard className="h-full rounded-3xl" max={5}><div id="b2b" className="midnight on-panel h-full scroll-mt-32 rounded-3xl border border-white/10 p-7 text-white">
             <h2 className="font-semibold">Organizations</h2>
-            <p className="mt-2 font-display text-3xl font-bold">Credit pools</p>
+            <p className="mt-2 font-display text-2xl font-bold"><CustomQuote /></p>
+            <p className="mt-1 text-sm font-semibold">Credit pools</p>
             <p className="mt-3 text-sm text-white/75">Bulk pricing in your currency. Credits never expire. Above 500 candidates: bespoke pricing, SSO and white-label.</p>
+            <p className="mt-2 text-xs font-semibold text-white/60">Billing: bulk credit purchase, quoted by sales</p>
             <div className="mt-6 flex flex-wrap gap-3"><Link href="/contact?topic=org" className="inline-flex rounded-full bg-white px-5 py-3 text-sm font-semibold text-panel hover:bg-white/90">Contact Sales</Link></div>
           </div></TiltCard>
         </div>
         <p className="mt-4 text-xs text-muted">
           Verified prices are published in USD on myiqchecker.com. Your currency is detected from your country and shown as a converted amount; the exact price is confirmed at checkout. Organization pricing is quoted by our sales team in your currency.
         </p>
+        <div className="mt-6 flex justify-center">
+          <OffersButton />
+        </div>
 
-        <CurrencyControl />
-
-        <Link href="/pricing/fair-price-guarantee" className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-6 py-5 transition hover:border-brand">
-          <span><strong className="block text-lg">Fair Price Guarantee</strong><span className="text-sm text-ink-2">See how pricing may be adjusted for your country.</span></span>
-          <span className="font-semibold text-brand-fg">View the policy →</span>
-        </Link>
-
-        <section id="deals" className="mt-16 scroll-mt-28" aria-labelledby="deals-h">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-fg">Deals &amp; Offers</p>
-          <h2 id="deals-h" className="mt-2 text-2xl font-bold sm:text-3xl">Seasonal deals and offers</h2>
+        <section id="fair-price" className="mt-16 scroll-mt-28 rounded-3xl border border-line bg-surface p-6 sm:p-8" aria-labelledby="fair-h">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-fg">Fair Pricing</p>
+          <h2 id="fair-h" className="mt-2 text-2xl font-bold sm:text-3xl">Fair Price Guarantee</h2>
           <p className="mt-3 max-w-3xl text-ink-2">
-            Campaigns are announced on their own pages. When one is running, its exact discount, dates and conditions are shown here and at checkout before you pay; outside a campaign the regular prices above apply. Credits never expire, so buying during a deal never creates a deadline for using them.
+            MyIQChecker plans to adjust pricing by country, using World Bank GDP per capita, across {COUNTRIES.length} countries. A country rate applies only after your primary country is verified.
           </p>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {DEALS.map((d) => (
-              <li key={d.path}>
-                <Link href={d.path} className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-5 transition hover:-translate-y-0.5 hover:border-brand">
-                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-fg">{d.navLabel}</span>
-                  <span className="mt-2 font-semibold">{d.title}</span>
-                  <span className="mt-2 line-clamp-3 text-sm text-ink-2">{d.metaDescription}</span>
-                  <span className="mt-auto pt-4 text-sm font-semibold text-brand-fg">See the offer →</span>
-                </Link>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {TIERS.map((t) => (
+              <li key={t.id} className="rounded-2xl border border-line bg-bg p-4">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted">{t.label}</p>
+                <p className="mt-1 font-semibold">{rate(t)}</p>
+                <p className="mt-1 text-sm text-ink-2">{COUNTRIES.filter((c) => c.tier === t.id).length} countries</p>
               </li>
             ))}
           </ul>
+          <div className="fp-page mt-6">
+            <FairPriceTable />
+          </div>
           <div className="mt-6 flex flex-wrap gap-3">
+            <Button href="/pricing/fair-price-guarantee">How the guarantee works</Button>
+            <Button href="/contact" variant="secondary">Request verification</Button>
+          </div>
+        </section>
+
+        <section id="deals" className="mt-16 scroll-mt-28" aria-labelledby="deals-h">
+          <div className="text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-fg">Deals &amp; Offers</p>
+            <h2 id="deals-h" className="mt-2 text-3xl font-bold sm:text-4xl">Seasonal Deals And Offers</h2>
+            <p className="mt-3 text-ink-2">Each campaign publishes its own dates and terms; outside a campaign the regular prices apply.</p>
+          </div>
+          <SeasonalDeals />
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Button href="/deals">All deals &amp; offers</Button>
-            <Button href="/pricing/fair-price-guarantee" variant="secondary">Fair Price Guarantee</Button>
           </div>
         </section>
 

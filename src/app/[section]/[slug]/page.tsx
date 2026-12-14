@@ -1,3 +1,4 @@
+import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ENTRIES, getEntry } from "@/content";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/[section]/[slug]"
   return {
     title: e.metaTitle,
     description: e.metaDescription,
-    alternates: { canonical: e.path },
+    alternates: { canonical: toUrl(e.path) },
     openGraph: { title: e.metaTitle, description: e.metaDescription, url: e.path, type: "article" },
   };
 }

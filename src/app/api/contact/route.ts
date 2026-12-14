@@ -1,14 +1,12 @@
-import { after } from "next/server";
 import { TOPICS, normalize, validateAll } from "@/lib/contact-validation";
 import { countryByIso } from "@/lib/countries";
 import { sendLeadToSalesforge, type Context } from "@/lib/salesforge/sender";
 
-/** Long enough for the Salesforge send and its retries, which run after the response. */
+/** Long enough for the Salesforge send and its retry. */
 export const maxDuration = 60;
 
 /**
- * Contact form: re-runs every field rule, answers the visitor, then sends the lead to Salesforge
- * in the background (the visitor never waits for it, and a Salesforge failure never breaks the form).
+ * Contact form: re-runs every field rule, sends the lead to Salesforge and reports whether it was delivered.
  */
 export async function POST(req: Request) {
   let body: unknown;
@@ -33,6 +31,8 @@ export async function POST(req: Request) {
     page: raw.page && typeof raw.page === "object" ? (raw.page as Context["page"]) : undefined,
     utm: raw.utm && typeof raw.utm === "object" ? (raw.utm as Context["utm"]) : undefined,
   };
-  after(() => sendLeadToSalesforge("contact", submitted, context));
+  // The visitor is told it worked only once the CRM has accepted it
+  const sent = await sendLeadToSalesforge("contact", submitted, context, { retries: 1, delaysMs: [800], timeoutMs: 8000 });
+  if (!sent.delivered) return Response.json({ ok: false, delivery: true }, { status: 502 });
   return Response.json({ ok: true });
 }

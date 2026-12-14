@@ -1,3 +1,4 @@
+import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { Price } from "@/components/price";
 import { Check, FileText, Gift, Layers, LineChart, RefreshCw, Sparkles } from "lucide-react";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   title: "Personal IQ test — track your real IQ over time",
   description:
     "A free 20-question picture-based IQ trial, a 10-page PDF report from $3.99, standardized scoring and side-by-side comparison of your attempts. No subscription.",
-  alternates: { canonical: "/for-individuals" },
+  alternates: { canonical: toUrl("/for-individuals") },
 };
 
 const ITEMS = [

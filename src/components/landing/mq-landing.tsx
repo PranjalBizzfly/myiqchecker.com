@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/link";
 import { Price } from "@/components/price";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
@@ -52,7 +52,7 @@ function Hero() {
     <section
       id="mq-top"
       ref={ref}
-      className="mq-hero midnight on-panel"
+      className="mq-hero hero-band"
       onPointerMove={(e) => {
         if (e.pointerType !== "mouse" || !ref.current) return;
         const r = ref.current.getBoundingClientRect();

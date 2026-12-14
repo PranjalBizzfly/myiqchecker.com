@@ -1,3 +1,4 @@
+import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { Button, Container, CtaBand, FaqList, JsonLd, PageHero } from "@/components/ui";
 import { DetailGrid, ProseSection } from "@/components/page-sections";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   title: "How it works — from signup to your IQ in five steps",
   description:
     "Sign up free, take the 20-question picture-based trial, see a locked preview, unlock your 10-page PDF report, then retake and compare attempts.",
-  alternates: { canonical: "/how-it-works" },
+  alternates: { canonical: toUrl("/how-it-works") },
 };
 
 const STEPS = [

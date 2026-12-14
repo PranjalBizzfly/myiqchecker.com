@@ -1,5 +1,6 @@
 "use client";
 
+import { toPath } from "@/lib/urls";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
@@ -9,7 +10,7 @@ import { usePathname } from "next/navigation";
  * only what the visitor can see keeps animating.
  */
 export function AnimationGate() {
-  const pathname = usePathname();
+  const pathname = toPath(usePathname());
   useEffect(() => {
     const io = new IntersectionObserver(
       (entries) => {

@@ -16,6 +16,8 @@ import { TextMotion } from "@/components/type/text-motion";
 import { RouteScrollReset } from "@/components/route-scroll-reset";
 import { AmaWidget } from "@/components/ama/ama-widget";
 import { SalesforgeTracking } from "@/components/salesforge-tracking";
+import { DemoModal } from "@/components/demo/demo-modal";
+import { FloatingActions } from "@/components/offers/floating-actions";
 
 export const viewport: Viewport = {
   themeColor: [
@@ -74,6 +76,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <RouteScrollReset />
         <SalesforgeTracking />
         <AmaWidget />
+        <FloatingActions />
+        <DemoModal />
       </body>
     </html>
   );

@@ -1,5 +1,6 @@
+import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/link";
 import "./fair-price.css";
 import { Container } from "@/components/ui";
 import { FairPriceTable } from "@/components/fair-price-table";
@@ -9,7 +10,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Fair Price Guarantee",
   description: "How MyIQChecker may adjust pricing by country using GDP per capita, who can apply, and the tier for every country.",
-  alternates: { canonical: "/pricing/fair-price-guarantee" },
+  alternates: { canonical: toUrl("/pricing/fair-price-guarantee") },
 };
 
 const Icon = ({ d }: { d: string }) => (

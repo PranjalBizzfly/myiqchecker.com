@@ -5,7 +5,7 @@
  * markup (passed in as `fallback`) unless Master Dashboard has a value for that part; then it draws
  * that value with the same classes. Switching Site content off brings back today's footer.
  */
-import Link from "next/link";
+import Link from "@/components/link";
 import type { ReactNode } from "react";
 import { ArrowRight, CheckCircle2, Mail, Sparkles } from "lucide-react";
 import { isPlaceholder, pick, useMdPages, useMdSocials, useSiteContent, type MdLink } from "@/lib/md";
@@ -39,11 +39,11 @@ export function MdEmail({ builtIn }: { builtIn: string }) {
   const phone = c.contact?.phone?.number && !isPlaceholder(c.contact.phone.number) ? `${c.contact.phone.code ?? ""} ${c.contact.phone.number}`.trim() : null;
   return (
     <>
-      <a href={`mailto:${email}`} className="mt-8 flex items-center gap-3 border-y border-white/10 py-5 text-white/90 hover:text-white">
+      <a href={`mailto:${email}`} className="mt-8 flex items-center gap-3 border-y border-ft-line py-5 text-ft-ink-2 hover:text-ft-ink">
         <Mail className="size-4 text-[var(--brand-fg)]" aria-hidden /> {email}
       </a>
       {phone && (
-        <a href={`tel:${phone.replace(/\s/g, "")}`} className="mt-3 block text-white/90 hover:text-white">
+        <a href={`tel:${phone.replace(/\s/g, "")}`} className="mt-3 block text-ft-ink-2 hover:text-ft-ink">
           {phone}
         </a>
       )}
@@ -51,7 +51,7 @@ export function MdEmail({ builtIn }: { builtIn: string }) {
   );
 }
 
-export type BuiltInSocial = { network: string; label: string; url: string; logo: ReactNode };
+export type BuiltInSocial = { network: string; label: string; url: string | null; logo: ReactNode };
 
 /**
  * Social logos, merged network by network: a network Master Dashboard has a link for uses it (with its
@@ -74,15 +74,15 @@ export function MdSocials({ builtIn }: { builtIn: BuiltInSocial[] }) {
     }),
     ...builtIn.filter((b) => !known.has(b.network)),
   ];
-  const cls = "flex size-10 items-center justify-center rounded-full border border-white/15 text-white/85 transition hover:-translate-y-0.5 hover:border-[color:var(--brand-fg)] hover:text-white";
+  const cls = "social-icon flex size-10 items-center justify-center rounded-full transition hover:-translate-y-0.5";
   return (
-    <ul className="mt-4 flex gap-3">
+    <ul className="mt-3.5 flex gap-2.5">
       {items.map((s) => (
         <li key={s.network}>
           {s.url ? (
-            <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} className={cls}>{s.logo}</a>
+            <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} data-network={s.network} className={cls}>{s.logo}</a>
           ) : (
-            <span role="img" aria-label={s.label} className={cls}>{s.logo}</span>
+            <span role="img" aria-label={s.label} data-network={s.network} className={cls}>{s.logo}</span>
           )}
         </li>
       ))}
@@ -98,14 +98,14 @@ export function MdCards({ fallback }: { fallback: ReactNode }) {
     <ul className="mt-8 space-y-3">
       {c.cards.map((card) => (
         <li key={card.title}>
-          <AnyLink link={{ label: card.title, url: card.url }} className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition hover:border-[color:var(--brand-fg)]/50 hover:bg-white/[0.06]">
+          <AnyLink link={{ label: card.title, url: card.url }} className="group flex items-center gap-4 rounded-xl border border-ft-line bg-ft-card px-4 py-3.5 transition hover:border-[color:var(--brand-fg)]/50 hover:bg-ft-hover">
             <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[var(--brand-fg)]/15 text-[var(--brand-fg)]">
               <Sparkles className="size-4" />
             </span>
             <span className="min-w-0 flex-1">
-              {card.eyebrow && <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-white/55">{card.eyebrow}</span>}
-              <span className="block font-semibold text-white">{card.title}</span>
-              {card.subtitle && <span className="block text-[13px] text-white/60">{card.subtitle}</span>}
+              {card.eyebrow && <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-ft-muted">{card.eyebrow}</span>}
+              <span className="block font-semibold text-ft-ink">{card.title}</span>
+              {card.subtitle && <span className="block text-[13px] text-ft-muted">{card.subtitle}</span>}
             </span>
             {card.badge && <span className="rounded-full bg-[var(--brand-fg)]/15 px-2.5 py-1 text-[11.5px] font-semibold text-[var(--brand-fg)]">{card.badge}</span>}
           </AnyLink>
@@ -122,7 +122,7 @@ export function MdBadges({ fallback }: { fallback: ReactNode }) {
   return (
     <ul className="space-y-3">
       {c.badges.filter((b) => !isPlaceholder(b)).map((w) => (
-        <li key={w} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-[14.5px] font-semibold leading-5 text-white">
+        <li key={w} className="flex items-center gap-3 rounded-xl border border-ft-line bg-ft-card px-4 py-3.5 text-[14.5px] font-semibold leading-5 text-ft-ink">
           <CheckCircle2 className="size-4 shrink-0 text-[var(--brand-fg)]" aria-hidden /> {w}
         </li>
       ))}
@@ -136,7 +136,7 @@ export function MdCtaButton({ fallback }: { fallback: ReactNode }) {
   const b = c.cta?.button;
   if (!b?.label) return <>{fallback}</>;
   return (
-    <AnyLink link={b} className="mt-4 flex items-center justify-center gap-2 rounded-full border border-white/20 py-3.5 font-semibold text-white transition hover:border-[color:var(--brand-fg)]">
+    <AnyLink link={b} className="mt-4 flex items-center justify-center gap-2 rounded-full border border-ft-line py-3.5 font-semibold text-ft-ink transition hover:border-[color:var(--brand-fg)]">
       <span className="size-2 rounded-full bg-[var(--brand-fg)] shadow-[0_0_10px_var(--brand-fg)]" aria-hidden /> {b.label} <ArrowRight className="size-4" />
     </AnyLink>
   );
@@ -150,8 +150,8 @@ export function MdGroups({ fallback }: { fallback: ReactNode }) {
     <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4 lg:gap-x-8">
       {c.groups.map((g) => (
         <div key={g.title}>
-          <div className="mb-4 border-b border-white/10">
-            <h2 className="pb-3 text-[12.5px] font-bold uppercase text-white" style={{ letterSpacing: "0.14em", fontFamily: "var(--font-body), system-ui, sans-serif" }}>
+          <div className="mb-4 border-b border-ft-line">
+            <h2 className="pb-3 text-[12.5px] font-bold uppercase text-ft-ink" style={{ letterSpacing: "0.14em", fontFamily: "var(--font-body), system-ui, sans-serif" }}>
               {g.title}
             </h2>
             <span className="-mb-px block h-[2px] w-8 bg-[var(--brand-fg)]" aria-hidden />
@@ -159,7 +159,7 @@ export function MdGroups({ fallback }: { fallback: ReactNode }) {
           <ul className="space-y-2.5">
             {g.links.map((l) => (
               <li key={l.label}>
-                <AnyLink link={l} className="footer-link text-[14.5px] leading-6 text-white/70 transition-colors hover:text-white" />
+                <AnyLink link={l} className="footer-link text-[14.5px] leading-6 text-ft-muted transition-colors hover:text-ft-ink" />
               </li>
             ))}
           </ul>
@@ -184,9 +184,9 @@ export function MdLegalLinks({ builtIn }: { builtIn: { slug: string; label: stri
     <>
       {links.map((l, i) => (
         <span key={l.key} className="flex items-center gap-3">
-          {i > 0 && <span className="size-1 rounded-full bg-white/30" aria-hidden />}
+          {i > 0 && <span className="size-1 rounded-full bg-ft-line" aria-hidden />}
           {l.href ? (
-            isExternal(l.href) ? <a href={l.href} className="footer-link hover:text-white">{l.label}</a> : <Link href={l.href} className="footer-link hover:text-white">{l.label}</Link>
+            isExternal(l.href) ? <a href={l.href} className="footer-link hover:text-ft-ink">{l.label}</a> : <Link href={l.href} className="footer-link hover:text-ft-ink">{l.label}</Link>
           ) : (
             <span className="footer-link">{l.label}</span>
           )}
@@ -203,13 +203,13 @@ export function MdPayments({ fallback, title, marks }: { fallback: ReactNode; ti
   if (!g?.items?.length)
     return (
       <>
-        <span className="text-[12.5px] font-bold uppercase tracking-[0.16em] text-white/80">{title}</span>
+        <span className="text-[12.5px] font-bold uppercase tracking-[0.16em] text-ft-ink-2">{title}</span>
         {fallback}
       </>
     );
   return (
     <>
-      <span className="text-[12.5px] font-bold uppercase tracking-[0.16em] text-white/80">{g.title || title}</span>
+      <span className="text-[12.5px] font-bold uppercase tracking-[0.16em] text-ft-ink-2">{g.title || title}</span>
       <ul className="flex flex-wrap items-center gap-2" aria-label="Accepted payment methods">
         {g.items.map((it) => (
           <li key={it.label} title={it.label} className="flex h-9 min-w-[52px] items-center justify-center rounded-md bg-white px-2 shadow-sm">

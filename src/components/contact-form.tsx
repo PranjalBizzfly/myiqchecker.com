@@ -5,6 +5,7 @@ import { CheckCircle2 } from "lucide-react";
 import { CountryCodeSelect } from "./country-code-select";
 import { salesforgeTracking } from "./salesforge-tracking";
 import { DEFAULT_COUNTRY } from "@/lib/countries";
+import { SITE } from "@/lib/site";
 import {
   FIELD_ORDER,
   TOPICS,
@@ -16,10 +17,14 @@ import {
   type ContactInput,
 } from "@/lib/contact-validation";
 
+function Req() {
+  return <span className="text-bad" aria-hidden>*</span>;
+}
+
 /**
  * Contact form. Fields are checked as you type (only once something is typed wrong; empty fields wait
- * until you leave them or submit), then re-checked by /api/contact. Email delivery is not connected
- * yet: a valid message is accepted by the server and the form shows a confirmation.
+ * until you leave them or submit), then re-checked by /api/contact. The confirmation is shown only when
+ * the server reports the message was delivered; otherwise the visitor can retry or email us.
  */
 export function ContactForm({ topic }: { topic?: string }) {
   const initialTopic = TOPICS.some((t) => t.value === topic) ? (topic as string) : "general";
@@ -112,23 +117,23 @@ export function ContactForm({ topic }: { topic?: string }) {
     <form ref={form} onSubmit={onSubmit} noValidate className="space-y-5 rounded-3xl border border-line bg-surface p-5 sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="cf-name" className="text-sm font-medium">Name</label>
-          <input {...a11y("name")} value={values.name} onChange={(e) => set("name", e.target.value)} autoComplete="name" maxLength={80} className={cls("name")} />
+          <label htmlFor="cf-name" className="text-sm font-medium">Name <Req /></label>
+          <input {...a11y("name")} required value={values.name} onChange={(e) => set("name", e.target.value)} autoComplete="name" maxLength={80} className={cls("name")} />
           {err("name")}
         </div>
         <div>
-          <label htmlFor="cf-email" className="text-sm font-medium">Email</label>
-          <input {...a11y("email")} value={values.email} onChange={(e) => set("email", e.target.value)} type="email" inputMode="email" autoComplete="email" maxLength={254} className={cls("email")} />
+          <label htmlFor="cf-email" className="text-sm font-medium">Email <Req /></label>
+          <input {...a11y("email")} required value={values.email} onChange={(e) => set("email", e.target.value)} type="email" inputMode="email" autoComplete="email" maxLength={254} className={cls("email")} />
           {err("email")}
         </div>
       </div>
 
       <div>
-        <label htmlFor="cf-phone" className="text-sm font-medium">Phone</label>
+        <label htmlFor="cf-phone" className="text-sm font-medium">Phone <Req /></label>
         <div className="mt-1.5 grid grid-cols-[auto_1fr] gap-2">
           <CountryCodeSelect value={values.country} onChange={(iso) => set("country", iso)} onBlur={() => blur("country")} invalid={!!shown("country")} />
           <input
-            {...a11y("phone")}
+            {...a11y("phone")} required
             value={values.phone}
             onChange={(e) => set("phone", e.target.value.replace(/\D/g, ""))}
             onKeyDown={(e) => {
@@ -148,8 +153,8 @@ export function ContactForm({ topic }: { topic?: string }) {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="cf-topic" className="text-sm font-medium">Topic</label>
-          <select {...a11y("topic")} value={values.topic} onChange={(e) => set("topic", e.target.value)} className={cls("topic")}>
+          <label htmlFor="cf-topic" className="text-sm font-medium">Topic <Req /></label>
+          <select {...a11y("topic")} required value={values.topic} onChange={(e) => set("topic", e.target.value)} className={cls("topic")}>
             {TOPICS.map((t) => (
               <option key={t.value} value={t.value}>{t.label}</option>
             ))}
@@ -158,7 +163,7 @@ export function ContactForm({ topic }: { topic?: string }) {
         </div>
         <div>
           <label htmlFor="cf-company" className="text-sm font-medium">
-            Company {values.topic !== "org" && <span className="text-muted">(optional)</span>}
+            Company {values.topic === "org" ? <Req /> : <span className="text-muted">(optional)</span>}
           </label>
           <input {...a11y("company")} value={values.company} onChange={(e) => set("company", e.target.value)} autoComplete="organization" maxLength={120} className={cls("company")} />
           {err("company")}
@@ -166,8 +171,8 @@ export function ContactForm({ topic }: { topic?: string }) {
       </div>
 
       <div>
-        <label htmlFor="cf-message" className="text-sm font-medium">Message</label>
-        <textarea {...a11y("message")} value={values.message} onChange={(e) => set("message", e.target.value)} rows={5} maxLength={2100} className={cls("message")} />
+        <label htmlFor="cf-message" className="text-sm font-medium">Message <Req /></label>
+        <textarea {...a11y("message")} required value={values.message} onChange={(e) => set("message", e.target.value)} rows={5} maxLength={2100} className={cls("message")} />
         <div className="flex items-start justify-between gap-3">
           {err("message")}
           <span className="ml-auto mt-1.5 shrink-0 text-xs text-muted">{clean.message.length}/2000</span>
@@ -181,13 +186,18 @@ export function ContactForm({ topic }: { topic?: string }) {
       >
         {status === "sending" ? "Sending…" : "Send Message"}
       </button>
-      <p className="text-xs text-muted" aria-live="polite">
-        {status === "failed" && !Object.values(serverErrors).some(Boolean)
-          ? "Something went wrong sending your message. Please try again."
-          : status === "failed"
-            ? "Please fix the highlighted fields and send again."
-            : "We reply within one business day."}
-      </p>
+      <div aria-live="polite">
+        {status === "failed" && !Object.values(serverErrors).some(Boolean) ? (
+          <p role="alert" className="text-sm font-medium text-bad">
+            Your message was not delivered. Press Send Message to try again, or email{" "}
+            <a className="underline" href={`mailto:${SITE.email.hello}?subject=${encodeURIComponent("Website enquiry")}&body=${encodeURIComponent(clean.message)}`}>{SITE.email.hello}</a>.
+          </p>
+        ) : (
+          <p className="text-xs text-muted">
+            {status === "failed" ? "Please fix the highlighted fields and send again." : "Fields marked * are required. We reply within one business day."}
+          </p>
+        )}
+      </div>
     </form>
   );
 }

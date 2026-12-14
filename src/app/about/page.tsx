@@ -1,3 +1,4 @@
+import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { X } from "lucide-react";
 import { Button, Container, CtaBand, PageHero } from "@/components/ui";
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   title: "About MyIQChecker — a real number without the theatre",
   description:
     "MyIQChecker's principles: honest standardized scoring, transparent math, privacy-first handling of results, and pay-per-test pricing with lifetime access.",
-  alternates: { canonical: "/about" },
+  alternates: { canonical: toUrl("/about") },
 };
 
 const PRINCIPLES = [

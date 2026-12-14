@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { Container, PageHero } from "./ui";
 import { SITE } from "@/lib/site";
 import { MdLegalBody } from "./md-legal";

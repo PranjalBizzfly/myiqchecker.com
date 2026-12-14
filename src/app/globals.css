@@ -75,6 +75,14 @@
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-ft-bg: var(--ft-bg);
+  --color-ft-ink: var(--ft-ink);
+  --color-ft-ink-2: var(--ft-ink-2);
+  --color-ft-muted: var(--ft-muted);
+  --color-ft-line: var(--ft-line);
+  --color-ft-card: var(--ft-card);
+  --color-ft-hover: var(--ft-hover);
+  --color-ft-bar: var(--ft-bar);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-ink: var(--ink);
@@ -328,3 +336,38 @@ details > summary::-webkit-details-marker {
 @media print {
   .js [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
+
+/* ───────────────────────── Page heroes ─────────────────────────
+   Heroes follow the theme: a soft indigo wash in light mode, the midnight surface in dark mode. */
+.hero-band {
+  color: var(--ink);
+  background-color: var(--brand-soft);
+  background-image:
+    radial-gradient(60rem 30rem at 85% 0%, rgba(94, 106, 210, 0.16), transparent 65%),
+    radial-gradient(40rem 24rem at 0% 100%, rgba(155, 123, 240, 0.12), transparent 70%);
+}
+:root[data-theme="dark"] .hero-band {
+  --brand-fg: #b8bde9;
+  background-color: var(--panel);
+  background-image:
+    radial-gradient(60rem 30rem at 85% 0%, rgba(94, 106, 210, 0.35), transparent 65%),
+    radial-gradient(40rem 24rem at 0% 100%, rgba(155, 123, 240, 0.16), transparent 70%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-band {
+    --brand-fg: #b8bde9;
+    background-color: var(--panel);
+    background-image:
+      radial-gradient(60rem 30rem at 85% 0%, rgba(94, 106, 210, 0.35), transparent 65%),
+      radial-gradient(40rem 24rem at 0% 100%, rgba(155, 123, 240, 0.16), transparent 70%);
+  }
+}
+
+/* The hero 3D scenes use pale materials made for dark surfaces: in light mode, deepen them
+   and put them on a clean white card with a soft shadow. */
+:root[data-theme="light"] .hero-3d {
+  background: linear-gradient(160deg, #fff, #eef0fb);
+  border-color: var(--line);
+  box-shadow: 0 24px 48px -24px rgba(48, 56, 130, 0.28);
+}
+:root[data-theme="light"] .hero-3d canvas { filter: saturate(1.9) brightness(0.82) contrast(1.2); }

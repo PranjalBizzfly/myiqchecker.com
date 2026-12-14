@@ -1,16 +1,18 @@
+import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Mail } from "lucide-react";
 import { Button, Container, FaqList, PageHero } from "@/components/ui";
 import { DetailGrid, ProseSection } from "@/components/page-sections";
 import { ContactForm } from "@/components/contact-form";
+import { BookDemoButton } from "@/components/demo/book-demo-button";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
     "Contact Us about organization pricing, partnerships, support, billing or privacy. Email support Mon–Fri 9:00–18:00 IST, replies within one business day.",
-  alternates: { canonical: "/contact" },
+  alternates: { canonical: toUrl("/contact") },
 };
 
 const EMAIL = SITE.email.hello;
@@ -37,9 +39,11 @@ async function Form({ searchParams }: { searchParams: Promise<{ topic?: string |
 export default function Page({ searchParams }: PageProps<"/contact">) {
   return (
     <>
-      <PageHero eyebrow="Talk to our team" title="Contact Us" intro="For organization pricing, partnerships, or anything the FAQ doesn't cover." crumbs={[{ label: "Contact Us" }]} topic="people" calm />
+      <PageHero eyebrow="Talk to our team" title="Contact Us" intro="For organization pricing, partnerships, or anything the FAQ doesn't cover." crumbs={[{ label: "Contact Us" }]} topic="people" calm>
+        <BookDemoButton />
+      </PageHero>
       <Container className="grid gap-12 py-16 lg:grid-cols-[1fr_1.3fr]">
-        <div className="space-y-4">
+        <div className="order-2 space-y-4 lg:order-1">
           <div className="flex gap-4 rounded-2xl border border-line bg-surface p-5">
             <Mail className="size-5 shrink-0 text-brand-fg" aria-hidden />
             <div>
@@ -49,9 +53,11 @@ export default function Page({ searchParams }: PageProps<"/contact">) {
             </div>
           </div>
         </div>
-        <Suspense fallback={<div className="h-96 rounded-3xl border border-line bg-surface" />}>
-          <Form searchParams={searchParams as Promise<{ topic?: string | string[] }>} />
-        </Suspense>
+        <div className="order-1 lg:order-2">
+          <Suspense fallback={<div className="h-96 rounded-3xl border border-line bg-surface" />}>
+            <Form searchParams={searchParams as Promise<{ topic?: string | string[] }>} />
+          </Suspense>
+        </div>
       </Container>
       <Container className="pb-20">
         <ProseSection

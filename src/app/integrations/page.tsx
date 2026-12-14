@@ -1,3 +1,4 @@
+import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { Container, JsonLd, PageHero } from "@/components/ui";
 import { IntegrationsDirectory } from "@/components/integrations-directory";
@@ -10,7 +11,7 @@ const description = `Browse ${n} MyIQChecker integrations and connection points:
 export const metadata: Metadata = {
   title: "Integrations Directory",
   description,
-  alternates: { canonical: "/integrations" },
+  alternates: { canonical: toUrl("/integrations") },
   openGraph: { title: "MyIQChecker Integrations", description, url: "/integrations" },
 };
 
@@ -23,7 +24,7 @@ export default function Page() {
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: n,
-      itemListElement: DIRECTORY.map((d, i) => ({ "@type": "ListItem", position: i + 1, name: d.name, url: `${SITE.url}${d.href}` })),
+      itemListElement: DIRECTORY.map((d, i) => ({ "@type": "ListItem", position: i + 1, name: d.name, url: `${SITE.url}${toUrl(d.href)}` })),
     },
   };
   return (

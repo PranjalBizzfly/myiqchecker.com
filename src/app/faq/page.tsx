@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { toUrl } from "@/lib/urls";
+import Link from "@/components/link";
 import type { Metadata } from "next";
 import { Button, Container, FaqList, PageHero } from "@/components/ui";
 import { MAIN_FAQ } from "@/content/shared";
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   title: "Frequently asked questions",
   description:
     "Answers about the free IQ trial, image-based questions, sub-skills, retakes, currencies, organization roles, credit transfers, data use and refunds.",
-  alternates: { canonical: "/faq" },
+  alternates: { canonical: toUrl("/faq") },
 };
 
 const HELP_TOPICS: { h: string; d: string; links: [string, string][] }[] = [

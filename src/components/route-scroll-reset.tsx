@@ -1,5 +1,6 @@
 "use client";
 
+import { toPath } from "@/lib/urls";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
@@ -10,7 +11,7 @@ import { usePathname } from "next/navigation";
  * - #anchor links still scroll to their target; the initial load is left to the browser.
  */
 export function RouteScrollReset() {
-  const pathname = usePathname();
+  const pathname = toPath(usePathname());
   const popped = useRef(false);
   const prevPath = useRef<string | null>(null);
   const positions = useRef(new Map<string, number>());

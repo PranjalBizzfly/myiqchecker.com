@@ -1,3 +1,4 @@
+import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { Button, Container, CtaBand, PageHero } from "@/components/ui";
 import { InteractiveBellCurve } from "@/components/home/report-viz";
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   title: "The science behind every score",
   description:
     "How MyIQChecker selects image-based items, the validity and reliability targets it sets, fairness reviews, and the published scoring formula.",
-  alternates: { canonical: "/science" },
+  alternates: { canonical: toUrl("/science") },
 };
 
 const FORMULA = `rawAccuracy = correct / total

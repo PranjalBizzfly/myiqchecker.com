@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { toUrl } from "@/lib/urls";
+import Link from "@/components/link";
 import { Price } from "@/components/price";
 import type { Metadata } from "next";
 import {
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
   title: { absolute: "MyIQChecker — Image-based IQ test for individuals and organizations" },
   description:
     "Take a free 20-question, picture-based IQ test. Standardized scoring, a 10-page report and pay-per-test pricing, plus credit pools and bulk invites for teams.",
-  alternates: { canonical: "/" },
+  alternates: { canonical: toUrl("/") },
 };
 
 const SKILLS = [
@@ -97,7 +98,7 @@ export default function Home() {
       <IntroGate />
 
       {/* ───────── Hero: 3D matrix-reasoning puzzle ───────── */}
-      <section className="midnight on-panel relative isolate overflow-hidden">
+      <section className="hero-band relative isolate overflow-hidden">
         <NeuralBackdrop seed="home-hero" className="-z-10 opacity-50 [mask-image:linear-gradient(to_right,transparent_10%,black_60%)]" />
         <Container className="grid min-h-[calc(100svh-6.5rem)] items-center gap-6 py-12 lg:grid-cols-[1.05fr_1fr] lg:py-0">
           <div className="relative z-10 max-w-xl">
@@ -441,7 +442,7 @@ export default function Home() {
                       {c.p === "$3.99" ? <Price item="single" /> : c.p === "$9.99" ? <Price item="pack" /> : c.p}
                     </p>
                     <p className="mt-2 flex-1 text-sm leading-6 text-ink-2">{c.d}</p>
-                    <a href={c.href} className="mt-5 text-sm font-semibold text-brand-fg hover:underline">{c.cta} →</a>
+                    <a href={toUrl(c.href)} className="mt-5 text-sm font-semibold text-brand-fg hover:underline">{c.cta} →</a>
                   </div>
                 </TiltCard>
               </ScrollReveal>

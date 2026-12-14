@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { toUrl } from "@/lib/urls";
+import Link from "@/components/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isSection, sectionEntries } from "@/content";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/[section]">): Pro
   return {
     title: s.title,
     description: s.metaDescription,
-    alternates: { canonical: `/${section}` },
+    alternates: { canonical: toUrl(`/${section}`) },
     openGraph: { title: s.title, description: s.metaDescription, url: `/${section}` },
   };
 }

@@ -1,3 +1,4 @@
+import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { getCorpEntry } from "@/content";
 import { CORP_GROUPS, CORP_HUBS, CORP_PAGES } from "@/content/corp";
@@ -17,14 +18,14 @@ export function corpMetadata(path: string): Metadata {
   const hub = path.slice(1);
   if (isHub(hub)) {
     const h = CORP_HUBS[hub];
-    return { title: h.title, description: h.intro, alternates: { canonical: path } };
+    return { title: h.title, description: h.intro, alternates: { canonical: toUrl(path) } };
   }
   const e = getCorpEntry(path);
   if (!e) return {};
   return {
     title: e.metaTitle,
     description: e.metaDescription,
-    alternates: { canonical: path },
+    alternates: { canonical: toUrl(path) },
     openGraph: { title: e.metaTitle, description: e.metaDescription, url: path, type: "article" },
   };
 }

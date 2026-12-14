@@ -1,25 +1,32 @@
 "use client";
 
-import { ArrowUp } from "lucide-react";
+import { ArrowDown, ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
 
-/** Floating back-to-top button; appears after the visitor scrolls down. */
-export function ScrollTopButton() {
-  const [show, setShow] = useState(false);
+/** Floating toggle: goes to the bottom from the upper half of a page, back to the top from the lower half. */
+export function ScrollToggleButton() {
+  const [up, setUp] = useState(false);
   useEffect(() => {
-    const on = () => setShow(window.scrollY > 600);
+    const on = () => setUp(window.scrollY > (document.documentElement.scrollHeight - window.innerHeight) / 2);
     on();
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    window.addEventListener("resize", on);
+    return () => {
+      window.removeEventListener("scroll", on);
+      window.removeEventListener("resize", on);
+    };
   }, []);
+  const label = up ? "Go to top" : "Go to bottom";
+  const Icon = up ? ArrowUp : ArrowDown;
   return (
     <button
       type="button"
-      aria-label="Back to top"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`fixed bottom-24 right-5 sm:right-6 z-40 flex size-12 items-center justify-center rounded-full border border-line bg-surface text-brand-fg shadow-lg transition-all hover:-translate-y-1 hover:border-brand ${show ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}
+      className="fab fab-scroll"
+      data-tip={label}
+      aria-label={label}
+      onClick={() => window.scrollTo({ top: up ? 0 : document.documentElement.scrollHeight, behavior: "smooth" })}
     >
-      <ArrowUp className="size-5" />
+      <Icon className="size-5" aria-hidden />
     </button>
   );
 }

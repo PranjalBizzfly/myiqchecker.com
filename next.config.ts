@@ -1,4 +1,15 @@
 import type { NextConfig } from "next";
+import { URL_MAP, URL_PREFIXES, URL_SECTIONS } from "./src/lib/urls";
+
+// Menu pages first, then the other children of each section
+const MOVED: [string, string][] = [
+  ...[...URL_MAP].filter(([path, url]) => path !== url),
+  ...URL_SECTIONS.map(([path, url]): [string, string] => [`${path}/:slug`, `${url}/:slug`]),
+  ...URL_PREFIXES.flatMap(([path, url, self]): [string, string][] => [
+    ...(self ? ([[path, url]] as [string, string][]) : []),
+    [`${path}/:rest+`, `${url}/:rest+`],
+  ]),
+];
 
 // Cache Components is intentionally off: every page is static, and leaving it on makes unknown
 // URLs stream a 200 instead of a real 404 (dynamicParams is unavailable with it).
@@ -26,7 +37,13 @@ const RENAMED: [string, string][] = [
 
 const nextConfig: NextConfig = {
   async redirects() {
-    return RENAMED.map(([source, destination]) => ({ source, destination, permanent: true }));
+    return [
+      ...RENAMED.map(([source, destination]) => ({ source, destination, permanent: true })),
+      ...MOVED.map(([source, destination]) => ({ source, destination, permanent: false })),
+    ];
+  },
+  async rewrites() {
+    return { beforeFiles: MOVED.map(([destination, source]) => ({ source, destination })), afterFiles: [], fallback: [] };
   },
   turbopack: {
     rules: {

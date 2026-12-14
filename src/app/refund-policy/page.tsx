@@ -1,3 +1,4 @@
+import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { PolicyPage } from "@/components/policy";
 
@@ -5,7 +6,7 @@ export const metadata: Metadata = {
   title: "Refund Policy",
   description:
     "MyIQChecker refunds: unused individual credits within 30 days, pro-rata organization pool refunds within 90 days, automatic credit restores and how to request one.",
-  alternates: { canonical: "/refund-policy" },
+  alternates: { canonical: toUrl("/refund-policy") },
 };
 
 export default function Page() {

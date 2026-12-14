@@ -22,6 +22,8 @@ function hash(str: string) {
 
 /** NeuralBackdrop: a faint network of nodes and links behind page heroes, unique per page seed. */
 export function NeuralBackdrop({ seed = "myiq", className = "" }: { seed?: string; className?: string }) {
+  // Titles contain spaces and punctuation, which break url(#id) and paint the rect solid black.
+  const gradientId = `nb-${hash(seed)}`;
   const rand = prng(hash(seed));
   const nodes = Array.from({ length: 26 }, () => ({ x: 40 + rand() * 920, y: 20 + rand() * 360, r: 1.2 + rand() * 2.2 }));
   const links: [number, number][] = [];
@@ -36,13 +38,13 @@ export function NeuralBackdrop({ seed = "myiq", className = "" }: { seed?: strin
   return (
     <svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid slice" className={`pointer-events-none absolute inset-0 size-full ${className}`} aria-hidden>
       <defs>
-        <radialGradient id={`nb-${seed}`} cx="78%" cy="20%" r="70%">
+        <radialGradient id={gradientId} cx="78%" cy="20%" r="70%">
           <stop offset="0%" stopColor="#5e6ad2" stopOpacity="0.45" />
           <stop offset="60%" stopColor="#5e6ad2" stopOpacity="0.06" />
           <stop offset="100%" stopColor="#5e6ad2" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <rect width="1000" height="400" fill={`url(#nb-${seed})`} />
+      <rect width="1000" height="400" fill={`url(#${gradientId})`} />
       <g stroke="#8e96d8" strokeOpacity="0.22" strokeWidth="0.8">
         {links.map(([a, b], i) => (
           <line key={i} x1={nodes[a].x} y1={nodes[a].y} x2={nodes[b].x} y2={nodes[b].y} className={i % 4 === 0 ? "nb-pulse" : undefined} />

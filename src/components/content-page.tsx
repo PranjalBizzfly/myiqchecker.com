@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { toUrl } from "@/lib/urls";
+import Link from "@/components/link";
 import { CheckCircle2, Info } from "lucide-react";
 import type { Entry } from "@/content";
 import { relatedFor } from "@/content";
@@ -44,7 +45,7 @@ export function ContentPageView({ entry }: { entry: Entry }) {
           "@type": isEducational || entry.section === "guides" ? "Article" : "WebPage",
           headline: entry.title,
           description: entry.metaDescription,
-          url: `${SITE.url}${entry.path}`,
+          url: `${SITE.url}${toUrl(entry.path)}`,
           publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
         }}
       />

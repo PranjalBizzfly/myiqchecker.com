@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/link";
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, BookOpen, Building2, Code2, FileText, LifeBuoy, Mail, Plug, Search, ShieldCheck, Wallet, X, Zap } from "lucide-react";
 import {

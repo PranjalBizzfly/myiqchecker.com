@@ -1,0 +1,73 @@
+// Public addresses follow the header menu: /menu/group/page, e.g. /individuals/for-individuals/free-sample-test.
+// Route files keep their own paths; next.config.ts rewrites the public address to them.
+// Imported by next.config.ts, so only relative imports here.
+import { NAV } from "./nav";
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+const build = () => {
+  const map = new Map<string, string>();
+  const add = (path: string, parts: string[]) => {
+    // Pricing and Contact are top-level pages; a repeated name is written once
+    if (map.has(path) || path === "/pricing" || path === "/contact") return;
+    map.set(path, "/" + parts.filter((p, i) => p !== parts[i - 1]).join("/"));
+  };
+  for (const item of NAV) {
+    for (const column of item.columns ?? []) {
+      const base = [slug(item.label), slug(column.title)];
+      if (column.href) add(column.href, base);
+      for (const link of column.links) add(link.href, [...base, link.href.split("/").pop()!]);
+    }
+  }
+  return map;
+};
+
+/** Route path -> public address, for every page the menu lists. */
+export const URL_MAP = build();
+
+/** Section pages such as /results: their other child pages move under the same prefix. */
+export const URL_SECTIONS = [...URL_MAP].filter(([path, url]) => path.split("/").length === 2 && path !== url);
+
+// Pages the header menu does not list (the footer groups and a few others) sit under the closest menu
+const RESOURCES = "affiliates ama blog careers case-studies csr customers deals ecosystem esg events feedback governance industries insights investors media news partners products reports services solutions speak-up success-stories support sustainability testimonials trust vendors webinars whitepapers".split(" ");
+const OTHERS: [string, string][] = [
+  ...RESOURCES.map((s): [string, string] => [`/${s}`, `/resources/${s}`]),
+  ["/integrations", "/organizations/integrations"],
+  ["/book-demo", "/organizations/book-demo"],
+];
+
+/** [route prefix, public prefix, whether the prefix page itself moves] */
+export const URL_PREFIXES: [string, string, boolean][] = [
+  ...OTHERS.map(([from, to]): [string, string, boolean] => [from, to, true]),
+  ["/contact", "/resources/contact", false], // /contact itself stays; its child pages move
+];
+
+const moved = (value: string, from: 0 | 1) => URL_PREFIXES.find((p) => value.startsWith(p[from] + "/") || (p[2] && value === p[from]));
+
+const PATHS = new Map([...URL_MAP].map(([path, url]) => [url, path]));
+
+const split = (href: string) => {
+  const i = href.search(/[?#]/);
+  return i < 0 ? [href, ""] : [href.slice(0, i), href.slice(i)];
+};
+
+/** The address to show for a route path (query and hash are kept). */
+export function toUrl(href: string): string {
+  const [path, tail] = split(href);
+  const hit = URL_MAP.get(path);
+  if (hit) return hit + tail;
+  const section = URL_SECTIONS.find(([from]) => path.startsWith(from + "/"));
+  if (section) return section[1] + path.slice(section[0].length) + tail;
+  const other = moved(path, 0);
+  return other ? other[1] + path.slice(other[0].length) + tail : href;
+}
+
+/** The reverse of toUrl, for comparing the current address with route paths. */
+export function toPath(url: string): string {
+  const hit = PATHS.get(url);
+  if (hit) return hit;
+  const section = URL_SECTIONS.find(([, to]) => url.startsWith(to + "/"));
+  if (section) return section[0] + url.slice(section[1].length);
+  const other = moved(url, 1);
+  return other ? other[0] + url.slice(other[1].length) : url;
+}

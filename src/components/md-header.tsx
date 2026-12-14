@@ -5,8 +5,9 @@
  * buttons beside it, the search hint, socials and contact. Anything Master Dashboard does not set keeps
  * the built-in header. The theme switch, search and mobile-menu button always stay the site's own.
  */
-import Link from "next/link";
+import Link from "@/components/link";
 import { useState, type ReactNode } from "react";
+import { SingleGroupPanel, triggerAria, useDropdown } from "./nav-dropdown";
 import { ArrowRight, ChevronDown, Mail, Phone } from "lucide-react";
 import { isPlaceholder, useMdSocials, useSiteContent, type MdButton, type MdLink, type MdNavItem } from "@/lib/md";
 
@@ -29,8 +30,8 @@ export function useMdHeader() {
 }
 
 function pill(active: boolean) {
-  return `tm-nav rounded-full px-3 py-2 text-sm font-medium transition-colors ${
-    active ? "bg-brand/10 text-brand-fg ring-1 ring-inset ring-brand/25" : "text-ink-2 hover:bg-surface-2 hover:text-ink"
+  return `tm-nav whitespace-nowrap rounded-xl px-2.5 py-2 text-sm font-semibold transition-colors ${
+    active ? "tm-nav-active bg-brand/12 text-brand-fg" : "text-ink hover:bg-surface-2 hover:text-brand-fg"
   }`;
 }
 
@@ -53,42 +54,38 @@ export function MdTopbar() {
 
 /** Desktop menu from Master Dashboard: items, and dropdowns for items with children. */
 export function MdNav({ items, pathname }: { items: MdNavItem[]; pathname: string }) {
-  const [open, setOpen] = useState<string | null>(null);
+  const { open: open, setRoot, close, closeSoon, keep, trig, panelProps } = useDropdown("md-menu");
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    close();
+  }
   return (
-    <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex" onMouseLeave={() => setOpen(null)}>
-      {items.map((item) =>
-        item.children?.length ? (
-          <div key={item.label} className="relative">
-            <button
-              type="button"
-              aria-expanded={open === item.label}
-              onMouseEnter={() => setOpen(item.label)}
-              onClick={() => setOpen(open === item.label ? null : item.label)}
-              className={`${pill(open === item.label)} flex items-center gap-1`}
-            >
-              {item.label}
-              <ChevronDown className={`size-3.5 transition-transform ${open === item.label ? "rotate-180" : ""}`} aria-hidden />
-            </button>
-            {open === item.label && (
-              <ul className="absolute left-0 top-full z-50 mt-2 min-w-56 rounded-2xl border border-line bg-surface p-2 shadow-2xl">
-                {item.url && (
-                  <li>
-                    <Go link={item} className="block rounded-md px-3 py-2 text-[13px] font-semibold text-ink hover:bg-surface-2" />
-                  </li>
-                )}
-                {item.children.map((c) => (
-                  <li key={c.label}>
-                    <Go link={c} className="block rounded-md px-3 py-2 text-[13px] text-ink-2 hover:bg-surface-2 hover:text-ink" />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        ) : (
-          <Go key={item.label} link={item} className={pill(item.url === pathname)} onMouseEnter={() => setOpen(null)} />
-        ),
-      )}
-    </nav>
+    <div ref={setRoot} className="hidden min-[1400px]:block" onMouseEnter={keep} onMouseLeave={closeSoon}>
+      <nav aria-label="Main" className="flex items-center gap-0.5">
+        {items.map((item) =>
+          item.children?.length ? (
+            <div key={item.label}>
+              <button {...triggerAria(item.label, open, "md-menu")} {...trig} className={`${pill(open === item.label)} flex items-center gap-1`}>
+                {item.label}
+                <ChevronDown className={`size-3.5 transition-transform ${open === item.label ? "rotate-180" : ""}`} aria-hidden />
+              </button>
+              {open === item.label && (
+                <div {...panelProps} className="absolute inset-x-0 top-full z-50 px-6 pt-2">
+                  <SingleGroupPanel
+                    title={item.label}
+                    href={item.url}
+                    links={item.children.map((c) => ({ label: c.label, href: c.url ?? null, external: !!c.url && (isExternal(c.url) || c.new_tab) }))}
+                  />
+                </div>
+              )}
+            </div>
+          ) : (
+            <Go key={item.label} link={item} className={pill(item.url === pathname)} onMouseEnter={closeSoon} />
+          ),
+        )}
+      </nav>
+    </div>
   );
 }
 
@@ -143,7 +140,7 @@ export function MdHeaderButtons({ buttons, fallback }: { buttons?: MdButton[]; f
         const link = { ...b, url: b.url || BUILT_IN_URL[kind] };
         if (kind === "primary")
           return (
-            <Go key={b.label} link={link} className="group hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-brand py-1.5 pl-4 pr-1.5 text-sm font-semibold text-white shadow-[0_0_24px_var(--brand-glow)] transition hover:bg-brand-ink xl:flex">
+            <Go key={b.label} link={link} className="group hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-brand py-1.5 pl-4 pr-1.5 text-sm font-semibold text-white shadow-[0_0_24px_var(--brand-glow)] transition hover:bg-brand-ink min-[1400px]:flex">
               {b.label}
               <span className="flex size-7 items-center justify-center rounded-full bg-white/20 transition group-hover:translate-x-0.5">
                 <ArrowRight className="size-4" aria-hidden />
@@ -152,7 +149,7 @@ export function MdHeaderButtons({ buttons, fallback }: { buttons?: MdButton[]; f
           );
         if (kind === "plain")
           return <Go key={b.label} link={link} className="hidden whitespace-nowrap px-3 py-2 text-sm font-semibold text-ink-2 hover:text-ink 2xl:block" />;
-        return <Go key={b.label} link={link} className="hidden whitespace-nowrap rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink transition hover:border-brand/50 xl:block" />;
+        return <Go key={b.label} link={link} className="hidden whitespace-nowrap rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink transition hover:border-brand/50 min-[1400px]:block" />;
       })}
     </>
   );

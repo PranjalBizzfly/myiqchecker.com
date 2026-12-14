@@ -21,10 +21,10 @@ export const SITE = {
   social: {
     twitter: "https://twitter.com/myiqchecker",
     linkedin: "https://linkedin.com/company/myiqchecker",
-    // UNVERIFIED: not listed on the live site. Confirm these handles before launch.
-    facebook: "https://facebook.com/myiqchecker",
-    instagram: "https://instagram.com/myiqchecker",
-    youtube: "https://youtube.com/@myiqchecker",
+    // OWNER TO PROVIDE: the official profile URLs. An icon appears only once its URL is filled in.
+    facebook: "",
+    instagram: "",
+    youtube: "",
   },
   policyUpdated: "2026-04-27",
 };
