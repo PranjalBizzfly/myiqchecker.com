@@ -212,7 +212,7 @@ export function MdPayments({ fallback, title, marks }: { fallback: ReactNode; ti
       <span className="text-[12.5px] font-bold uppercase tracking-[0.16em] text-ft-ink-2">{g.title || title}</span>
       <ul className="flex flex-wrap items-center gap-2" aria-label="Accepted payment methods">
         {g.items.map((it) => (
-          <li key={it.label} title={it.label} className="flex h-9 min-w-[52px] items-center justify-center rounded-md bg-white px-2 shadow-sm">
+          <li key={it.label} title={it.label} className="flex h-[34px] min-w-[76px] items-center justify-center rounded-lg bg-white px-2">
             {marks[it.label.toLowerCase()] ?? (it.image?.startsWith("https://") ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={it.image} alt={it.label} className="h-6" />

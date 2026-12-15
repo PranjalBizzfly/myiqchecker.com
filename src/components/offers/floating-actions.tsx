@@ -67,17 +67,22 @@ export function FloatingActions() {
     return () => window.removeEventListener(OPEN_OFFERS_EVENT, show);
   }, [show]);
 
-  // Opens by itself on every visit, about 1.5 s after arrival, and waits while something else is on top
+  // Opens by itself once per full page load, 600 ms after arrival, and waits while something else is on top.
+  // This component lives in the root layout, so client-side navigation never re-runs it; the ref also stops a re-run.
   const wantsAuto = offers.some((o) => o.autoOpen);
+  const autoOpened = useRef(false);
   useEffect(() => {
-    if (!wantsAuto) return;
+    if (!wantsAuto || autoOpened.current) return;
     let timer = 0;
     const tryOpen = () => {
       const busy = document.documentElement.matches(".intro-pending, [data-intro]") || document.querySelector("dialog[open], .mq-pop-backdrop, #mobile-nav");
       if (busy) timer = window.setTimeout(tryOpen, 1000);
-      else show();
+      else {
+        autoOpened.current = true;
+        show();
+      }
     };
-    timer = window.setTimeout(tryOpen, 1500);
+    timer = window.setTimeout(tryOpen, 600);
     return () => window.clearTimeout(timer);
   }, [wantsAuto, show]);
 

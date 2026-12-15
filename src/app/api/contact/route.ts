@@ -25,7 +25,9 @@ export async function POST(req: Request) {
   const submitted = {
     ...input,
     phone: dial ? `+${dial}${input.phone}` : input.phone,
-    topic: TOPICS.find((t) => t.value === input.topic)?.label ?? input.topic,
+    topic: input.topic === "other" ? `Other: ${input.otherTopic}` : (TOPICS.find((t) => t.value === input.topic)?.label ?? input.topic),
+    // Only sent for "Other"; the CRM gets the typed topic as its own field as well as in the topic label
+    other_topic: input.topic === "other" ? input.otherTopic : "",
   };
   const context: Context = {
     page: raw.page && typeof raw.page === "object" ? (raw.page as Context["page"]) : undefined,

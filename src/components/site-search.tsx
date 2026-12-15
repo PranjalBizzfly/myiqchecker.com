@@ -3,6 +3,7 @@
 import { toUrl } from "@/lib/urls";
 import { useEffect, useRef, useState } from "react";
 import Link from "@/components/link";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { ArrowRight, LayoutGrid, Search } from "lucide-react";
 
@@ -76,17 +77,15 @@ export function SiteSearch({ placeholder }: { placeholder?: string } = {}) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Search the site"
-        className="flex size-9 items-center justify-center gap-2.5 rounded-full border border-line bg-surface-2/60 text-[13px] font-semibold text-ink transition hover:border-brand/60 hover:bg-surface-2 min-[1400px]:w-[180px] min-[1400px]:justify-start min-[1400px]:pl-3.5 min-[1400px]:pr-1.5 2xl:w-[200px]"
+        aria-label="Search the site (press /)"
+        title="Search (/)"
+        className="flex size-10 shrink-0 items-center justify-center rounded-full border border-transparent bg-brand/12 text-brand-fg transition hover:border-brand/50 hover:bg-brand/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
-        <Search className="size-4 text-ink-2" aria-hidden />
-        <span className="hidden min-[1400px]:inline">Search</span>
-        <kbd className="ml-auto hidden size-6 place-items-center rounded-md border border-line bg-surface font-sans text-xs font-medium text-ink-2 min-[1400px]:grid">
-          /
-        </kbd>
+        <Search className="size-[18px]" aria-hidden />
       </button>
 
-      {open && (
+      {/* Portalled to <body>: the header's backdrop blur would otherwise make "fixed" relative to the header */}
+      {open && createPortal(
         <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 px-4 pt-[10vh] backdrop-blur-md" onMouseDown={close}>
           <div
             role="dialog"
@@ -116,7 +115,7 @@ export function SiteSearch({ placeholder }: { placeholder?: string } = {}) {
                 }}
                 placeholder={placeholder || "Search tests, reports, guides..."}
                 aria-label="Search pages"
-                className="h-14 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-ink-2"
+                className="h-14 min-w-0 flex-1 bg-transparent text-base text-ink outline-none focus-visible:outline-none placeholder:text-ink-2"
               />
               <button
                 type="button"
@@ -170,7 +169,8 @@ export function SiteSearch({ placeholder }: { placeholder?: string } = {}) {
               </span>
             </Link>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

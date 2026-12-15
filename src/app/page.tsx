@@ -37,6 +37,7 @@ import { TestimonialCarousel } from "@/components/home/testimonial-carousel";
 import { CoinStack, FormatFan, GlanceTiles, IconPrism, JourneyScene, LanguageCube, LearnShelf, QuestionCube } from "@/components/home/premium-3d";
 import { MAIN_FAQ, TESTIMONIALS } from "@/content/shared";
 import { SITE } from "@/lib/site";
+import { HomeRecognition } from "@/components/home/recognition-carousel";
 import { IntroGate } from "@/components/intro/intro-gate";
 import { AnimatedHeading, AnimatedText, CharacterReveal } from "@/components/type/split-text";
 
@@ -140,6 +141,9 @@ export default function Home() {
           </div>
         </Container>
       </section>
+
+      {/* ───────── Awards & Recognition: directly below the hero ───────── */}
+      <HomeRecognition />
 
       {/* ───────── NEW · The test at a glance: 3D flip tiles ───────── */}
       <section className="relative py-14 sm:py-20">

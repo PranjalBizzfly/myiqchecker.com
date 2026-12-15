@@ -2,12 +2,15 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { CheckCircle2 } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { SelectMenu } from "./select-menu";
 import { CountryCodeSelect } from "./country-code-select";
 import { salesforgeTracking } from "./salesforge-tracking";
 import { DEFAULT_COUNTRY } from "@/lib/countries";
 import { SITE } from "@/lib/site";
 import {
   FIELD_ORDER,
+  MESSAGE_MAX,
   TOPICS,
   normalize,
   validateAll,
@@ -28,7 +31,8 @@ function Req() {
  */
 export function ContactForm({ topic }: { topic?: string }) {
   const initialTopic = TOPICS.some((t) => t.value === topic) ? (topic as string) : "general";
-  const [values, setValues] = useState<ContactInput>({ name: "", email: "", country: DEFAULT_COUNTRY, phone: "", company: "", topic: initialTopic, message: "" });
+  const [values, setValues] = useState<ContactInput>({ name: "", email: "", country: DEFAULT_COUNTRY, phone: "", company: "", topic: initialTopic, otherTopic: "", message: "" });
+  const reduced = useReducedMotion();
   const [touched, setTouched] = useState<Partial<Record<ContactField, boolean>>>({});
   const [submitted, setSubmitted] = useState(false);
   const [serverErrors, setServerErrors] = useState<ContactErrors>({});
@@ -154,11 +158,17 @@ export function ContactForm({ topic }: { topic?: string }) {
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="cf-topic" className="text-sm font-medium">Topic <Req /></label>
-          <select {...a11y("topic")} required value={values.topic} onChange={(e) => set("topic", e.target.value)} className={cls("topic")}>
-            {TOPICS.map((t) => (
-              <option key={t.value} value={t.value}>{t.label}</option>
-            ))}
-          </select>
+          <SelectMenu
+            id="cf-topic"
+            field="topic"
+            value={values.topic}
+            options={TOPICS}
+            onChange={(v) => set("topic", v)}
+            onBlur={() => blur("topic")}
+            invalid={!!shown("topic")}
+            describedBy={shown("topic") ? "cf-topic-err" : undefined}
+            className="mt-1.5"
+          />
           {err("topic")}
         </div>
         <div>
@@ -170,12 +180,29 @@ export function ContactForm({ topic }: { topic?: string }) {
         </div>
       </div>
 
+      <AnimatePresence initial={false}>
+        {values.topic === "other" && (
+          <motion.div
+            key="other-topic"
+            initial={reduced ? { opacity: 0 } : { opacity: 0, height: 0 }}
+            animate={reduced ? { opacity: 1 } : { opacity: 1, height: "auto" }}
+            exit={reduced ? { opacity: 0 } : { opacity: 0, height: 0 }}
+            transition={{ duration: reduced ? 0.1 : 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="-m-1 overflow-hidden p-1"
+          >
+            <label htmlFor="cf-otherTopic" className="text-sm font-medium">Your Topic <Req /></label>
+            <input {...a11y("otherTopic")} required value={values.otherTopic} onChange={(e) => set("otherTopic", e.target.value)} maxLength={80} placeholder="What is your message about?" autoComplete="off" className={cls("otherTopic")} />
+            {err("otherTopic")}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <div>
         <label htmlFor="cf-message" className="text-sm font-medium">Message <Req /></label>
-        <textarea {...a11y("message")} required value={values.message} onChange={(e) => set("message", e.target.value)} rows={5} maxLength={2100} className={cls("message")} />
+        <textarea {...a11y("message")} required value={values.message} onChange={(e) => set("message", e.target.value)} rows={5} maxLength={MESSAGE_MAX} className={cls("message")} />
         <div className="flex items-start justify-between gap-3">
           {err("message")}
-          <span className="ml-auto mt-1.5 shrink-0 text-xs text-muted">{clean.message.length}/2000</span>
+          <span aria-live="polite" className={`ml-auto mt-1.5 shrink-0 text-xs tabular-nums ${clean.message.length >= MESSAGE_MAX ? "font-semibold text-bad" : clean.message.length > MESSAGE_MAX * 0.9 ? "text-brand-fg" : "text-muted"}`}>{values.message.length}/{MESSAGE_MAX}</span>
         </div>
       </div>
 

@@ -20,9 +20,9 @@ export const SALESFORGE_FORMS: Record<string, SalesforgeForm> = {
   contact: {
     name: "Contact",
     fields: { name: "name", phone: "phone", email: "email", notes: "message" },
-    extras: ["company"],
+    extras: ["company", "other_topic"],
     // Options mirror TOPICS in src/lib/contact-validation.ts; keep them in step.
-    product: { field: "topic", options: ["General Question", "Organization Pricing", "Partnership", "Help With My Account"] },
+    product: { field: "topic", options: ["General Question", "Organization Pricing", "Partnership", "Help With My Account", "Other"] },
   },
   demo: {
     name: "Book a Demo",

@@ -63,7 +63,7 @@ export default function Page({ searchParams }: PageProps<"/contact">) {
         <ProseSection
           title="Response times and support hours"
           paras={[
-            `The team works ${SITE.hours}. Messages get a reply within one business day, so a message sent on a Friday evening or at the weekend will usually be answered on the next working day.`,
+            `Messages get a reply within one business day, so a message sent on a Friday evening or at the weekend will usually be answered on the next working day.`,
             "Refund requests are processed within 7 business days. After that, your bank or card provider typically takes another 5 to 10 business days to show the money. Data requests are answered within 30 days.",
             "MyIQChecker supports customers by email only. There is no phone line or walk-in address, so email is always the fastest route. If you have a test ID, an order ID or an invite email, include it: it saves a round of back-and-forth.",
           ]}

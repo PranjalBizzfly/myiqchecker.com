@@ -35,26 +35,26 @@ const SOLUTIONS: string[] = [
 
 /** Payment brand badges (simple marks; no logos downloaded). */
 function PaymentCards() {
-  const card = "flex h-9 w-[52px] items-center justify-center rounded-md shadow-sm";
+  const card = "flex h-[34px] w-[76px] items-center justify-center rounded-lg";
   return (
-    <ul className="flex flex-wrap items-center gap-2" aria-label="Accepted payment methods">
+    <ul className="flex flex-wrap items-center gap-2.5" aria-label="Accepted payment methods">
       <li className={`${card} bg-[#1a1f71]`} title="Mastercard">
-        <svg viewBox="0 0 40 24" className="h-6" role="img" aria-label="Mastercard"><circle cx="15" cy="12" r="8" fill="#eb001b" /><circle cx="25" cy="12" r="8" fill="#f79e1b" fillOpacity="0.9" /></svg>
+        <svg viewBox="0 0 40 24" className="h-6" role="img" aria-label="Mastercard"><circle cx="15" cy="12" r="7" fill="#f79e1b" /><circle cx="24" cy="12" r="7" fill="#eb001b" fillOpacity="0.95" /></svg>
       </li>
-      <li className={`${card} bg-[#0d2b6b]`} title="Maestro">
-        <svg viewBox="0 0 40 24" className="h-6" role="img" aria-label="Maestro"><circle cx="15" cy="12" r="8" fill="#0099df" /><circle cx="25" cy="12" r="8" fill="#eb001b" fillOpacity="0.9" /></svg>
+      <li className={`${card} bg-[#0d4a9c]`} title="Maestro">
+        <svg viewBox="0 0 40 24" className="h-6" role="img" aria-label="Maestro"><circle cx="15" cy="12" r="7" fill="#0099df" /><circle cx="24" cy="12" r="7" fill="#eb001b" fillOpacity="0.95" /></svg>
       </li>
       <li className={`${card} bg-white`} title="Diners Club">
-        <svg viewBox="0 0 40 24" className="h-6" role="img" aria-label="Diners Club"><circle cx="20" cy="12" r="8.5" fill="none" stroke="#0079be" strokeWidth="2.2" /><path d="M17 7.5v9M23 7.5v9" stroke="#0079be" strokeWidth="2.2" /></svg>
+        <svg viewBox="0 0 40 24" className="h-6" role="img" aria-label="Diners Club"><circle cx="20" cy="12" r="8.5" fill="none" stroke="#0079be" strokeWidth="2" /><path d="M17.5 8v8M22.5 8v8" stroke="#0079be" strokeWidth="2" strokeLinecap="round" /></svg>
       </li>
       <li className={`${card} bg-white`} title="PayPal">
-        <svg viewBox="0 0 40 24" className="h-6" role="img" aria-label="PayPal"><path d="M15 19l2.6-14h6c3 0 4.5 1.8 4 4.4-.6 3-2.8 4.4-5.6 4.4h-2.3L18.8 19H15z" fill="#003087" /><path d="M18.5 20.5l2.3-12.2h5c2.5 0 3.6 1.5 3.2 3.7-.5 2.6-2.4 3.8-4.8 3.8h-1.9l-.9 4.7h-2.9z" fill="#009cde" /></svg>
+        <span className="text-[12px] font-black italic leading-[1.1]"><span className="block text-[#253b80]">Pay</span><span className="block text-[#179bd7]">Pal</span></span>
       </li>
       <li className={`${card} bg-[#2e77bc]`} title="American Express">
-        <span className="text-[7px] font-black leading-[1.05] tracking-tight text-white">AMERICAN<br />EXPRESS</span>
+        <span className="text-center text-[8px] font-black leading-[1.05] tracking-tight text-white">AMERICAN<br />EXPRESS</span>
       </li>
       <li className={`${card} bg-white`} title="Visa">
-        <span className="text-[13px] font-black italic tracking-tight text-[#1a1f71]">VISA</span>
+        <span className="text-[16px] font-black italic tracking-tight text-[#1a1f71]">VISA</span>
       </li>
     </ul>
   );

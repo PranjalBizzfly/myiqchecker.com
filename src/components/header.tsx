@@ -63,7 +63,7 @@ function ColumnHeading({ href, className, children }: { href?: string; className
 }
 
 function pill(active: boolean) {
-  return `tm-nav whitespace-nowrap rounded-xl px-2.5 py-2 text-[13px] font-semibold transition-colors ${
+  return `tm-nav whitespace-nowrap rounded-xl px-3 py-2.5 text-[15px] font-medium transition-colors ${
     active ? "tm-nav-active bg-brand/12 text-brand-fg" : "text-ink hover:bg-surface-2 hover:text-brand-fg"
   }`;
 }
@@ -125,12 +125,12 @@ export function Header() {
     <header className="sticky top-0 z-40">
       <MdTopbar />
       <div ref={setRoot} className="relative border-b border-line bg-bg/90 backdrop-blur-xl backdrop-saturate-150" onMouseEnter={keep} onMouseLeave={closeSoon}>
-        <div className="mx-auto flex h-16 max-w-[97.5rem] items-center justify-between gap-2 px-4">
+        <div className="mx-auto flex h-[4.5rem] max-w-[107rem] items-center justify-between gap-6 px-4 min-[1400px]:px-5">
           <Link href="/" aria-label="MyIQChecker home" className="shrink-0">
             <Logo />
           </Link>
 
-          {mdh.nav ? <MdNav items={mdh.nav} pathname={pathname} /> : <nav aria-label="Main" className="hidden items-center gap-0 min-[1400px]:flex">
+          {mdh.nav ? <MdNav items={mdh.nav} pathname={pathname} /> : <nav aria-label="Main" className="mr-6 hidden flex-1 items-center justify-end gap-4 min-[1400px]:flex">
             <Link
               href="/"
               onMouseEnter={closeSoon}
@@ -175,17 +175,17 @@ export function Header() {
             })}
           </nav>}
 
-          <div className="flex shrink-0 items-center gap-2" onMouseEnter={closeSoon}>
+          <div className="flex shrink-0 items-center gap-3 min-[1400px]:gap-6" onMouseEnter={closeSoon}>
             <Link
               href="/contact"
               aria-current={activeLabel === "Contact Us" ? "page" : undefined}
-              className={`${pill(activeLabel === "Contact Us")} hidden min-[1400px]:block`}
+              className={`${pill(activeLabel === "Contact Us")} hidden min-[1400px]:-mr-3 min-[1400px]:block`}
             >
               Contact Us
             </Link>
             <Link
               href="/book-demo"
-              className="tm-btn-host hidden h-9 items-center whitespace-nowrap rounded-full border border-brand/60 px-2.5 text-[13px] font-semibold text-brand-fg hover:border-brand hover:bg-brand/10 min-[1400px]:flex"
+              className="tm-btn-host hidden h-9 items-center whitespace-nowrap rounded-full border border-brand/60 px-3.5 text-[13px] font-semibold text-brand-fg hover:border-brand hover:bg-brand/10 min-[1400px]:flex"
             >
               <AnimatedButtonText>Book A Demo</AnimatedButtonText>
             </Link>
@@ -195,7 +195,7 @@ export function Header() {
             <MdHeaderButtons buttons={mdh.buttons} fallback={<>
             <a
               href={SITE.app.login}
-              className="hidden whitespace-nowrap px-1 py-2 text-[13px] font-semibold text-inktransition-colors hover:text-brand-fg min-[1400px]:block"
+              className="hidden whitespace-nowrap py-2 text-[15px] font-medium text-ink transition-colors hover:text-brand-fg min-[1400px]:block"
             >
               Sign In
             </a>
@@ -230,27 +230,32 @@ export function Header() {
             ) : (
               <div className="mx-auto max-h-[calc(100dvh-6rem)] max-w-6xl overflow-y-auto rounded-2xl border border-line bg-surface p-6 shadow-2xl">
                 <PanelHead title={openItem.label} count={linkCount(openItem)} href={openItem.href} />
-                <div className="grid grid-cols-4 gap-6">
+                <div className="grid grid-cols-4 items-start gap-x-8 gap-y-6">
                   {openItem.columns.map((col) => {
                     const Icon = ICONS[col.icon];
                     return (
                       <div key={col.title}>
-                        <ColumnHeading
-                          href={col.href}
-                          className="flex items-center gap-3 border-b border-line pb-3 text-sm font-bold text-ink hover:text-brand-fg"
-                        >
+                        <div className="flex min-h-[3.25rem] items-center gap-3 border-b border-line pb-3">
                           <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand-fg ring-1 ring-inset ring-brand/20">
                             <Icon className="size-4" aria-hidden />
                           </span>
-                          {col.title}
-                        </ColumnHeading>
-                        <ul className="mt-3 space-y-0.5">
+                          <div className="min-w-0 flex-1">
+                            <ColumnHeading href={col.href} className="block text-[15px] font-bold leading-tight tracking-tight text-ink hover:text-brand-fg">{col.title}</ColumnHeading>
+                            <span className="mt-0.5 block text-[11px] font-medium text-muted">{col.links.length} {col.links.length === 1 ? "item" : "items"}</span>
+                          </div>
+                          {col.href && (
+                            <Link href={col.href} aria-label={`View all ${col.title}`} className="inline-flex shrink-0 items-center gap-1 rounded-full border border-brand/40 px-2.5 py-1 text-[11px] font-semibold text-brand-fg transition hover:bg-brand hover:text-white">
+                              View All <ArrowRight className="size-3" aria-hidden />
+                            </Link>
+                          )}
+                        </div>
+                        <ul className="mt-3 space-y-1">
                           {col.links.map((l) => (
                             <li key={l.href}>
                               <Link
                                 href={l.href}
                                 aria-current={pathname === l.href ? "page" : undefined}
-                                className={`block rounded-md px-2 py-1.5 text-[13px] leading-snug transition-colors hover:bg-surface-2 hover:text-ink ${
+                                className={`block rounded-lg px-2.5 py-2 text-[13.5px] leading-snug transition-colors hover:bg-surface-2 hover:text-ink ${
                                   pathname === l.href ? "bg-brand/10 text-brand-fg" : "text-ink-2"
                                 }`}
                               >
