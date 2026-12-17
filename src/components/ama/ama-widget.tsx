@@ -1,32 +1,40 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { ChevronUp, Loader2, MessageCircleQuestion, Minus, Send, ShieldCheck, Sparkles } from "lucide-react";
-import { CATEGORIES, LIMITS, submitQuestion, validate, type SubmitErrors } from "@/lib/ama";
+import { Fragment, useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import { Loader2, MessageCircleQuestion, Minus, Send, Sparkles } from "lucide-react";
+import Link from "@/components/link";
+import { LIMITS } from "@/lib/ama";
 import "./ama-widget.css";
 
 type Msg = { id: number; from: "bot" | "me"; text: string; error?: boolean };
 const WELCOME =
-  "Hi! Ask me anything about MyIQChecker, IQ testing, cognitive skills, careers or how the assessment works. Selected questions are reviewed, answered and published.";
+  "Hi! Ask me anything about MyIQChecker: the tests, reports, pricing, organizations, policies or how the site works. I answer from this website's own pages.";
+
+/** Answer text: plain paragraphs, "- " bullets and [label](/page) links to this site only. */
+function Rich({ text }: { text: string }) {
+  const inline = (s: string): ReactNode[] =>
+    s.split(/(\[[^\]]+\]\(\/[^)\s]*\))/g).map((part, i) => {
+      const m = part.match(/^\[([^\]]+)\]\((\/[^)\s]*)\)$/);
+      return m ? <a key={i} href={m[2]} className="amaw-link">{m[1]}</a> : <Fragment key={i}>{part.replace(/\*\*/g, "")}</Fragment>;
+    });
+  return (
+    <>
+      {text.split("\n").map((line, i) =>
+        /^\s*[-*] /.test(line) ? <div key={i} className="amaw-li">{inline(line.replace(/^\s*[-*] /, ""))}</div> : line.trim() ? <p key={i}>{inline(line)}</p> : null,
+      )}
+    </>
+  );
+}
 
 /**
- * Floating "Ask Me" chatbot. It is the existing AMA form in a chat layout: every question goes through
- * the same validate() + submitQuestion() as the /ama page, so storage, the honeypot, anonymous mode and
- * the admin review/approve/publish workflow are unchanged.
+ * Floating "Ask Me" assistant. The visitor's question and the recent conversation go to /api/ama, which
+ * searches this website's knowledge base and has Claude answer from it. The answer appears in the chat.
  */
 export function AmaWidget() {
   const [open, setOpen] = useState(false);
-  const [detailsOpen, setDetailsOpen] = useState(true);
   const [msgs, setMsgs] = useState<Msg[]>([{ id: 0, from: "bot", text: WELCOME }]);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [category, setCategory] = useState("");
   const [question, setQuestion] = useState("");
-  const [anonymous, setAnonymous] = useState(false);
-  const [website, setWebsite] = useState(""); // honeypot
-  const [serverErrors, setErrors] = useState<SubmitErrors>({});
-  const [attempted, setAttempted] = useState(false);
-  const [touched, setTouched] = useState<Partial<Record<keyof SubmitErrors, boolean>>>({});
+  const [problem, setProblem] = useState("");
   const [sending, setSending] = useState(false);
   const busy = useRef(false);
   const log = useRef<HTMLDivElement>(null);
@@ -52,40 +60,33 @@ export function AmaWidget() {
     setOpen(false);
     launcher.current?.focus({ preventScroll: true });
   }
-  const push = (m: Omit<Msg, "id">) => setMsgs((l) => [...l, { ...m, id: l.length ? l[l.length - 1].id + 1 : 1 }]);
 
   async function send(e?: FormEvent) {
     e?.preventDefault();
     if (busy.current) return; // blocks double sends before state updates
-    const input = { name, email, category, question: question.trim(), anonymous, website };
-    setAttempted(true);
-    const found = validate(input);
-    setErrors(found);
-    if (Object.keys(found).length) {
-      if (found.category || found.email || found.name) setDetailsOpen(true);
-      setTimeout(() => document.getElementById(found.question ? "amaw-q" : found.category ? "amaw-cat" : found.name ? "amaw-name" : "amaw-email")?.focus(), 0);
-      return;
-    }
+    const text = question.trim().replace(/\s+/g, " ");
+    if (!text) return setProblem("Please type your question.");
+    if (text.length < 2) return setProblem("Please add a little more detail.");
+    if (text.length > LIMITS.question) return setProblem(`Please keep it under ${LIMITS.question} characters.`);
+    setProblem("");
     busy.current = true;
     setSending(true);
+    // The conversation so far (answers that were errors are left out), so follow-up questions make sense
+    const history = msgs.filter((m) => m.id !== 0 && !m.error).slice(-10).map((m) => ({ role: m.from === "me" ? "user" : "assistant", content: m.text }));
+    const add = (m: Omit<Msg, "id">) => setMsgs((l) => [...l, { ...m, id: l[l.length - 1].id + 1 }]);
+    add({ from: "me", text });
+    setQuestion("");
     try {
-      const res = await submitQuestion(input);
-      if (res.ok) {
-        push({ from: "me", text: input.question });
-        push({ from: "bot", text: "Thank you! Your question has been submitted. It will be reviewed before being published, and selected questions are answered on the Ask Me Anything page." });
-        setQuestion("");
-        setErrors({});
-        setAttempted(false);
-        setTouched({});
-      } else {
-        setErrors(res.errors);
-        if (res.errors.category || res.errors.email) setDetailsOpen(true);
-      }
+      const res = await fetch("/api/ama", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: [...history, { role: "user", content: text }] }) });
+      const data = (await res.json().catch(() => null)) as { ok?: boolean; answer?: string; error?: string } | null;
+      if (res.ok && data?.ok && data.answer) add({ from: "bot", text: data.answer });
+      else add({ from: "bot", text: data?.error ?? "Something went wrong. Please try again.", error: true });
     } catch {
-      push({ from: "bot", text: "Something went wrong while sending. Please try again.", error: true });
+      add({ from: "bot", text: "I could not reach the assistant. Check your connection and try again.", error: true });
     } finally {
       busy.current = false;
       setSending(false);
+      setTimeout(() => area.current?.focus({ preventScroll: true }), 0);
     }
   }
 
@@ -96,16 +97,6 @@ export function AmaWidget() {
     }
   };
   const left = LIMITS.question - question.length;
-  // Live rules: a field shows its error once it was left (or typed wrong), or after a send attempt
-  const live = validate({ name, email, category, question, anonymous });
-  const typed: Record<string, string> = { name, email, question };
-  const errors: SubmitErrors = { form: serverErrors.form };
-  for (const k of ["name", "email", "category", "question"] as const) {
-    const show = attempted || touched[k] || (k !== "category" && typed[k]?.trim() && k !== "question");
-    errors[k] = show ? live[k] : serverErrors[k];
-  }
-  const blur = (k: keyof SubmitErrors) => () => setTouched((t) => (t[k] ? t : { ...t, [k]: true }));
-  const err = (k: keyof SubmitErrors) => (errors[k] ? <p id={`amaw-${k}-err`} role="alert" className="amaw-err">{errors[k]}</p> : null);
 
   return (
     <>
@@ -126,46 +117,20 @@ export function AmaWidget() {
 
         <div ref={log} className="amaw-log" role="log" aria-live="polite">
           {msgs.map((m) => (
-            <div key={m.id} className={`amaw-msg amaw-${m.from}${m.error ? " amaw-bad" : ""}`}>{m.text}</div>
+            <div key={m.id} className={`amaw-msg amaw-${m.from}${m.error ? " amaw-bad" : ""}`}>{m.from === "bot" && !m.error ? <Rich text={m.text} /> : m.text}</div>
           ))}
-          {sending && <div className="amaw-msg amaw-bot amaw-typing" aria-label="Sending"><i /><i /><i /></div>}
+          {sending && <div className="amaw-msg amaw-bot amaw-typing" aria-label="Finding your answer"><i /><i /><i /></div>}
         </div>
 
         <form className="amaw-form" onSubmit={send} noValidate aria-busy={sending}>
-          <button type="button" className="amaw-details-btn" aria-expanded={detailsOpen} onClick={() => setDetailsOpen((v) => !v)}>
-            <ShieldCheck className="size-4" aria-hidden /> <span>Your details · Choose a category</span>
-            <ChevronUp className={`ml-auto size-4 transition-transform ${detailsOpen ? "" : "rotate-180"}`} aria-hidden />
-          </button>
-          {detailsOpen && (
-            <div className="amaw-details">
-              <label className="amaw-anon">
-                <input type="checkbox" checked={anonymous} onChange={(e) => setAnonymous(e.target.checked)} disabled={sending} />
-                <span><b>Ask anonymously</b><small>(name and email are not stored)</small></span>
-              </label>
-              <div className="amaw-row">
-                <input id="amaw-name" aria-label="Your name" placeholder="Your name" onBlur={blur("name")} aria-invalid={!!errors.name} value={name} onChange={(e) => setName(e.target.value)} maxLength={LIMITS.name} autoComplete="name" disabled={anonymous || sending} />
-                <input id="amaw-email" aria-label="Email" type="email" inputMode="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={LIMITS.email} autoComplete="email" disabled={anonymous || sending} aria-invalid={!!errors.email} onBlur={blur("email")} />
-              </div>
-              {err("name")}
-              {err("email")}
-              <select id="amaw-cat" aria-label="Category" value={category} onChange={(e) => setCategory(e.target.value)} disabled={sending} aria-invalid={!!errors.category} onBlur={blur("category")}>
-                <option value="">Select a category</option>
-                {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
-              </select>
-              {err("category")}
-            </div>
-          )}
-          {errors.form && <p role="alert" className="amaw-err">{errors.form}</p>}
           <div className="amaw-compose">
-            <textarea id="amaw-q" ref={area} rows={2} aria-label="Your question" placeholder="Type your question..." value={question} onChange={(e) => setQuestion(e.target.value)} onKeyDown={onKey} maxLength={LIMITS.question} disabled={sending} aria-invalid={!!errors.question} aria-describedby={errors.question ? "amaw-question-err" : undefined} onBlur={blur("question")} />
+            <textarea id="amaw-q" ref={area} rows={2} aria-label="Your question" placeholder="Type your question..." value={question} onChange={(e) => { setQuestion(e.target.value); if (problem) setProblem(""); }} onKeyDown={onKey} maxLength={LIMITS.question} disabled={sending} aria-invalid={!!problem} aria-describedby={problem ? "amaw-question-err" : undefined} />
             <button type="submit" className="amaw-send" aria-label="Send question" disabled={sending}>
               {sending ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Send className="size-5" aria-hidden />}
             </button>
           </div>
-          {err("question")}
-          <p className="amaw-count" aria-live="polite">{left} characters left · Enter to send</p>
-          {/* Honeypot: hidden from people, tempting to bots */}
-          <div aria-hidden="true" className="amaw-hp"><label>Website<input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></label></div>
+          {problem && <p id="amaw-question-err" role="alert" className="amaw-err">{problem}</p>}
+          <p className="amaw-count" aria-live="polite">{left} characters left · Enter to send · <Link className="amaw-link" href="/ama">Submit a question for review</Link></p>
         </form>
       </section>
     </>

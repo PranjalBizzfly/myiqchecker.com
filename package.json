@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "kb": "node scripts/build-knowledge-base.mts",
     "validate": "node scripts/validate-content.mts",
     "typecheck": "tsc --noEmit",
     "crawl": "node scripts/crawl.mts",
@@ -15,6 +16,7 @@
     "salesforge:test-lead": "jiti scripts/salesforge-test-lead.mts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
     "@react-three/fiber": "^9.8.2",
     "lucide-react": "^1.81.0",
     "motion": "^15.0.3",

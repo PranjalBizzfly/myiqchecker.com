@@ -69,3 +69,23 @@
 .amaw-anon input { outline: 1px solid var(--amaw-edge); }
 @keyframes amaw-pulse { 0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 35%, transparent), 0 12px 30px -6px rgb(0 0 0 / .45); } 50% { box-shadow: 0 0 0 12px transparent, 0 12px 30px -6px rgb(0 0 0 / .45); } }
 @media (prefers-reduced-motion: reduce) { .amaw-launcher { animation: none; } .amaw-panel, .amaw-msg { transition: none; animation: none; } }
+
+/* AI answers: paragraphs, bullets and page links */
+.amaw-msg p + p, .amaw-msg p + .amaw-li, .amaw-li + p { margin-top: .5rem; }
+.amaw-li { position: relative; padding-left: 1rem; margin-top: .25rem; }
+.amaw-li::before { content: "•"; position: absolute; left: .1rem; }
+.amaw-link { color: var(--brand); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.amaw-me .amaw-link { color: inherit; }
+
+/* Short screens (phones held sideways): a slimmer header and footer, so the input stays on screen */
+@media (max-height: 420px) {
+  .amaw-panel { bottom: .4rem; max-height: calc(100dvh - .8rem); }
+  .amaw-head { padding: .35rem .8rem; }
+  .amaw-head-ico, .amaw-min { width: 2rem; height: 2rem; }
+  .amaw-head p, .amaw-count { display: none; }
+  .amaw-log { min-height: 0; padding: .6rem; }
+  .amaw-form { padding: .4rem .8rem .5rem; }
+  .amaw-compose { margin-top: 0; }
+  .amaw-compose textarea { height: 2.6rem; }
+  .amaw-send { width: 2.6rem; height: 2.6rem; }
+}
