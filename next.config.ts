@@ -36,8 +36,8 @@ const RENAMED: [string, string][] = [
 ];
 
 const nextConfig: NextConfig = {
-  // The AMA assistant reads this file at run time, so it must ship with the deployment
-  outputFileTracingIncludes: { "/api/ama": ["./knowledge-base/website-knowledge-base.md"] },
+  // The AMA assistant reads these two documents at run time, so they must ship with the deployment
+  outputFileTracingIncludes: { "/api/ama": ["./knowledge-base/ama-knowledge-base.md", "./knowledge-base/ama-small-talk.md"] },
   async redirects() {
     return [
       ...RENAMED.map(([source, destination]) => ({ source, destination, permanent: true })),

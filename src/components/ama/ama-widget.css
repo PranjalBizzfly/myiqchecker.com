@@ -89,3 +89,21 @@
   .amaw-compose textarea { height: 2.6rem; }
   .amaw-send { width: 2.6rem; height: 2.6rem; }
 }
+
+/* Suggested questions (fresh chat) and related pages (under an answer). Theme tokens only: bright and dark mode both work. */
+.amaw-starters { display: grid; gap: .75rem; padding-top: .25rem; }
+.amaw-starter-group h3 { margin: 0 0 .35rem; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.amaw-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.amaw-chip { max-width: 100%; padding: .45rem .8rem; border: 1px solid var(--amaw-edge, var(--line)); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: .85rem; line-height: 1.3; text-align: left; cursor: pointer; transition: border-color .2s, background .2s, transform .15s; }
+.amaw-chip:hover { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 12%, var(--surface)); }
+.amaw-chip:active { transform: scale(.98); }
+.amaw-chip:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.amaw-related { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; margin-top: .65rem; padding-top: .55rem; border-top: 1px solid var(--line); font-size: .85rem; }
+.amaw-related > span { font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.amaw-related .amaw-link { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+@media (max-height: 420px) { .amaw-starters { gap: .4rem; } .amaw-chip { padding: .3rem .6rem; font-size: .8rem; } }
+
+/* "More questions" is a quieter chip; the follow-up row sits under the latest answer */
+.amaw-chip.amaw-more { border-style: dashed; color: var(--ink-2); font-weight: 700; }
+.amaw-next { margin-top: -.15rem; }
+.amaw-next h3 { margin: 0 0 .35rem; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
