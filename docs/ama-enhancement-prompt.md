@@ -9,6 +9,7 @@ The goal is to enhance the existing AMA system by combining three capabilities:
 1. **Website Knowledge-Based Assistant:** The AMA assistant must understand and answer questions using accurate information extracted from the entire website and project codebase.
 2. **Conversational / Small-Talk Intelligence:** The AMA assistant must intelligently respond to greetings, casual conversations, acknowledgements, thanks, farewells, help requests, and casual phrases in English, Hindi, and Marathi before attempting documentation retrieval.
 3. **Suggested Questions:** The chat must suggest a few questions before the visitor asks anything, and suggest follow-up questions after every answer.
+4. **Live Deal Tag in the Footer (NEW):** The footer's Deals column must mark the deal that is running now with a "Live deal" tag, and move that tag to the next deal as the seasons change.
 
 This must be an enhancement of the existing AMA system, NOT a replacement or a fresh implementation.
 
@@ -614,10 +615,55 @@ Run the relevant test suite, linting, type checks, and production build.
 13. Preserve existing routes, components, and working functionality.
 14. Do not show all suggested questions at once in the first view, and do not repeat the starter list after the first question.
 15. Do not suggest a follow-up question the visitor has already asked, and do not invent suggested questions.
+16. Do not shorten, reorder or otherwise change the footer's Deals list. The only change is the "Live deal" tag.
+17. Do not invent deal dates. A deal gets the tag only when its dates were approved and are set in the one offers file.
 
 ---
 
-# PHASE 10: FINAL IMPLEMENTATION REPORT
+# PHASE 10: LIVE DEAL TAG IN THE FOOTER (NEW)
+
+The website footer has a Deals column (for example "Deals & Offers") that links to every deal and campaign page. Mark the deal that is running now with a small "Live deal" tag, like the "LIVE DEAL" badge on the current offer in other footers (for example: `Christmas ● LIVE DEAL`).
+
+### 10.1 What to build
+
+- Keep the Deals column exactly as it is: the same links, in the same order. Do not shorten it, reorder it, move the live deal to the top, or add extra buttons. The only addition is the tag.
+- Put a small pill with the text "Live deal" (and a small pulsing dot) right after the label of the live deal, on the same line. A long label must be cut with an ellipsis, never push the tag onto a second line.
+- Reuse the existing offer and campaign data and the existing "is this offer live today?" logic (the same source the offers popup and the Offers & Deals page use). Do not create a second list of deals or a second set of dates.
+
+### 10.2 It must follow the seasons
+
+- A deal is live only while today's date (in the business time zone) is between its start and end date, both inclusive. The dates are set in ONE place, the offers file.
+- When the season changes, the tag must move to the next deal by itself, with no code change and no footer edit: only the dates in the offers file decide.
+- Outside every deal's dates, no deal shows the tag.
+- If two deals are live at the same time, both show the tag.
+- A deal with no dates is never shown as live. Never invent dates: leave them empty until the owner approves real ones, and ask for them when they are missing.
+
+### 10.3 How it is worked out
+
+- Work out which deal is live in the browser (client side), not when the page is built, so a saved or cached page can never show an expired deal as live.
+- The footer's server-side output stays the plain list. The tag appears after the page loads.
+- Links must stay real paths of this website, as before.
+
+### 10.4 Look
+
+- Use the existing theme colours (the brand colour for the pill, white text). It must be readable in Light Mode and Dark Mode, on desktop and on a phone.
+- Respect "reduced motion": the dot must not pulse for visitors who ask for less motion.
+- No sideways scrolling and no change to the footer's column layout.
+
+### 10.5 Tests
+
+Test with the browser clock set to different dates:
+
+- A date inside a deal's dates: exactly that deal shows the tag.
+- A date after the end date and a date before the start date: no deal shows the tag.
+- Two overlapping deals: both show the tag.
+- The Deals column still lists every deal page, in the same order, in both themes and on a phone.
+- Only the live deal has the tag, and every link in the column is a path on this website.
+- Nothing scrolls sideways.
+
+---
+
+# PHASE 11: FINAL IMPLEMENTATION REPORT
 
 After implementation, provide a clear report containing:
 
@@ -635,6 +681,8 @@ After implementation, provide a clear report containing:
 12. Confirmation that no download button, download icon, public download endpoint, or download footer link was added.
 13. Test results, lint results, type-check results, and production build status.
 14. Confirmation that existing AMA functionality, unrelated pages, layouts, themes, and website features remain intact.
+15. How the "Live deal" tag is worked out, where the deal dates are set, which deals currently have dates, and which deals still need dates from the owner.
+16. Test results for the tag on different dates (inside, before, after and overlapping dates).
 
 ## FINAL EXPECTATION
 
@@ -649,5 +697,6 @@ The final result must be one intelligent, reliable, conversational AMA assistant
 - Answer with relevant internal website links.
 - Provide safe fallback responses when information is unavailable.
 - Work seamlessly in Light Mode and Dark Mode.
+- Show a "Live deal" tag in the footer's Deals column on the deal that is running now, moving to the next deal as the seasons change.
 
 **Most importantly, enhance the existing working AMA system rather than replacing it. Every change must be tested and verified before marking the task complete.**

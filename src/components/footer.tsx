@@ -5,6 +5,7 @@ import { SITE } from "@/lib/site";
 import { KNOWN_PATHS, pageName, sectionEntries } from "@/content";
 import { SECTIONS, type SectionKey } from "@/content/sections";
 import { CORP_GROUPS } from "@/content/corp";
+import { FooterDeals } from "./offers/footer-deals";
 import { MdBadges, MdCards, MdEmail, MdGroups, MdPayments, MdSocials, MdText } from "./md-footer";
 import { SOCIAL_LINKS, SocialIcon } from "./social-links";
 
@@ -265,11 +266,15 @@ export function Footer() {
               {col.map((g) => (
                 <div key={g.key} className="ft-group">
                   <ColTitle>{g.label}</ColTitle>
-                  <ul>
-                    {g.pages.filter((p) => has(p.path)).map((p) => (
-                      <FootLink key={p.path} href={p.path}>{pageName(p.path)}</FootLink>
-                    ))}
-                  </ul>
+                  {g.key === "deals" ? (
+                    <FooterDeals deals={g.pages.filter((p) => has(p.path)).map((p) => ({ slug: p.path.split("/").pop() ?? "", href: p.path, label: pageName(p.path) ?? p.path }))} />
+                  ) : (
+                    <ul>
+                      {g.pages.filter((p) => has(p.path)).map((p) => (
+                        <FootLink key={p.path} href={p.path}>{pageName(p.path)}</FootLink>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               ))}
             </div>
