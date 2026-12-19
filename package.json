@@ -12,6 +12,8 @@
     "typecheck": "tsc --noEmit",
     "crawl": "node scripts/crawl.mts",
     "docs": "node scripts/gen-docs.mts",
+    "test:deals": "jiti scripts/deal-dates.test.ts",
+    "test:deals-ui": "jiti scripts/footer-deals-ui.test.mts",
     "test:ama": "jiti scripts/ama-knowledge.test.ts",
     "test:ama-ui": "jiti scripts/ama-ui.test.mts",
     "test:salesforge": "jiti scripts/salesforge.test.mts",

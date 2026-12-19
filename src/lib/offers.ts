@@ -2,28 +2,26 @@
 
 import { useSyncExternalStore } from "react";
 import { DEMO } from "@/content/demo";
-import { OFFERS, type Offer } from "@/content/offers";
-import { addDays, dateIn, zonedToUtc } from "./time";
+import { liveOn, type DatedOffer } from "./deal-dates";
+import { addDays, zonedToUtc } from "./time";
+import { businessToday } from "./today";
 
 /** Offers whose dates include today in the business time zone. */
-export function liveOffers(now: number = Date.now()): Offer[] {
-  const today = dateIn(DEMO.timeZone, now);
-  return OFFERS.filter((o) => o.start && o.end && o.start <= today && today <= o.end);
-}
+export const liveOffers = (now: number = Date.now()): DatedOffer[] => liveOn(businessToday(now));
 
 /** The instant an offer stops: midnight after its end date, business time. */
-export const offerEndsAt = (o: Offer) => zonedToUtc(addDays(o.end!, 1), "00:00", DEMO.timeZone);
+export const offerEndsAt = (o: DatedOffer) => zonedToUtc(addDays(o.end, 1), "00:00", DEMO.timeZone);
 
 const fmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-export const offerPeriod = (o: Offer) =>
+export const offerPeriod = (o: DatedOffer) =>
   `${fmt.format(Date.parse(`${o.start}T00:00:00Z`))} – ${fmt.format(Date.parse(`${o.end}T00:00:00Z`))} (${DEMO.timeZoneAbbr})`;
 
-const NONE: Offer[] = [];
-let cache: Offer[] = NONE;
+const NONE: DatedOffer[] = [];
+let cache: DatedOffer[] = NONE;
 let key = "";
 const snapshot = () => {
   const next = liveOffers();
-  const k = next.map((o) => o.slug).join();
+  const k = next.map((o) => o.slug + o.start).join();
   if (k !== key) {
     key = k;
     cache = next;

@@ -1,0 +1,31 @@
+/**
+ * Which campaigns are live or upcoming on a given day. Pure functions on "YYYY-MM-DD" strings (which compare
+ * correctly as text), so the result never depends on the visitor's or the server's time zone.
+ * `today` must be the date in the business time zone: see useToday() and businessToday() in ./today.
+ */
+import { OFFERS, type Offer } from "@/content/offers";
+
+export type DatedOffer = Offer & { start: string; end: string };
+export type DealStatus = "live" | "upcoming";
+
+/** The offer with the dates of its current or next run; null when it has no dates. A finished run is never returned. */
+export function nextRun(offer: Offer, today: string): DatedOffer | null {
+  if (!offer.dates) return null;
+  const year = Number(today.slice(0, 4));
+  // Last year's run may still be going (New Year crosses 1 January)
+  for (const y of [year - 1, year, year + 1]) {
+    const { start, end } = offer.dates(y);
+    if (start <= end && end >= today) return { ...offer, start, end };
+  }
+  return null;
+}
+
+/** Live campaigns first (ending soonest first), then the next `upcoming` ones by start date. */
+export function currentDeals(today: string, upcoming = 3, offers: Offer[] = OFFERS): { offer: DatedOffer; status: DealStatus }[] {
+  const runs = offers.map((o) => nextRun(o, today)).filter((o): o is DatedOffer => o !== null);
+  const live = runs.filter((o) => o.start <= today).sort((a, b) => a.end.localeCompare(b.end));
+  const next = runs.filter((o) => o.start > today).sort((a, b) => a.start.localeCompare(b.start)).slice(0, upcoming);
+  return [...live.map((offer) => ({ offer, status: "live" as const })), ...next.map((offer) => ({ offer, status: "upcoming" as const }))];
+}
+
+export const liveOn = (today: string, offers: Offer[] = OFFERS): DatedOffer[] => currentDeals(today, 0, offers).map((d) => d.offer);

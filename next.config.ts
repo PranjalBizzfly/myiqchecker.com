@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import { DEMO } from "./src/content/demo";
+import { dateIn } from "./src/lib/time";
 import { URL_MAP, URL_PREFIXES, URL_SECTIONS } from "./src/lib/urls";
 
 // Menu pages first, then the other children of each section
@@ -35,7 +37,11 @@ const RENAMED: [string, string][] = [
   ["/deals/startup-small-business", "/deals/startups-and-small-business"],
 ];
 
+// The build day in business time (IST), shared by the build workers; src/lib/today.ts uses it for the first render
+process.env.SITE_BUILD_DATE ||= dateIn(DEMO.timeZone);
+
 const nextConfig: NextConfig = {
+  env: { SITE_BUILD_DATE: process.env.SITE_BUILD_DATE },
   // The AMA assistant reads these two documents at run time, so they must ship with the deployment
   outputFileTracingIncludes: { "/api/ama": ["./knowledge-base/ama-knowledge-base.md", "./knowledge-base/ama-small-talk.md"] },
   async redirects() {

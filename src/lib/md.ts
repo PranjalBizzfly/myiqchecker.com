@@ -98,8 +98,8 @@ export async function getMdPage(slug: string): Promise<MdPage | null> {
 /** Placeholder text must never reach visitors. */
 export const isPlaceholder = (v?: string | null) => !v || /\[placeholder|TODO|example\.com|\+00\s/i.test(v);
 
-/** Master Dashboard's value, else the built-in one; `{year}` becomes the current year. */
-export function pick(mdValue: string | undefined | null, builtIn: string) {
+/** Master Dashboard's value, else the built-in one; `{year}` becomes `year` (see useToday). */
+export function pick(mdValue: string | undefined | null, builtIn: string, year: string) {
   const v = mdValue?.trim() ? mdValue : builtIn;
-  return v.replace(/\{year\}/g, String(new Date().getFullYear()));
+  return v.replace(/\{year\}/g, year);
 }

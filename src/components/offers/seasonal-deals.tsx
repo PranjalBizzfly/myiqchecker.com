@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "@/components/link";
 import { ArrowRight, Gift } from "lucide-react";
-import { OFFERS, type Offer } from "@/content/offers";
+import { OFFERS } from "@/content/offers";
+import type { DatedOffer } from "@/lib/deal-dates";
 import { offerEndsAt, offerPeriod, openOffers, useLiveOffers } from "@/lib/offers";
 import { THEME_ICON } from "./theme-icons";
 
@@ -15,7 +16,7 @@ export function OffersButton() {
   );
 }
 
-function Countdown({ offer }: { offer: Offer }) {
+function Countdown({ offer }: { offer: DatedOffer }) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const t = window.setInterval(() => setNow(Date.now()), 1000);

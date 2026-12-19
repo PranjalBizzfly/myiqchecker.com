@@ -100,10 +100,11 @@ a.social-icon:hover { filter: brightness(1.12); box-shadow: 0 8px 18px -8px rgb(
 /* Small phones: keep the copyright line clear of the floating buttons */
 @media (max-width: 420px) { .site-footer .ft-copy { padding-inline: 3rem; } }
 
-/* Deals column: a "Live deal" badge beside the campaign that is running now */
+/* Deals column: "Live" beside campaigns running now, "Upcoming" beside the next ones */
 .site-footer .ft-deal { display: flex; align-items: center; gap: 8px; }
 .ft-deal > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ft-live { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 18px; padding: 0 8px; border-radius: 999px; background: var(--brand); color: #fff; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; line-height: 1; }
+.ft-soon { flex: none; display: inline-flex; align-items: center; height: 18px; padding: 0 8px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--brand-fg) 50%, transparent); color: var(--brand-fg); font-size: 9.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; line-height: 1; }
 .ft-live::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: ft-live-dot 1.6s ease-in-out infinite; }
 @keyframes ft-live-dot { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .ft-live::before { animation: none; } }

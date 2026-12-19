@@ -9,6 +9,7 @@ import Link from "@/components/link";
 import type { ReactNode } from "react";
 import { ArrowRight, CheckCircle2, Mail, Sparkles } from "lucide-react";
 import { isPlaceholder, pick, useMdPages, useMdSocials, useSiteContent, type MdLink } from "@/lib/md";
+import { useToday } from "@/lib/today";
 
 const isExternal = (u: string) => /^(https?:|mailto:|tel:)/.test(u);
 
@@ -26,9 +27,10 @@ function AnyLink({ link, className, children }: { link: MdLink; className: strin
 
 /** A plain text value: Master Dashboard's, else the built-in one. */
 export function MdText({ part, builtIn }: { part: "banner" | "description" | "copyright" | "disclaimer" | "hours"; builtIn: string }) {
+  const year = useToday().slice(0, 4);
   const c = useSiteContent();
   const v = { banner: c.brand?.banner, description: c.brand?.description, copyright: c.brand?.copyright, disclaimer: c.brand?.disclaimer, hours: c.contact?.hours }[part];
-  const text = pick(isPlaceholder(v) ? undefined : v, builtIn);
+  const text = pick(isPlaceholder(v) ? undefined : v, builtIn, year);
   return <>{text}</>;
 }
 
