@@ -152,6 +152,9 @@ function Parts({ parts, className }: { parts: Part[]; className?: string }) {
 /** Lower grid, in the standard order. There is no separate "Contact" group: those links sit under Support. */
 const CORP_ORDER = ["about", "offerings", "customers", "library", "partners", "corporate", "trust", "engagement", "support", "legal-docs", "eco-customer", "eco-business", "eco-tech", "eco-corporate", "deals"];
 
+/** Pages from other sections also listed under a lower-grid group (footer only; the group's own pages come first). */
+const CORP_EXTRA: Partial<Record<string, string[]>> = { "eco-tech": ["/api-integrations"] };
+
 /** Splits the groups, in order, into at most `count` columns whose tallest is as short as possible. */
 function columns<T extends { pages: unknown[] }>(groups: T[], count: number): T[][] {
   const size = (g: T) => HEAD + g.pages.length * LINE + 32;
@@ -181,13 +184,19 @@ export function Footer() {
     section("results"),
     ...MAIN_SECTIONS.filter((s) => s !== "results").map(section),
     { title: "Solutions", links: solutions.map((p) => ({ href: p, label: pageName(p) ?? p })), all: "/for-organizations" },
-    { title: "Pricing", links: [{ href: "/pricing/fair-price-guarantee", label: "Fair Price Guarantee" }] },
+    { title: "Pricing", links: [{ href: "/pricing", label: "Pricing" }, { href: "/pricing/fair-price-guarantee", label: "Fair Price Guarantee" }].filter((l) => has(l.href)) },
   ].filter((g) => g.links.length > 0);
   // Starting heights are the fixed items: left (badge, social, cards, email) and right ("Why" boxes)
   const columnsUpper = flow(groups, [491, 0, 0, 0, 378]);
   const [left, ...middle] = columnsUpper.slice(0, 4);
   const right = columnsUpper[4] ?? [];
-  const corp = columns(CORP_ORDER.flatMap((k) => CORP_GROUPS.filter((g) => g.key === k && g.pages.length > 0)), 5);
+  const corp = columns(
+    CORP_ORDER.flatMap((k) => CORP_GROUPS.filter((g) => g.key === k && g.pages.length > 0)).map((g) => ({
+      ...g,
+      pages: [...g.pages.map((p) => ({ path: p.path })), ...(CORP_EXTRA[g.key] ?? []).map((path) => ({ path }))],
+    })),
+    5,
+  );
   return (
     <footer className="site-footer relative isolate mt-10 border-t border-ft-line text-ft-ink-2">
       {/* Top pill tag sitting on the border */}
@@ -296,8 +305,6 @@ export function Footer() {
           <Link href="/privacy-policy" className="footer-link">Privacy Policy</Link>
           <span aria-hidden>·</span>
           <Link href="/terms-of-service" className="footer-link">Terms and Conditions</Link>
-          <span aria-hidden>·</span>
-          <Link href="/api-integrations" className="footer-link">API Integration</Link>
           <span aria-hidden>·</span>
           <Link href="/site-map" className="footer-link">Sitemap</Link>
         </nav>
