@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "@/components/link";
+import { usePathname } from "next/navigation";
+import { toPath } from "@/lib/urls";
 import { ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
@@ -139,7 +141,11 @@ export function PanelHead({ title, count, href }: { title: string; count: number
 
 /** A menu with a single group: outlined tiles, three across, in a narrower panel. */
 export function SingleGroupPanel({ title, href, links, children }: { title: string; href?: string | null; links: PanelLink[]; children?: ReactNode }) {
-  const tile = "group flex h-full items-center justify-between gap-2 rounded-xl border border-line px-4 py-3 text-sm font-medium text-ink-2 transition hover:border-brand hover:text-ink";
+  const pathname = toPath(usePathname());
+  // The current page, or the closest listed page above it (an offer page highlights Deals & Offers)
+  const current = links.map((l) => l.href).filter((h): h is string => !!h && (h === pathname || pathname.startsWith(h + "/"))).sort((a, b) => b.length - a.length)[0];
+  const tile = "group flex h-full items-center justify-between gap-2 rounded-xl border px-4 py-3 text-sm font-medium transition hover:border-brand hover:text-ink";
+  const tone = (href: string | null) => (href && href === current ? "border-brand/50 bg-brand/10 text-brand-fg" : "border-line text-ink-2");
   return (
     <div className="mx-auto max-h-[calc(100dvh-6rem)] w-full max-w-[920px] overflow-y-auto rounded-2xl border border-line bg-surface p-6 shadow-2xl">
       <PanelHead title={title} count={links.length} href={href} />
@@ -153,7 +159,7 @@ export function SingleGroupPanel({ title, href, links, children }: { title: stri
           );
           return (
             <li key={l.label}>
-              {!l.href ? <span className={`${tile} opacity-60`}>{l.label}</span> : l.external ? <a href={l.href} className={tile}>{body}</a> : <Link href={l.href} className={tile}>{body}</Link>}
+              {!l.href ? <span className={`${tile} ${tone(null)} opacity-60`}>{l.label}</span> : l.external ? <a href={l.href} className={`${tile} ${tone(null)}`}>{body}</a> : <Link href={l.href} aria-current={l.href === pathname ? "page" : undefined} className={`${tile} ${tone(l.href)}`}>{body}</Link>}
             </li>
           );
         })}

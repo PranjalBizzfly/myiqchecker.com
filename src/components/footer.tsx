@@ -8,6 +8,10 @@ import { CORP_GROUPS } from "@/content/corp";
 import { FooterDeals } from "./offers/footer-deals";
 import { MdBadges, MdCards, MdEmail, MdGroups, MdPayments, MdSocials, MdText } from "./md-footer";
 import { SOCIAL_LINKS, SocialIcon } from "./social-links";
+import { FooterSwitch } from "./footer-switch";
+import { Logo } from "./logo";
+import { t } from "@/content/deal-texts";
+import { DEALS_PATH } from "@/lib/nav";
 
 /** Only ever link to routes that exist. */
 const has = (href: string) => KNOWN_PATHS.has(href);
@@ -174,6 +178,71 @@ function columns<T extends { pages: unknown[] }>(groups: T[], count: number): T[
 }
 
 export function Footer() {
+  return <FooterSwitch full={<FullFooter />} short={<ShortFooter />} />;
+}
+
+/** Columns of the short footer: [text under landing.footer.cols, address]. */
+const SHORT_COLS: { title: string; links: [key: string, href: string][] }[] = [
+  { title: "product", links: [["howItWorks", "/how-it-works"], ["pricing", "/pricing"], ["deals", DEALS_PATH], ["freeSample", "/free-sample-test"]] },
+  { title: "company", links: [["about", "/about"], ["contact", "/contact"], ["recognition", "/recognition"]] },
+  { title: "resources", links: [["faq", "/faq"], ["help", "/help"], ["sampleReport", "/sample-report"], ["science", "/science"]] },
+  { title: "legal", links: [["refund", "/refund-policy"], ["fairPrice", "/pricing/fair-price-guarantee"]] },
+];
+
+/** The copyright line, "Made with" and the legal links: the last row of both footers. */
+function BottomBar() {
+  return (
+    <>
+      <div className="ft-cards">
+        <MdPayments title="We Accept" fallback={<PaymentCards />} marks={{}} />
+      </div>
+      <div className="ft-bottom">
+        <p className="ft-copy"><MdText part="copyright" builtIn="© {year} MyIQChecker. All Rights Reserved." /></p>
+        <p className="ft-made">
+          Made with{" "}
+          <a href="https://mengo.si" target="_blank" rel="noopener noreferrer">mengo.si</a>
+        </p>
+        <nav aria-label="Footer legal" className="ft-legal">
+          <Link href="/privacy-policy" className="footer-link">Privacy Policy</Link>
+          <span aria-hidden>·</span>
+          <Link href="/terms-of-service" className="footer-link">Terms and Conditions</Link>
+          <span aria-hidden>·</span>
+          <Link href="/site-map" className="footer-link">Sitemap</Link>
+        </nav>
+      </div>
+    </>
+  );
+}
+
+/** Landing pages of the offers: logo, social icons, four short columns, payment cards and the bottom bar. */
+function ShortFooter() {
+  const cols = SHORT_COLS.map(({ title, links }) => ({
+    title: t(`landing.footer.cols.${title}.title`),
+    links: links.map(([key, href]) => ({ href, label: t(`landing.footer.cols.${title}.links.${key}`) })),
+  }));
+  cols[0].links.push({ href: "/api-integrations", label: t("footer.section.api-integrations") });
+  return (
+    <footer className="site-footer ft-short">
+      <div className="ft-short-top">
+        <div className="ft-short-brand">
+          <Link href="/"><Logo /></Link>
+          <p>{t("landing.footer.description")}</p>
+          <h2>{t("footer.followUs")}</h2>
+          <MdSocials builtIn={SOCIAL_LINKS.map((s) => ({ ...s, logo: <SocialIcon name={s.network} /> }))} />
+        </div>
+        {cols.map((c) => (
+          <div key={c.title}>
+            <ColTitle>{c.title}</ColTitle>
+            <ul>{c.links.map((l) => <FootLink key={l.href} href={l.href}>{l.label}</FootLink>)}</ul>
+          </div>
+        ))}
+      </div>
+      <BottomBar />
+    </footer>
+  );
+}
+
+function FullFooter() {
   const solutions = SOLUTIONS.filter(has);
   const section = (s: SectionKey): Group => ({
     title: SECTIONS[s].label,
@@ -276,7 +345,7 @@ export function Footer() {
                 <div key={g.key} className="ft-group">
                   <ColTitle>{g.label}</ColTitle>
                   {g.key === "deals" ? (
-                    <FooterDeals deals={g.pages.filter((p) => has(p.path)).map((p) => ({ slug: p.path.split("/").pop() ?? "", href: p.path, label: pageName(p.path) ?? p.path }))} />
+                    <FooterDeals />
                   ) : (
                     <ul>
                       {g.pages.filter((p) => has(p.path)).map((p) => (
@@ -291,24 +360,7 @@ export function Footer() {
         </div>
       </div>
 
-      {/* ───────── Bottom bar ───────── */}
-      <div className="ft-cards">
-        <MdPayments title="We Accept" fallback={<PaymentCards />} marks={{}} />
-      </div>
-      <div className="ft-bottom">
-        <p className="ft-copy"><MdText part="copyright" builtIn="© {year} MyIQChecker. All Rights Reserved." /></p>
-        <p className="ft-made">
-          Made with{" "}
-          <a href="https://mengo.si" target="_blank" rel="noopener noreferrer">mengo.si</a>
-        </p>
-        <nav aria-label="Footer legal" className="ft-legal">
-          <Link href="/privacy-policy" className="footer-link">Privacy Policy</Link>
-          <span aria-hidden>·</span>
-          <Link href="/terms-of-service" className="footer-link">Terms and Conditions</Link>
-          <span aria-hidden>·</span>
-          <Link href="/site-map" className="footer-link">Sitemap</Link>
-        </nav>
-      </div>
+      <BottomBar />
     </footer>
   );
 }

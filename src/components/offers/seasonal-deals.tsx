@@ -1,80 +1,159 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "@/components/link";
-import { ArrowRight, Gift } from "lucide-react";
-import { OFFERS } from "@/content/offers";
-import type { DatedOffer } from "@/lib/deal-dates";
-import { offerEndsAt, offerPeriod, openOffers, useLiveOffers } from "@/lib/offers";
+import { ArrowRight, CalendarDays, Gift } from "lucide-react";
+import { TiltCard } from "@/components/fx/tilt-card";
+import { ScrollReveal } from "@/components/fx/scroll-reveal";
+import { currentDeals, type Deal, type DatedOffer, type DealStatus } from "@/lib/deal-dates";
+import { offerEndsAt, offerPeriod, offerStartsAt, offerText } from "@/lib/offer-text";
+import { openOffers, useNowSeconds } from "@/lib/offers";
+import { useHydrated, useToday } from "@/lib/today";
+import { t } from "@/content/deal-texts";
+import { OfferScene } from "./offer-scene";
 import { THEME_ICON } from "./theme-icons";
+import "./offers.css";
+
+/** Every live and upcoming offer today, in order. The status may be shown only when `known` (the browser has the real date). */
+export function useDeals(): { deals: Deal[]; known: boolean } {
+  const today = useToday();
+  return { deals: currentDeals(today, Infinity), known: useHydrated() };
+}
 
 export function OffersButton() {
   return (
     <button type="button" onClick={openOffers} aria-haspopup="dialog" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5e6ad2] to-[#7a5ae0] px-5 py-3 text-sm font-semibold text-white hover:brightness-110">
-      <Gift className="size-4" aria-hidden /> Offers &amp; Deals
+      <Gift className="size-4" aria-hidden /> {t("deals.offersAndDeals")}
     </button>
   );
 }
 
-function Countdown({ offer }: { offer: DatedOffer }) {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const t = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(t);
-  }, []);
-  const s = Math.max(0, Math.floor((offerEndsAt(offer) - now) / 1000));
-  const parts = [["Days", Math.floor(s / 86400)], ["Hours", Math.floor(s / 3600) % 24], ["Mins", Math.floor(s / 60) % 60], ["Secs", s % 60]] as const;
+function StatusPill({ status }: { status: DealStatus }) {
+  return <span className="of-foil of-pill" data-status={status}>{t(status === "live" ? "deals.live" : "deals.upcoming")}</span>;
+}
+
+/** Days, hours, minutes and seconds to the end of a live offer or the start of an upcoming one. */
+function Countdown({ offer, status }: { offer: DatedOffer; status: DealStatus }) {
+  const now = useNowSeconds();
+  const target = status === "live" ? offerEndsAt(offer) : offerStartsAt(offer);
+  const s = Math.max(0, Math.floor(target / 1000) - now);
+  const parts = [["days", Math.floor(s / 86400)], ["hours", Math.floor(s / 3600) % 24], ["mins", Math.floor(s / 60) % 60], ["secs", s % 60]] as const;
+  const label = t(status === "live" ? "deals.endsIn" : "deals.startsIn");
   return (
-    <div className="grid grid-cols-4 gap-2 self-center" role="timer" aria-label={`Time left in ${offer.title}`}>
-      {parts.map(([label, value]) => (
-        <div key={label} className="rounded-2xl border border-line bg-surface px-2 py-3 text-center">
-          <p className="font-mono text-2xl font-bold tabular-nums">{String(value).padStart(2, "0")}</p>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">{label}</p>
-        </div>
-      ))}
+    <div className="of-count" role="timer" aria-label={label}>
+      <p className="of-count-label">{label}</p>
+      <div className="of-count-row">
+        {parts.map(([unit, value]) => (
+          <div key={unit} className="of-count-cell">
+            <b>{now ? String(value).padStart(2, "0") : "--"}</b>
+            <span>{t(`deals.countdown.${unit}`)}</span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
 
-/** Seasonal Deals And Offers: a countdown card per live offer, then every campaign page. */
-export function SeasonalDeals() {
-  const live = useLiveOffers();
+/** The status pill, dates and countdown of one offer (its page's hero). */
+export function OfferStatus({ slug }: { slug: string }) {
+  const { deals, known } = useDeals();
+  const deal = deals.find((d) => d.offer.slug === slug);
+  if (!deal) return null;
   return (
-    <>
-      {live.map((o) => (
-        <article key={o.slug} className="mt-8 grid gap-6 rounded-3xl border border-brand bg-brand-soft p-6 sm:p-8 lg:grid-cols-[1.4fr_1fr]" data-featured={o.slug}>
-          <div>
-            <span className="rounded-full bg-brand px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">Live Now</span>
-            <h3 className="mt-3 text-2xl font-bold sm:text-3xl">{o.title}</h3>
-            <p className="mt-2 text-ink-2">{o.description}</p>
-            {o.discount && <p className="mt-2 text-2xl font-bold text-brand-fg">{o.discount}</p>}
-            <p className="mt-2 text-sm text-muted">Valid {offerPeriod(o)}</p>
-            <Link href={o.href} className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-ink">
-              {o.ctaLabel} <ArrowRight className="size-4" aria-hidden />
-            </Link>
-          </div>
-          <Countdown offer={o} />
-        </article>
-      ))}
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {OFFERS.map((o) => {
-          const Icon = THEME_ICON[o.theme];
-          const isLive = live.some((l) => l.slug === o.slug);
-          return (
-            <li key={o.slug}>
-              <Link href={o.href} className={`group flex h-full flex-col rounded-2xl border bg-surface p-5 transition hover:-translate-y-0.5 hover:border-brand ${isLive ? "border-brand ring-1 ring-brand" : "border-line"}`}>
-                <span className="flex items-center justify-between gap-2">
-                  <span className="flex size-10 items-center justify-center rounded-xl bg-brand/10 text-brand-fg"><Icon className="size-5" aria-hidden /></span>
-                  {isLive && <span className="rounded-full bg-brand px-2.5 py-1 text-[11px] font-bold text-white">{o.discount ?? "Live now"}</span>}
-                </span>
-                <span className="mt-3 font-semibold">{o.title}</span>
-                <span className="mt-1.5 text-sm text-ink-2">{o.description}</span>
-                <span className="mt-auto pt-4 text-sm font-semibold text-brand-fg">Dates and terms →</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </>
+    <div className="of-status" data-known={known}>
+      <div className="of-status-line">
+        <StatusPill status={deal.status} />
+        <span className="of-window"><CalendarDays className="size-4 shrink-0" aria-hidden /> {t("deals.validRange", offerPeriod(deal.offer))}</span>
+      </div>
+      <Countdown offer={deal.offer} status={deal.status} />
+    </div>
   );
+}
+
+/** Only the countdown of one offer (its page's savings band). */
+export function OfferCountdown({ slug }: { slug: string }) {
+  const { deals, known } = useDeals();
+  const deal = deals.find((d) => d.offer.slug === slug);
+  return deal ? <div className="of-status w-full" data-known={known}><Countdown offer={deal.offer} status={deal.status} /></div> : null;
+}
+
+function OfferCard({ deal: { offer, status }, known }: { deal: Deal; known: boolean }) {
+  const Icon = THEME_ICON[offer.theme];
+  const text = offerText(offer);
+  return (
+    <TiltCard className="h-full" max={7}>
+      <Link href={offer.href} className="of-card" data-offer={offer.slug}>
+        <span className="of-card-top">
+          <span className="of-icon"><Icon className="size-5" aria-hidden /></span>
+          {known && <StatusPill status={status} />}
+        </span>
+        <span className="of-card-title">{text.title}</span>
+        <span className="of-card-text">{text.description}</span>
+        {text.discount && <span className="of-discount">{text.discount}</span>}
+        <span className="of-card-date"><CalendarDays className="size-3.5 shrink-0" aria-hidden /> {t("deals.validRange", offerPeriod(offer))}</span>
+        <span className="of-card-cta">{text.cta} <ArrowRight className="size-4 rtl:rotate-180" aria-hidden /></span>
+      </Link>
+    </TiltCard>
+  );
+}
+
+function Grid({ deals, known, className = "of-grid" }: { deals: Deal[]; known: boolean; className?: string }) {
+  return (
+    <ul className={className}>
+      {deals.map((d, i) => (
+        <ScrollReveal as="li" key={d.offer.slug} delay={(i % 3) * 90}><OfferCard deal={d} known={known} /></ScrollReveal>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * The live offers (with a countdown), then the next `upcoming` ones: the pricing section and the Deals & Offers page.
+ * Static HTML lists the offers without a status, so an old copy of the page never calls a finished offer live.
+ */
+export function SeasonalDeals({ upcoming = Infinity }: { upcoming?: number }) {
+  const { deals, known } = useDeals();
+  const live = deals.filter((d) => d.status === "live");
+  const next = deals.filter((d) => d.status === "upcoming").slice(0, upcoming);
+  if (!known) return <div className="of"><Grid deals={[...live, ...next]} known={false} /></div>;
+  return (
+    <div className="of">
+      <h3 className="of-h3 mt-8">{t("deals.liveHeading")}</h3>
+      {live.length === 0 && <p className="of-none">{t("deals.noneRunning")}</p>}
+      {live.map(({ offer, status }) => {
+        const text = offerText(offer);
+        return (
+          <TiltCard key={offer.slug} className="mt-5" max={3}>
+            <article className="of-live" data-featured={offer.slug}>
+              <div className="min-w-0">
+                <StatusPill status={status} />
+                <h4 className="of-live-title">{text.title}</h4>
+                <p className="mt-2 text-ink-2">{text.description}</p>
+                {text.discount && <p className="of-discount">{text.discount}</p>}
+                <p className="mt-2 text-sm text-muted">{t("deals.validRange", offerPeriod(offer))}</p>
+                <Link href={offer.href} className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-ink">
+                  {text.cta} <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
+                </Link>
+              </div>
+              <Countdown offer={offer} status={status} />
+            </article>
+          </TiltCard>
+        );
+      })}
+      <h3 className="of-h3 mt-12">{t("deals.upcomingHeading")}</h3>
+      <Grid deals={next} known />
+    </div>
+  );
+}
+
+/** The live offers, then the next upcoming ones: five in all, without the page's own offer. */
+export function RelatedOffers({ slug }: { slug: string }) {
+  const { deals, known } = useDeals();
+  return <Grid deals={deals.filter((d) => d.offer.slug !== slug).slice(0, 5)} known={known} className="of-siblings cn-swipe" />;
+}
+
+/** The Deals & Offers page's artwork: the scene of the offer that is live, or next. */
+export function LeadScene({ pack }: { pack: string }) {
+  const { deals } = useDeals();
+  const lead = deals[0]?.offer;
+  return lead ? <OfferScene key={lead.slug} theme={lead.theme} badge={offerText(lead).badge} pack={pack} /> : null;
 }

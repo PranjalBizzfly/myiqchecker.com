@@ -15,11 +15,11 @@ const ok = (name: string, pass: boolean, extra: unknown = "") => {
 };
 /** Moment, expected footer year, and the slug that must be live (null: none). Three upcoming deals always follow. */
 const CASES: [at: string, year: string, live: string | null][] = [
-  ["2026-12-19T06:00:00Z", "2026", "christmas"],
-  ["2026-12-26T06:00:00Z", "2026", "boxing-day"],
-  ["2026-12-28T06:00:00Z", "2026", "year-end-clearance"],
-  ["2026-12-31T06:00:00Z", "2026", "new-year"],
-  ["2026-12-31T19:00:00Z", "2027", "new-year"], // already 1 January in India
+  ["2026-12-19T06:00:00Z", "2026", "christmas_offer"],
+  ["2026-12-26T06:00:00Z", "2026", "boxing_day_offer"],
+  ["2026-12-28T06:00:00Z", "2026", "year_end_clearance"],
+  ["2026-12-31T06:00:00Z", "2026", "new_year_offer"],
+  ["2026-12-31T19:00:00Z", "2027", "new_year_offer"], // already 1 January in India
   ["2027-01-15T06:00:00Z", "2027", null],
 ];
 const VIEWS = [["light", 1440, 900, "America/Los_Angeles"], ["dark", 1440, 900, "Asia/Kolkata"], ["light", 390, 844, "Asia/Kolkata"], ["dark", 390, 844, "America/Los_Angeles"]] as const;
@@ -41,6 +41,7 @@ for (const [theme, width, height, timezoneId] of VIEWS)
     const rows = await page.$$eval(".site-footer .ft-deal", (els) => els.map((e) => `${e.getAttribute("href")!.split("/").pop()}:${e.querySelector("b")!.textContent}`));
     const liveRows = rows.filter((r) => r.endsWith(":Live"));
     ok(`${tag}: live ${live}, then three upcoming`, liveRows.join() === (live ? `${live}:Live` : "") && rows.length === liveRows.length + 3 && rows.slice(0, liveRows.length).join() === liveRows.join(), rows);
+    ok(`${tag}: See All Offers opens Deals & Offers`, (await page.getAttribute(".site-footer .ft-group:has(.ft-deal) .ft-all", "href")) === "/pricing/deals_and_offers");
     ok(`${tag}: year ${year}`, ((await page.textContent(".site-footer .ft-copy")) ?? "").includes(`© ${year} `));
     ok(`${tag}: no hydration or page errors`, errors.length === 0, errors);
     ok(`${tag}: no sideways scroll`, await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));

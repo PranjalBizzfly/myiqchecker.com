@@ -82,7 +82,7 @@ export function useCurrency() {
 }
 
 /** The amount in a currency: an owner-set override, else the USD price converted at the live rate. */
-export function priceIn(key: PriceKey, s: State): { text: string; approx: boolean; currency: string } {
+export function priceIn(key: PriceKey, s: State): { text: string; approx: boolean; currency: string; amount: number; format: (n: number) => string } {
   const base = BASE_PRICES[key];
   let cur = s.currency;
   const own = LOCAL_PRICE_OVERRIDES[cur]?.[key];
@@ -98,9 +98,19 @@ export function priceIn(key: PriceKey, s: State): { text: string; approx: boolea
     amount = base;
   }
   const info = currencyInfo(cur);
-  const text = new Intl.NumberFormat("en", { style: "currency", currency: cur, currencyDisplay: "narrowSymbol", minimumFractionDigits: approx ? info.decimals : own != null && Number.isInteger(own) ? 0 : info.decimals, maximumFractionDigits: info.decimals }).format(amount);
-  return { text, approx, currency: cur };
+  const nf = new Intl.NumberFormat("en", { style: "currency", currency: cur, currencyDisplay: "narrowSymbol", minimumFractionDigits: approx ? info.decimals : own != null && Number.isInteger(own) ? 0 : info.decimals, maximumFractionDigits: info.decimals });
+  // the amount as shown, so sums made from it agree with the prices on the page
+  return { text: nf.format(amount), approx, currency: cur, amount: Number(amount.toFixed(info.decimals)), format: (n) => nf.format(n) };
 }
+
+/** Three single tests against one 3-pack, both at regular prices. `share` is the pack's price as a part of the three singles. */
+export function packSavings(s: State): { three: string; saved: string; approx: boolean; share: number } {
+  let one = priceIn("single", s), pack = priceIn("pack", s);
+  if (one.currency !== pack.currency) [one, pack] = [priceIn("single", SERVER), priceIn("pack", SERVER)];
+  const three = one.amount * 3;
+  return { three: one.format(three), saved: one.format(three - pack.amount), approx: one.approx || pack.approx, share: pack.amount / three };
+}
+
 
 export function Price({ item, className = "" }: { item: PriceKey; className?: string }) {
   const s = useCurrency();

@@ -1,71 +1,86 @@
 /**
- * Campaigns: the ONE place offers are switched on. Titles and descriptions match the /deals pages.
+ * Deals & Offers: the ONE place campaigns are defined. The footer, the offers popup, the pricing section, the
+ * Deals & Offers page and every offer page read this list; the long page texts sit beside it in corp/deals.ts,
+ * which must have an entry for every slug here (the compiler checks it).
  *
  * `dates` gives the start and end day for a year ("YYYY-MM-DD", both inclusive, business time zone), so
- * campaigns repeat every year without edits. While an offer runs it is shown as live in the footer, on the
- * pricing page and in the offers popup. For a one-off campaign return the same dates for every year.
- * Leave `dates` out until the owner sets them: the offer is then never shown as live or upcoming.
+ * campaigns repeat every year without edits. An offer is never marked live or upcoming by hand: the status is
+ * worked out from these dates (src/lib/deal-dates.ts), so an offer cannot stay "live" after it ends.
  * `discount` is shown only when filled in with an approved value.
+ *
+ * A campaign without dates (null) has its page, but is not listed anywhere until dates are filled in here.
  */
 import { addDays, weekday } from "@/lib/time";
+import { DEALS_PATH } from "@/lib/nav";
 
 export type OfferDates = { start: string; end: string };
 
 /** Fixed calendar days, "MM-DD". An end before the start falls in the next year. */
-const yearly = (start: string, end = start) => (y: number): OfferDates => ({ start: `${y}-${start}`, end: `${end < start ? y + 1 : y}-${end}` });
+const yearly = (start: string, end = start) => (year: number): OfferDates => ({ start: `${year}-${start}`, end: `${end < start ? year + 1 : year}-${end}` });
 
 /** The day after US Thanksgiving (the fourth Thursday of November). */
-const blackFriday = (y: number) => addDays(`${y}-11-01`, ((4 - weekday(`${y}-11-01`) + 7) % 7) + 22);
+const blackFriday = (year: number) => addDays(`${year}-11-01`, ((4 - weekday(`${year}-11-01`) + 7) % 7) + 22);
 
 /** Western Easter Sunday (Gregorian computus). */
-function easterSunday(y: number): string {
-  const a = y % 19, b = Math.floor(y / 100), c = y % 100;
+function easterSunday(year: number): string {
+  const a = year % 19, b = Math.floor(year / 100), c = year % 100;
   const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
   const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
   const n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
-  return `${y}-${String(Math.floor(n / 31)).padStart(2, "0")}-${String((n % 31) + 1).padStart(2, "0")}`;
+  return `${year}-${String(Math.floor(n / 31)).padStart(2, "0")}-${String((n % 31) + 1).padStart(2, "0")}`;
 }
 
-export type OfferTheme =
-  | "christmas" | "black-friday" | "cyber" | "singles" | "new-year" | "gift" | "year-end" | "spring" | "love" | "summer"
-  | "business" | "anniversary" | "flash" | "lifetime" | "productivity" | "halloween";
+export type OfferTheme = "christmas" | "boxing-day" | "year-end" | "new-year" | "love" | "easter"
+  | "productivity" | "halloween" | "singles" | "black-friday" | "cyber" | "spring" | "summer" | "business" | "startup" | "anniversary" | "founders" | "flash" | "lifetime" | "secret";
+
+export type OfferSlug = "christmas_offer" | "boxing_day_offer" | "year_end_clearance" | "new_year_offer" | "valentines_day_offer" | "easter_offer"
+  | "world_productivity_day_offer" | "halloween_offer" | "singles_day_offer" | "black_friday_offer" | "cyber_monday_offer" | "spring_sale" | "summer_sale" | "back_to_business_offer" | "startups_and_small_business_offer" | "anniversary_offer" | "founders_day_offer" | "flash_sale" | "lifetime_deal" | "secret_deal";
 
 export type Offer = {
-  slug: string;
+  slug: OfferSlug;
+  /** Short name for the footer, breadcrumb, search and site map */
+  name: string;
   title: string;
   description: string;
   discount?: string;
-  dates?: (year: number) => OfferDates;
+  /** null: not scheduled, so never live, upcoming or listed */
+  dates: ((year: number) => OfferDates) | null;
   ctaLabel: string;
   href: string;
   theme: OfferTheme;
   badge: string;
-  /** Open the popup by itself (once per browser session) while this offer is live. */
+  /** Open the popup by itself (once per page load) while this offer is live. */
   autoOpen: boolean;
 };
 
-const offer = (slug: string, badge: string, title: string, theme: OfferTheme, description: string, extra: Partial<Offer> = {}): Offer => ({
-  slug, badge, title, theme, description, ctaLabel: "See the offer", href: `/deals/${slug}`, autoOpen: true, ...extra,
+const offer = (slug: OfferSlug, name: string, title: string, theme: OfferTheme, description: string, dates: Offer["dates"], extra: Partial<Offer> = {}): Offer => ({
+  slug, name, badge: name, title, theme, description, dates, ctaLabel: "See the offer", href: `${DEALS_PATH}/${slug}`, autoOpen: true, ...extra,
 });
 
 export const OFFERS: Offer[] = [
-  offer("christmas", "Christmas", "Christmas IQ Test Gift Offer", "christmas", "Gift a test from a 3-pack this Christmas; credits never expire.", { dates: yearly("12-01", "12-25"), badge: "Holiday Season", ctaLabel: "View Christmas Offer" }),
-  offer("new-year", "New Year", "New Year Self-Benchmark Offer", "new-year", "Start the year with a baseline and compare a later attempt.", { dates: yearly("12-31", "01-01") }),
-  offer("boxing-day", "Boxing Day", "Boxing Day IQ Test Offer", "gift", "Pick up test credits after Christmas and use them whenever you like.", { dates: yearly("12-26") }),
-  offer("year-end-clearance", "Year-End", "Year-End Offer on IQ Test Credits", "year-end", "Stock up before the year closes; credits never expire.", { dates: yearly("12-27", "12-30") }),
-  offer("black-friday", "Black Friday", "Black Friday IQ Test Offer", "black-friday", "Buy test credits once and use them over the following months.", { dates: (y) => ({ start: blackFriday(y), end: blackFriday(y) }) }),
-  offer("cyber-monday", "Cyber Monday", "Cyber Monday IQ Test Offer", "cyber", "A fully online, picture-based test you can buy and sit from anywhere.", { dates: (y) => ({ start: addDays(blackFriday(y), 3), end: addDays(blackFriday(y), 3) }) }),
-  offer("11-11-singles-day", "11.11", "11.11 Singles' Day IQ Test Offer", "singles", "A language-independent test for a day celebrated across Asia.", { dates: yearly("11-11") }),
-  offer("halloween", "Halloween", "Halloween IQ Test Offer", "halloween", "No tricks: a fair, picture-based test with transparent scoring.", { dates: yearly("10-31") }),
-  offer("valentines-day", "Valentine's Day", "Valentine's Day IQ Test for Two", "love", "A different kind of date night: take a test each and compare kindly.", { dates: yearly("02-14") }),
-  offer("easter", "Easter", "Easter IQ Test Offer", "spring", "A quiet holiday break is a good time for a focused 20-minute test.", { dates: (y) => ({ start: addDays(easterSunday(y), -2), end: addDays(easterSunday(y), 1) }) }),
-  offer("spring-sale", "Spring Sale", "Spring Sale on IQ Test Credits", "spring", "Refresh your benchmark this spring with a single test or a 3-pack."),
-  offer("summer-sale", "Summer Sale", "Summer Sale on IQ Test Credits", "summer", "Use the slower months to take, or retake, the assessment."),
-  offer("back-to-business", "Back to Business", "Back-to-Business Team Screening Offer", "business", "Top up a shared credit pool for the next round of hiring."),
-  offer("startups-and-small-business", "Startups", "Startup and Small Business Credits Offer", "business", "Consistent, picture-based screening for small teams."),
-  offer("world-productivity-day", "Productivity Day", "World Productivity Day Offer", "productivity", "Look at the reasoning skills behind everyday knowledge work.", { dates: yearly("06-20") }),
-  offer("anniversary", "Anniversary", "MyIQChecker Anniversary Offer", "anniversary", "Our birthday campaign page for test credits."),
-  offer("founders-day", "Founders' Day", "Founders' Day Offer", "anniversary", "The Founders' Day campaign page for test credits."),
-  offer("flash-sale", "Flash Sale", "Flash Sale on IQ Test Credits", "flash", "Short campaigns announced on their own page."),
-  offer("lifetime-deal", "Lifetime", "The MyIQChecker Lifetime Deal, Explained", "lifetime", "What lifetime value means here: your reports stay and credits never expire.", { autoOpen: false }),
+  offer("christmas_offer", "Christmas", "Christmas IQ Test Gift Offer", "christmas", "Gift a test from a 3-pack this Christmas; credits never expire.", yearly("12-01", "12-25"), { badge: "Holiday Season", ctaLabel: "View Christmas Offer" }),
+  offer("boxing_day_offer", "Boxing Day", "Boxing Day IQ Test Offer", "boxing-day", "Pick up test credits after Christmas and use them whenever you like.", yearly("12-26")),
+  offer("year_end_clearance", "Year-End Clearance", "Year-End Offer on IQ Test Credits", "year-end", "Stock up before the year closes; credits never expire.", yearly("12-27", "12-30"), { badge: "Year-End" }),
+  offer("new_year_offer", "New Year", "New Year Self-Benchmark Offer", "new-year", "Start the year with a baseline and compare a later attempt.", yearly("12-31", "01-01")),
+  offer("valentines_day_offer", "Valentine's Day", "Valentine's Day IQ Test for Two", "love", "A different kind of date night: take a test each and compare kindly.", yearly("02-14")),
+  offer("easter_offer", "Easter", "Easter IQ Test Offer", "easter", "A quiet holiday break is a good time for a focused 20-minute test.", (year) => ({ start: addDays(easterSunday(year), -2), end: addDays(easterSunday(year), 1) })),
+  offer("world_productivity_day_offer", "World Productivity Day", "World Productivity Day Offer", "productivity", "Look at the reasoning skills behind everyday knowledge work.", yearly("06-20"), { badge: "Productivity Day" }),
+  offer("halloween_offer", "Halloween", "Halloween IQ Test Offer", "halloween", "No tricks: a fair, picture-based test with transparent scoring.", yearly("10-31")),
+  offer("singles_day_offer", "11.11 Singles' Day", "11.11 Singles' Day IQ Test Offer", "singles", "A language-independent test for a day celebrated across Asia.", yearly("11-11"), { badge: "11.11" }),
+  offer("black_friday_offer", "Black Friday", "Black Friday IQ Test Offer", "black-friday", "Buy test credits once and use them over the following months.", (year) => ({ start: blackFriday(year), end: blackFriday(year) })),
+  offer("cyber_monday_offer", "Cyber Monday", "Cyber Monday IQ Test Offer", "cyber", "A fully online, picture-based test you can buy and sit from anywhere.", (year) => ({ start: addDays(blackFriday(year), 3), end: addDays(blackFriday(year), 3) })),
+  offer("spring_sale", "Spring Sale", "Spring Sale on IQ Test Credits", "spring", "Refresh your benchmark this spring with a single test or a 3-pack.", null),
+  offer("summer_sale", "Summer Sale", "Summer Sale on IQ Test Credits", "summer", "Use the slower months to take, or retake, the assessment.", null),
+  offer("back_to_business_offer", "Back to Business", "Back-to-Business Team Screening Offer", "business", "Top up a shared credit pool for the next round of hiring.", null),
+  offer("startups_and_small_business_offer", "Startups & Small Business", "Startup and Small Business Credits Offer", "startup", "Consistent, picture-based screening for small teams.", null, { badge: "Startups" }),
+  offer("anniversary_offer", "Anniversary", "MyIQChecker Anniversary Offer", "anniversary", "Our birthday campaign page for test credits.", null),
+  offer("founders_day_offer", "Founders' Day", "Founders' Day Offer", "founders", "The Founders' Day campaign page for test credits.", null),
+  offer("flash_sale", "Flash Sale", "Flash Sale on IQ Test Credits", "flash", "Short campaigns announced on their own page.", null),
+  offer("lifetime_deal", "Lifetime Deal", "The MyIQChecker Lifetime Deal, Explained", "lifetime", "What lifetime value means here: your reports stay and credits never expire.", null, { badge: "Lifetime" }),
+  offer("secret_deal", "Secret Deal", "Secret Deal", "secret", "For invited users only; the terms come with your invitation.", null),
 ];
+
+/** Pages of campaigns without dates: reachable by their address, left out of every list, the search and the sitemap. */
+export const UNLISTED_PATHS = new Set(OFFERS.filter((o) => !o.dates).map((o) => o.href));
+
+export const offerBySlug = (slug: string) => OFFERS.find((o) => o.slug === slug);

@@ -2,6 +2,7 @@ import { toUrl } from "@/lib/urls";
 import Link from "@/components/link";
 import type { Metadata } from "next";
 import { Button, Container, CtaBand, FaqList, PageHero } from "@/components/ui";
+import { DEALS_PATH } from "@/lib/nav";
 import { SITE } from "@/lib/site";
 import { Price, CurrencyControl, CustomQuote } from "@/components/price";
 import { OffersButton, SeasonalDeals } from "@/components/offers/seasonal-deals";
@@ -105,9 +106,9 @@ export default function Page() {
             <h2 id="deals-h" className="mt-2 text-3xl font-bold sm:text-4xl">Seasonal Deals And Offers</h2>
             <p className="mt-3 text-ink-2">Each campaign publishes its own dates and terms; outside a campaign the regular prices apply.</p>
           </div>
-          <SeasonalDeals />
+          <SeasonalDeals upcoming={3} />
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Button href="/deals">All deals &amp; offers</Button>
+            <Button href={DEALS_PATH}>See All Offers</Button>
           </div>
         </section>
 

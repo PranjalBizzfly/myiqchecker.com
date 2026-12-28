@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { DEMO } from "./src/content/demo";
 import { dateIn } from "./src/lib/time";
+import { DEALS_PATH } from "./src/lib/nav";
 import { URL_MAP, URL_PREFIXES, URL_SECTIONS } from "./src/lib/urls";
 
 // Menu pages first, then the other children of each section
@@ -34,7 +35,31 @@ const RENAMED: [string, string][] = [
   ["/legal/privacy", "/legal/privacy-summary"],
   ["/legal/cookies", "/legal/cookie-notice"],
   ["/legal/dpa", "/legal/data-processing-agreement"],
-  ["/deals/startup-small-business", "/deals/startups-and-small-business"],
+  // Deals & Offers moved under Pricing: both old forms of each address.
+  ...["/deals", "/resources/deals"].flatMap((old): [string, string][] => [
+    [old, DEALS_PATH],
+    [`${old}/christmas`, `${DEALS_PATH}/christmas_offer`],
+    [`${old}/boxing-day`, `${DEALS_PATH}/boxing_day_offer`],
+    [`${old}/year-end-clearance`, `${DEALS_PATH}/year_end_clearance`],
+    [`${old}/new-year`, `${DEALS_PATH}/new_year_offer`],
+    [`${old}/valentines-day`, `${DEALS_PATH}/valentines_day_offer`],
+    [`${old}/easter`, `${DEALS_PATH}/easter_offer`],
+    [`${old}/world-productivity-day`, `${DEALS_PATH}/world_productivity_day_offer`],
+    [`${old}/halloween`, `${DEALS_PATH}/halloween_offer`],
+    [`${old}/11-11-singles-day`, `${DEALS_PATH}/singles_day_offer`],
+    [`${old}/black-friday`, `${DEALS_PATH}/black_friday_offer`],
+    [`${old}/cyber-monday`, `${DEALS_PATH}/cyber_monday_offer`],
+    [`${old}/spring-sale`, `${DEALS_PATH}/spring_sale`],
+    [`${old}/summer-sale`, `${DEALS_PATH}/summer_sale`],
+    [`${old}/back-to-business`, `${DEALS_PATH}/back_to_business_offer`],
+    [`${old}/startups-and-small-business`, `${DEALS_PATH}/startups_and_small_business_offer`],
+    [`${old}/anniversary`, `${DEALS_PATH}/anniversary_offer`],
+    [`${old}/founders-day`, `${DEALS_PATH}/founders_day_offer`],
+    [`${old}/flash-sale`, `${DEALS_PATH}/flash_sale`],
+    [`${old}/lifetime-deal`, `${DEALS_PATH}/lifetime_deal`],
+    [`${old}/secret-deal`, `${DEALS_PATH}/secret_deal`],
+  ]),
+  [`${DEALS_PATH}/year_end_offer`, `${DEALS_PATH}/year_end_clearance`],
 ];
 
 // The build day in business time (IST), shared by the build workers; src/lib/today.ts uses it for the first render

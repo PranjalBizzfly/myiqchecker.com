@@ -2,6 +2,7 @@
 
 import { toPath } from "@/lib/urls";
 import Link from "@/components/link";
+import { DEALS_PATH } from "@/lib/nav";
 import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
@@ -117,6 +118,8 @@ export function Header() {
   const activeLabel =
     plainLabel
       ? plainLabel
+      : pathname === DEALS_PATH || pathname.startsWith(DEALS_PATH + "/")
+      ? "Pricing"
       : (NAV.find((item) => !item.columns && base(item.href) === pathname) ?? NAV.find((item) => isActive(item, pathname)))?.label;
   const openItem = NAV.find((i) => i.label === openGroup && i.columns);
   const mdh = useMdHeader();
@@ -125,7 +128,7 @@ export function Header() {
     <header className="sticky top-0 z-40">
       <MdTopbar />
       <div ref={setRoot} className="relative border-b border-line bg-bg/90 backdrop-blur-xl backdrop-saturate-150" onMouseEnter={keep} onMouseLeave={closeSoon}>
-        <div className="mx-auto flex h-[4.5rem] max-w-[107rem] items-center justify-between gap-6 px-4 min-[1400px]:px-5">
+        <div className="mx-auto flex h-[4.5rem] max-w-[107rem] items-center justify-between gap-6 px-4 max-[429px]:gap-2 max-[389px]:px-3 min-[1400px]:px-5">
           <Link href="/" aria-label="MyIQChecker home" className="shrink-0">
             <Logo />
           </Link>
@@ -175,7 +178,7 @@ export function Header() {
             })}
           </nav>}
 
-          <div className="flex shrink-0 items-center gap-3 min-[1400px]:gap-6" onMouseEnter={closeSoon}>
+          <div className="flex shrink-0 items-center gap-3 max-[429px]:gap-1 min-[1400px]:gap-6" onMouseEnter={closeSoon}>
             <Link
               href="/contact"
               aria-current={activeLabel === "Contact Us" ? "page" : undefined}

@@ -1,10 +1,19 @@
 "use client";
 
+import { useLayoutEffect } from "react";
 import { Moon, Sun } from "lucide-react";
 import { setMdMode } from "@/lib/md";
 
-/** Flips between light and dark, remembers the choice, and otherwise follows the system setting. */
+/** Flips between light and dark and remembers the choice. */
 export function ThemeToggle() {
+  // If React has to rebuild the document after a hydration error, <html> loses the theme the head script set
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (root.dataset.theme) return;
+    let dark = false;
+    try { dark = localStorage.getItem("theme") === "dark"; } catch { /* storage blocked: light, the default */ }
+    root.dataset.theme = dark ? "dark" : "light";
+  }, []);
   function toggle() {
     const root = document.documentElement;
     const current =
@@ -36,9 +45,9 @@ export function ThemeToggle() {
 
 /**
  * Runs before first paint: marks JS as available (enables scroll reveals) and applies the stored
- * theme. Midnight (dark) is the default identity; visitors can switch to light with the toggle.
+ * theme. Light is the default; visitors can switch to dark with the toggle.
  */
-export const THEME_INIT_SCRIPT = `document.documentElement.classList.add("js");try{if(location.pathname==="/"&&!sessionStorage.getItem("myiq-intro-seen"))document.documentElement.classList.add("intro-pending")}catch(e){}try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}`;
+export const THEME_INIT_SCRIPT = `document.documentElement.classList.add("js");try{if(location.pathname==="/"&&!sessionStorage.getItem("myiq-intro-seen"))document.documentElement.classList.add("intro-pending")}catch(e){}try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}`;
 
 /** Runs after THEME_INIT_SCRIPT: tells Master Dashboard's Help which theme the page starts in. */
 export const MD_MODE_INIT_SCRIPT = `window.__mdMode=document.documentElement.dataset.theme==="light"?"light":"dark";`;

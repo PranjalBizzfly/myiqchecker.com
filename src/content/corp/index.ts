@@ -1,4 +1,6 @@
 import type { SectionKey } from "../sections";
+import { DEALS_PATH } from "../../lib/nav";
+import { UNLISTED_PATHS } from "../offers";
 import type { CorpPage } from "./types";
 import { pages as aboutOfferings } from "./about-offerings";
 import { pages as customersResources } from "./customers-resources";
@@ -59,7 +61,7 @@ const GROUP_DEFS: GroupDef[] = [
   { key: "eco-business", label: "Business Ecosystem", href: "/ecosystem", styleAs: "organizations", match: (p) => first(p) === "ecosystem" && ECO_BUSINESS.includes(p.split("/")[2]) },
   { key: "eco-tech", label: "Technology Ecosystem", href: "/ecosystem", styleAs: "api-integrations", match: (p) => first(p) === "ecosystem" && ECO_TECH.includes(p.split("/")[2]) },
   { key: "eco-corporate", label: "Corporate Ecosystem", href: "/ecosystem", styleAs: "platform", match: (p) => first(p) === "ecosystem" },
-  { key: "deals", label: "Deals & Offers", href: "/deals", styleAs: "individuals", match: (p) => first(p) === "deals" },
+  { key: "deals", label: "Deals & Offers", href: DEALS_PATH, styleAs: "individuals", match: (p) => p.startsWith(DEALS_PATH + "/") },
 ];
 
 export const CORP_PAGES: CorpPage[] = [
@@ -82,7 +84,8 @@ export const CORP_GROUPS = GROUP_DEFS.map((g) => ({
   key: g.key,
   label: g.label,
   href: g.href,
-  pages: CORP_PAGES.filter((p) => corpGroupOf(p.path).key === g.key),
+  // Campaigns without dates have a page but are not listed
+  pages: CORP_PAGES.filter((p) => corpGroupOf(p.path).key === g.key && !UNLISTED_PATHS.has(p.path)),
 }));
 
 export const CORP_BY_PATH = new Map(CORP_PAGES.map((p) => [p.path, p]));
@@ -95,12 +98,5 @@ export const CORP_HUBS = {
     intro:
       "Every area of the MyIQChecker platform in one place: accounts and billing, partner and vendor programmes, developer resources, and the corporate sites behind the product.",
     groups: ["eco-customer", "eco-business", "eco-tech", "eco-corporate"] as CorpGroupKey[],
-  },
-  deals: {
-    title: "Deals and seasonal offers",
-    label: "Deals",
-    intro:
-      "Seasonal campaigns for individuals, teams and small businesses. When a campaign is running, its exact offer and conditions are shown at checkout; otherwise regular pricing applies.",
-    groups: ["deals"] as CorpGroupKey[],
   },
 } as const;

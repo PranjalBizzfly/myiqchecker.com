@@ -12,7 +12,7 @@ import { FooterBottom } from "@/components/footer-bottom";
 
 type L = { label: string; href: string };
 const COLS: { title: string; links: L[] }[] = [
-  { title: "Product", links: [{ label: "Features", href: "#mq-showcase" }, { label: "How It Works", href: "#mq-engine" }, { label: "Pricing", href: "#mq-pricing" }, { label: "Deals & Offers", href: "/deals" }, { label: "Free Sample Test", href: "/free-sample-test" }] },
+  { title: "Product", links: [{ label: "Features", href: "#mq-showcase" }, { label: "How It Works", href: "#mq-engine" }, { label: "Pricing", href: "#mq-pricing" }, { label: "Deals & Offers", href: "/pricing/deals_and_offers" }, { label: "Free Sample Test", href: "/free-sample-test" }] },
   { title: "Company", links: [{ label: "About Us", href: "/about" }, { label: "Contact Us", href: "/contact" }, { label: "Awards & Recognition", href: "/recognition" }] },
   { title: "Resources", links: [{ label: "FAQ", href: "#mq-faq" }, { label: "Help Centre", href: "/help" }, { label: "Sample Report", href: "/sample-report" }, { label: "The Science", href: "/science" }] },
   { title: "Legal", links: [{ label: "Privacy Policy", href: "/privacy-policy" }, { label: "Terms & Conditions", href: "/terms-of-service" }, { label: "Refund Policy", href: "/refund-policy" }, { label: "Fair Price Guarantee", href: "/pricing/fair-price-guarantee" }] },

@@ -7,8 +7,9 @@ import { OFFERS, type Offer } from "@/content/offers";
 
 export type DatedOffer = Offer & { start: string; end: string };
 export type DealStatus = "live" | "upcoming";
+export type Deal = { offer: DatedOffer; status: DealStatus };
 
-/** The offer with the dates of its current or next run; null when it has no dates. A finished run is never returned. */
+/** The offer with the dates of its current or next run; null without dates. A finished run is never returned. */
 export function nextRun(offer: Offer, today: string): DatedOffer | null {
   if (!offer.dates) return null;
   const year = Number(today.slice(0, 4));
@@ -20,12 +21,18 @@ export function nextRun(offer: Offer, today: string): DatedOffer | null {
   return null;
 }
 
-/** Live campaigns first (ending soonest first), then the next `upcoming` ones by start date. */
-export function currentDeals(today: string, upcoming = 3, offers: Offer[] = OFFERS): { offer: DatedOffer; status: DealStatus }[] {
+/** Live campaigns first (ending soonest first), then the next `upcoming` ones by start date. Each offer appears once. */
+export function currentDeals(today: string, upcoming = 3, offers: Offer[] = OFFERS): Deal[] {
   const runs = offers.map((o) => nextRun(o, today)).filter((o): o is DatedOffer => o !== null);
   const live = runs.filter((o) => o.start <= today).sort((a, b) => a.end.localeCompare(b.end));
   const next = runs.filter((o) => o.start > today).sort((a, b) => a.start.localeCompare(b.start)).slice(0, upcoming);
   return [...live.map((offer) => ({ offer, status: "live" as const })), ...next.map((offer) => ({ offer, status: "upcoming" as const }))];
+}
+
+/** The footer's rows: at most two live deals, then the next three. */
+export function footerDeals(today: string, offers: Offer[] = OFFERS): Deal[] {
+  const rows = currentDeals(today, 3, offers);
+  return [...rows.filter((d) => d.status === "live").slice(0, 2), ...rows.filter((d) => d.status === "upcoming")];
 }
 
 export const liveOn = (today: string, offers: Offer[] = OFFERS): DatedOffer[] => currentDeals(today, 0, offers).map((d) => d.offer);

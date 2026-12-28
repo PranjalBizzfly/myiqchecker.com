@@ -1,15 +1,15 @@
 // Public addresses follow the header menu: /menu/group/page, e.g. /individuals/for-individuals/free-sample-test.
 // Route files keep their own paths; next.config.ts rewrites the public address to them.
 // Imported by next.config.ts, so only relative imports here.
-import { NAV } from "./nav";
+import { DEALS_PATH, NAV } from "./nav";
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const build = () => {
   const map = new Map<string, string>();
   const add = (path: string, parts: string[]) => {
-    // Pricing and Contact are top-level pages; a repeated name is written once
-    if (map.has(path) || path === "/pricing" || path === "/contact") return;
+    // Pricing (with its Deals & Offers page) and Contact keep their own addresses; a repeated name is written once
+    if (map.has(path) || path === "/pricing" || path === DEALS_PATH || path === "/contact") return;
     map.set(path, "/" + parts.filter((p, i) => p !== parts[i - 1]).join("/"));
   };
   for (const item of NAV) {
@@ -29,7 +29,7 @@ export const URL_MAP = build();
 export const URL_SECTIONS = [...URL_MAP].filter(([path, url]) => path.split("/").length === 2 && path !== url);
 
 // Pages the header menu does not list (the footer groups and a few others) sit under the closest menu
-const RESOURCES = "affiliates ama blog careers case-studies csr customers deals ecosystem esg events feedback governance industries insights investors media news partners products reports services solutions speak-up success-stories support sustainability testimonials trust vendors webinars whitepapers".split(" ");
+const RESOURCES = "affiliates ama blog careers case-studies csr customers ecosystem esg events feedback governance industries insights investors media news partners products reports services solutions speak-up success-stories support sustainability testimonials trust vendors webinars whitepapers".split(" ");
 const OTHERS: [string, string][] = [
   ...RESOURCES.map((s): [string, string] => [`/${s}`, `/resources/${s}`]),
   ["/integrations", "/organizations/integrations"],

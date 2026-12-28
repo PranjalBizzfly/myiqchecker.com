@@ -15,6 +15,7 @@ import { pages as help } from "./pages/help";
 import { pages as legal } from "./pages/legal";
 import { CORP_BY_PATH, CORP_HUBS, CORP_PAGES, corpGroupOf } from "./corp";
 import { nameFromSlug } from "../lib/page-name";
+import { DEALS_PATH } from "../lib/nav";
 
 export type Entry = ContentPage & {
   section: SectionKey;
@@ -129,6 +130,7 @@ export const STATIC_ROUTES: { path: string; title: string }[] = [
   { path: "/our-other-products", title: "Our Other Products" },
   { path: "/recognition", title: "Awards & Recognition" },
   { path: "/pricing/fair-price-guarantee", title: "Fair Price Guarantee" },
+  { path: DEALS_PATH, title: "Deals & Offers" },
   { path: "/myiqchecker", title: "MyIQChecker Overview" },
   { path: "/integrations", title: "Integrations" },
 ];

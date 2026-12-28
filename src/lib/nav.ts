@@ -14,6 +14,9 @@ export type NavColumn = {
 
 export type NavItem = { label: string; href: string; columns?: NavColumn[] };
 
+/** The Deals & Offers page; each offer sits below it (/pricing/deals_and_offers/<offer_slug>). */
+export const DEALS_PATH = "/pricing/deals_and_offers";
+
 /** Header mega menus: each top item opens a panel of up to 4 columns. */
 export const NAV: NavItem[] = [
   {
@@ -273,5 +276,20 @@ export const NAV: NavItem[] = [
       },
     ],
   },
-  { label: "Pricing", href: "/pricing" },
+  {
+    label: "Pricing",
+    href: "/pricing",
+    columns: [
+      {
+        title: "Pricing",
+        href: "/pricing",
+        icon: "credit",
+        links: [
+          { label: "Pricing", href: "/pricing" },
+          { label: "Deals & Offers", href: DEALS_PATH },
+          { label: "Fair Price Guarantee", href: "/pricing/fair-price-guarantee" },
+        ],
+      },
+    ],
+  },
 ];

@@ -7,7 +7,10 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, CalendarDays, Gift, Snowflake, Sparkles, Tag, X } from "lucide-react";
 import { ScrollToggleButton } from "@/components/scroll-top";
 import { DEMO_PATH } from "@/content/demo";
-import { OPEN_OFFERS_EVENT, offerPeriod, useLiveOffers } from "@/lib/offers";
+import { OPEN_OFFERS_EVENT, useLiveOffers } from "@/lib/offers";
+import { offerPeriod, offerText } from "@/lib/offer-text";
+import { DEALS_PATH } from "@/lib/nav";
+import { t } from "@/content/deal-texts";
 import { THEME_ICON } from "./theme-icons";
 import "./floating.css";
 
@@ -69,7 +72,8 @@ export function FloatingActions() {
 
   // Opens by itself once per full page load, 600 ms after arrival, and waits while something else is on top.
   // This component lives in the root layout, so client-side navigation never re-runs it; the ref also stops a re-run.
-  const wantsAuto = offers.some((o) => o.autoOpen);
+  // Not on the Deals & Offers pages, which already show the same offers.
+  const wantsAuto = offers.some((o) => o.autoOpen) && !pathname.startsWith(DEALS_PATH);
   const autoOpened = useRef(false);
   useEffect(() => {
     if (!wantsAuto || autoOpened.current) return;
@@ -121,8 +125,8 @@ export function FloatingActions() {
         ref={button}
         type="button"
         className="fab fab-offers"
-        data-tip="Offers & Deals"
-        aria-label={`Offers and deals, ${count} active`}
+        data-tip={t("deals.offersAndDeals")}
+        aria-label={t("deals.fabLabel", { count })}
         aria-haspopup="dialog"
         aria-expanded={open && !closing}
         onClick={() => (open ? dismiss() : show())}
@@ -139,18 +143,19 @@ export function FloatingActions() {
             <header className="offers-head">
               <span className="offers-tile"><Tag className="size-5" aria-hidden /></span>
               <div className="min-w-0 flex-1">
-                <h2 id="offers-title" className="text-lg font-bold leading-tight">Offers &amp; Deals</h2>
-                <p className="text-sm text-ink-2">{count} active {count === 1 ? "campaign" : "campaigns"}</p>
+                <h2 id="offers-title" className="text-lg font-bold leading-tight">{t("deals.offersAndDeals")}</h2>
+                <p className="text-sm text-ink-2">{t("deals.activeCampaigns", { count })}</p>
               </div>
-              <button type="button" data-close aria-label="Close offers" onClick={dismiss} className="flex size-9 items-center justify-center rounded-full border border-line hover:border-brand">
+              <button type="button" data-close aria-label={t("deals.close")} onClick={dismiss} className="flex size-9 items-center justify-center rounded-full border border-line hover:border-brand">
                 <X className="size-5" aria-hidden />
               </button>
             </header>
 
             <div className="offers-body">
-              {count === 0 && <p className="rounded-2xl border border-line bg-surface p-5 text-sm text-ink-2">No campaign is running today. Regular pricing applies; see All Deals for the campaign pages.</p>}
+              {count === 0 && <p className="rounded-2xl border border-line bg-surface p-5 text-sm text-ink-2">{t("deals.noneRunning")}</p>}
               {offers.map((o) => {
                 const Icon = THEME_ICON[o.theme];
+                const text = offerText(o);
                 return (
                   <article key={o.slug} className="offer-card" data-theme-offer={o.theme}>
                     {o.theme === "christmas" ? (
@@ -161,13 +166,13 @@ export function FloatingActions() {
                     ) : (
                       <Icon className="offer-art" aria-hidden />
                     )}
-                    <p className="offer-badge"><Sparkles className="size-3.5" aria-hidden /> {o.badge}</p>
-                    <h3 className="offer-title">{o.title}</h3>
-                    <p className="offer-desc">{o.description}</p>
-                    {o.discount && <p className="mt-2 text-2xl font-bold">{o.discount}</p>}
-                    <p className="offer-dates"><CalendarDays className="size-3.5" aria-hidden /> Valid {offerPeriod(o).replace(" – ", " to ")}</p>
+                    <p className="offer-badge"><Sparkles className="size-3.5" aria-hidden /> {text.badge}</p>
+                    <h3 className="offer-title">{text.title}</h3>
+                    <p className="offer-desc">{text.description}</p>
+                    {text.discount && <p className="mt-2 text-2xl font-bold">{text.discount}</p>}
+                    <p className="offer-dates"><CalendarDays className="size-3.5" aria-hidden /> {t("deals.validTo", offerPeriod(o))}</p>
                     <Link href={o.href} onClick={leave} className="offer-cta">
-                      {o.ctaLabel} <ArrowRight className="size-4" aria-hidden />
+                      {text.cta} <ArrowRight className="size-4" aria-hidden />
                     </Link>
                   </article>
                 );
@@ -175,8 +180,8 @@ export function FloatingActions() {
             </div>
 
             <footer className="offers-foot">
-              <Link href="/deals" onClick={leave} className="offers-pill">All Deals <ArrowRight className="size-4" aria-hidden /></Link>
-              <Link href={DEMO_PATH} onClick={leave} className="offers-pill">Book A Demo</Link>
+              <Link href={DEALS_PATH} onClick={leave} className="offers-pill">{t("deals.allDeals")} <ArrowRight className="size-4" aria-hidden /></Link>
+              <Link href={DEMO_PATH} onClick={leave} className="offers-pill">{t("deals.bookDemo")}</Link>
             </footer>
           </div>
         </div>
