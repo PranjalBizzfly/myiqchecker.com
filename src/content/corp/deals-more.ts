@@ -553,7 +553,7 @@ export const MORE_DETAILS = {
     metaTitle: "Flash Sale IQ Test Credits | Short-Window Offers",
     metaDescription: "MyIQChecker flash sales are short-window offers on test credits. When one is live, its terms and end time are shown on the pricing page and at checkout.",
     eyebrow: "Seasonal offer · Flash sale",
-    intro: "Flash sales are short campaigns announced at short notice. When one is live, this page and the pricing page say so, and the exact terms and end time are shown at checkout before you pay.",
+    intro: "Flash sales are short campaigns that last only a day or two. When one is live, this page and the pricing page say so, and the exact terms and end time are shown at checkout before you pay.",
     keyPoints: [
       "Short-window offers announced here when running",
       "Terms and end time are shown on the pricing page and at checkout",
@@ -566,7 +566,7 @@ export const MORE_DETAILS = {
       {
         heading: "What a flash sale is",
         paragraphs: [
-          "A flash sale is a time-limited campaign that may run for a short period. Unlike seasonal campaigns tied to a calendar date, flash sales are not scheduled in advance on this page.",
+          "A flash sale is a time-limited campaign that runs for a very short period. Its start and end dates are shown at the top of this page.",
           "If no flash sale is live when you visit, regular pricing applies. We do not show countdown timers that are not tied to a real campaign.",
         ],
       },

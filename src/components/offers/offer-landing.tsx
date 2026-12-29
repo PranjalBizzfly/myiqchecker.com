@@ -11,7 +11,7 @@ import { useNowSeconds } from "@/lib/offers";
 import { SITE } from "@/lib/site";
 import { ApiView, LanguageView, Question, ReportSheet, type MockTexts, type QuestionKind } from "./offer-mock";
 import { OfferScene } from "./offer-scene";
-import { useDeals } from "./seasonal-deals";
+import { useDeal } from "./seasonal-deals";
 
 /** Where each layer of the stage rests, and where the scroll takes it: turn in degrees, x and y in px */
 const LAYERS = {
@@ -156,8 +156,7 @@ export function Statement({ children }: { children: ReactNode }) {
 export function StickyCta({ slug }: { slug: string }) {
   const [on, setOn] = useState(true);
   const now = useNowSeconds();
-  const { deals, known } = useDeals();
-  const deal = deals.find((d) => d.offer.slug === slug);
+  const { deal, known } = useDeal(slug);
   const offer = offerBySlug(slug); // campaigns without dates have a page but no clock
 
   // In reach from the first screen on; it only steps aside for the footer

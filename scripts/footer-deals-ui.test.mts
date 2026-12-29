@@ -20,7 +20,8 @@ const CASES: [at: string, year: string, live: string | null][] = [
   ["2026-12-28T06:00:00Z", "2026", "year_end_clearance"],
   ["2026-12-31T06:00:00Z", "2026", "new_year_offer"],
   ["2026-12-31T19:00:00Z", "2027", "new_year_offer"], // already 1 January in India
-  ["2027-01-15T06:00:00Z", "2027", null],
+  ["2027-01-10T06:00:00Z", "2027", null],
+  ["2027-01-20T06:00:00Z", "2027", "startups_and_small_business_offer"],
 ];
 const VIEWS = [["light", 1440, 900, "America/Los_Angeles"], ["dark", 1440, 900, "Asia/Kolkata"], ["light", 390, 844, "Asia/Kolkata"], ["dark", 390, 844, "America/Los_Angeles"]] as const;
 

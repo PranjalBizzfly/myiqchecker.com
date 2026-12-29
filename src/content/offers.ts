@@ -49,12 +49,14 @@ export type Offer = {
   href: string;
   theme: OfferTheme;
   badge: string;
+  /** false: the page has its dates and countdown, but no list shows it (offers for invited users) */
+  listed: boolean;
   /** Open the popup by itself (once per page load) while this offer is live. */
   autoOpen: boolean;
 };
 
 const offer = (slug: OfferSlug, name: string, title: string, theme: OfferTheme, description: string, dates: Offer["dates"], extra: Partial<Offer> = {}): Offer => ({
-  slug, name, badge: name, title, theme, description, dates, ctaLabel: "See the offer", href: `${DEALS_PATH}/${slug}`, autoOpen: true, ...extra,
+  slug, name, badge: name, title, theme, description, dates, ctaLabel: "See the offer", href: `${DEALS_PATH}/${slug}`, autoOpen: true, listed: true, ...extra,
 });
 
 export const OFFERS: Offer[] = [
@@ -69,18 +71,18 @@ export const OFFERS: Offer[] = [
   offer("singles_day_offer", "11.11 Singles' Day", "11.11 Singles' Day IQ Test Offer", "singles", "A language-independent test for a day celebrated across Asia.", yearly("11-11"), { badge: "11.11" }),
   offer("black_friday_offer", "Black Friday", "Black Friday IQ Test Offer", "black-friday", "Buy test credits once and use them over the following months.", (year) => ({ start: blackFriday(year), end: blackFriday(year) })),
   offer("cyber_monday_offer", "Cyber Monday", "Cyber Monday IQ Test Offer", "cyber", "A fully online, picture-based test you can buy and sit from anywhere.", (year) => ({ start: addDays(blackFriday(year), 3), end: addDays(blackFriday(year), 3) })),
-  offer("spring_sale", "Spring Sale", "Spring Sale on IQ Test Credits", "spring", "Refresh your benchmark this spring with a single test or a 3-pack.", null),
-  offer("summer_sale", "Summer Sale", "Summer Sale on IQ Test Credits", "summer", "Use the slower months to take, or retake, the assessment.", null),
-  offer("back_to_business_offer", "Back to Business", "Back-to-Business Team Screening Offer", "business", "Top up a shared credit pool for the next round of hiring.", null),
-  offer("startups_and_small_business_offer", "Startups & Small Business", "Startup and Small Business Credits Offer", "startup", "Consistent, picture-based screening for small teams.", null, { badge: "Startups" }),
-  offer("anniversary_offer", "Anniversary", "MyIQChecker Anniversary Offer", "anniversary", "Our birthday campaign page for test credits.", null),
-  offer("founders_day_offer", "Founders' Day", "Founders' Day Offer", "founders", "The Founders' Day campaign page for test credits.", null),
-  offer("flash_sale", "Flash Sale", "Flash Sale on IQ Test Credits", "flash", "Short campaigns announced on their own page.", null),
-  offer("lifetime_deal", "Lifetime Deal", "The MyIQChecker Lifetime Deal, Explained", "lifetime", "What lifetime value means here: your reports stay and credits never expire.", null, { badge: "Lifetime" }),
-  offer("secret_deal", "Secret Deal", "Secret Deal", "secret", "For invited users only; the terms come with your invitation.", null),
+  offer("spring_sale", "Spring Sale", "Spring Sale on IQ Test Credits", "spring", "Refresh your benchmark this spring with a single test or a 3-pack.", yearly("03-01", "03-14")),
+  offer("summer_sale", "Summer Sale", "Summer Sale on IQ Test Credits", "summer", "Use the slower months to take, or retake, the assessment.", yearly("07-01", "07-15")),
+  offer("back_to_business_offer", "Back to Business", "Back-to-Business Team Screening Offer", "business", "Top up a shared credit pool for the next round of hiring.", yearly("09-01", "09-15")),
+  offer("startups_and_small_business_offer", "Startups & Small Business", "Startup and Small Business Credits Offer", "startup", "Consistent, picture-based screening for small teams.", yearly("01-15", "01-31"), { badge: "Startups" }),
+  offer("anniversary_offer", "Anniversary", "MyIQChecker Anniversary Offer", "anniversary", "Our birthday campaign page for test credits.", yearly("10-10", "10-16")),
+  offer("founders_day_offer", "Founders' Day", "Founders' Day Offer", "founders", "The Founders' Day campaign page for test credits.", yearly("05-10", "05-12")),
+  offer("flash_sale", "Flash Sale", "Flash Sale on IQ Test Credits", "flash", "Short campaigns announced on their own page.", yearly("08-08", "08-09")),
+  offer("lifetime_deal", "Lifetime Deal", "The MyIQChecker Lifetime Deal, Explained", "lifetime", "What lifetime value means here: your reports stay and credits never expire.", yearly("02-20", "02-28"), { badge: "Lifetime" }),
+  offer("secret_deal", "Secret Deal", "Secret Deal", "secret", "For invited users only; the terms come with your invitation.", yearly("06-05", "06-07"), { listed: false, autoOpen: false }),
 ];
 
-/** Pages of campaigns without dates: reachable by their address, left out of every list, the search and the sitemap. */
-export const UNLISTED_PATHS = new Set(OFFERS.filter((o) => !o.dates).map((o) => o.href));
+/** Pages of invitation-only campaigns and of campaigns without dates: reachable by their address, left out of every list, the search and the sitemap. */
+export const UNLISTED_PATHS = new Set(OFFERS.filter((o) => !o.listed || !o.dates).map((o) => o.href));
 
 export const offerBySlug = (slug: string) => OFFERS.find((o) => o.slug === slug);

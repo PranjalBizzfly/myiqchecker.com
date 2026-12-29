@@ -4,6 +4,7 @@
  * `today` must be the date in the business time zone: see useToday() and businessToday() in ./today.
  */
 import { OFFERS, type Offer } from "@/content/offers";
+import { addDays } from "@/lib/time";
 
 export type DatedOffer = Offer & { start: string; end: string };
 export type DealStatus = "live" | "upcoming";
@@ -21,13 +22,20 @@ export function nextRun(offer: Offer, today: string): DatedOffer | null {
   return null;
 }
 
-/** Live campaigns first (ending soonest first), then the next `upcoming` ones by start date. Each offer appears once. */
+/** Live campaigns first (ending soonest first), then the next `upcoming` ones by start date. Each offer appears once; unlisted ones never. */
 export function currentDeals(today: string, upcoming = 3, offers: Offer[] = OFFERS): Deal[] {
-  const runs = offers.map((o) => nextRun(o, today)).filter((o): o is DatedOffer => o !== null);
+  const runs = offers.filter((o) => o.listed).map((o) => nextRun(o, today)).filter((o): o is DatedOffer => o !== null);
   const live = runs.filter((o) => o.start <= today).sort((a, b) => a.end.localeCompare(b.end));
   const next = runs.filter((o) => o.start > today).sort((a, b) => a.start.localeCompare(b.start)).slice(0, upcoming);
   return [...live.map((offer) => ({ offer, status: "live" as const })), ...next.map((offer) => ({ offer, status: "upcoming" as const }))];
 }
+
+/** How far ahead the Deals & Offers page looks: a campaign that has just ended does not come back at once with next year's dates. */
+export const UPCOMING_DAYS = 90;
+
+/** The Deals & Offers page: live campaigns, then those starting within UPCOMING_DAYS. */
+export const pageDeals = (today: string, offers: Offer[] = OFFERS): Deal[] =>
+  currentDeals(today, Infinity, offers).filter((d) => d.offer.start <= addDays(today, UPCOMING_DAYS));
 
 /** The footer's rows: at most two live deals, then the next three. */
 export function footerDeals(today: string, offers: Offer[] = OFFERS): Deal[] {

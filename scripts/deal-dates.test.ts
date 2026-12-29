@@ -6,28 +6,28 @@ import { createJiti } from "jiti";
 
 const root = resolve(import.meta.dirname, "..");
 const jiti = createJiti(import.meta.url, { alias: { "@/": join(root, "src") + "/" } });
-const { currentDeals, footerDeals, nextRun } = (await jiti.import(join(root, "src/lib/deal-dates.ts"))) as typeof import("../src/lib/deal-dates");
+const { currentDeals, footerDeals, nextRun, pageDeals } = (await jiti.import(join(root, "src/lib/deal-dates.ts"))) as typeof import("../src/lib/deal-dates");
 const { businessToday } = (await jiti.import(join(root, "src/lib/today.ts"))) as typeof import("../src/lib/today");
 const { OFFERS, UNLISTED_PATHS } = (await jiti.import(join(root, "src/content/offers.ts"))) as typeof import("../src/content/offers");
 const { KNOWN_PATHS } = (await jiti.import(join(root, "src/content/index.ts"))) as typeof import("../src/content");
 
-const DATED = OFFERS.filter((o) => o.dates).map((o) => o.slug).sort();
+const DATED = OFFERS.filter((o) => o.dates && o.listed).map((o) => o.slug).sort();
 
 const slugs = (day: string, status: string) => currentDeals(day).filter((d) => d.status === status).map((d) => d.offer.slug);
 
 const MATRIX: [day: string, live: string[], upcoming: string[]][] = [
   ["2026-11-27", ["black_friday_offer"], ["cyber_monday_offer", "christmas_offer", "boxing_day_offer"]],
-  ["2026-11-30", ["cyber_monday_offer"], ["christmas_offer", "boxing_day_offer", "year_end_clearance"]],
   ["2026-11-28", [], ["cyber_monday_offer", "christmas_offer", "boxing_day_offer"]],
+  ["2026-11-30", ["cyber_monday_offer"], ["christmas_offer", "boxing_day_offer", "year_end_clearance"]],
   ["2026-12-24", ["christmas_offer"], ["boxing_day_offer", "year_end_clearance", "new_year_offer"]],
-  ["2026-12-25", ["christmas_offer"], ["boxing_day_offer", "year_end_clearance", "new_year_offer"]],
-  ["2026-12-26", ["boxing_day_offer"], ["year_end_clearance", "new_year_offer", "valentines_day_offer"]],
-  ["2026-12-28", ["year_end_clearance"], ["new_year_offer", "valentines_day_offer", "easter_offer"]],
-  ["2026-12-30", ["year_end_clearance"], ["new_year_offer", "valentines_day_offer", "easter_offer"]],
-  ["2026-12-31", ["new_year_offer"], ["valentines_day_offer", "easter_offer", "world_productivity_day_offer"]],
-  ["2027-01-01", ["new_year_offer"], ["valentines_day_offer", "easter_offer", "world_productivity_day_offer"]],
-  ["2027-01-02", [], ["valentines_day_offer", "easter_offer", "world_productivity_day_offer"]],
-  ["2027-02-14", ["valentines_day_offer"], ["easter_offer", "world_productivity_day_offer", "halloween_offer"]],
+  ["2026-12-26", ["boxing_day_offer"], ["year_end_clearance", "new_year_offer", "startups_and_small_business_offer"]],
+  ["2026-12-30", ["year_end_clearance"], ["new_year_offer", "startups_and_small_business_offer", "valentines_day_offer"]],
+  ["2026-12-31", ["new_year_offer"], ["startups_and_small_business_offer", "valentines_day_offer", "lifetime_deal"]],
+  ["2027-01-01", ["new_year_offer"], ["startups_and_small_business_offer", "valentines_day_offer", "lifetime_deal"]],
+  ["2027-01-02", [], ["startups_and_small_business_offer", "valentines_day_offer", "lifetime_deal"]],
+  ["2027-02-14", ["valentines_day_offer"], ["lifetime_deal", "spring_sale", "easter_offer"]],
+  ["2027-06-06", [], ["world_productivity_day_offer", "summer_sale", "flash_sale"]], // Secret Deal runs, but no list shows it
+  ["2027-08-09", ["flash_sale"], ["back_to_business_offer", "anniversary_offer", "halloween_offer"]],
   ["2027-12-25", ["christmas_offer"], ["boxing_day_offer", "year_end_clearance", "new_year_offer"]],
 ];
 for (const [day, live, upcoming] of MATRIX)
@@ -70,13 +70,38 @@ test("the footer shows at most two live deals and three upcoming", () => {
   assert.deepEqual(footerDeals("2027-01-07", many).map((d) => d.offer.slug), ["b", "c", "d", "e", "f"]);
 });
 
-test("a campaign without dates has a page but is in no list", () => {
-  const undated = OFFERS.filter((o) => !o.dates);
+test("the Deals & Offers page lists live campaigns and those starting within 90 days", () => {
+  const slugs = (day: string) => pageDeals(day).map((d) => d.offer.slug);
+  assert.deepEqual(slugs("2026-12-29"), ["year_end_clearance", "new_year_offer", "startups_and_small_business_offer", "valentines_day_offer", "lifetime_deal", "spring_sale", "easter_offer"]);
+  assert.ok(!slugs("2027-09-01").includes("christmas_offer")); // 91 days before
+  assert.ok(slugs("2027-09-02").includes("christmas_offer")); // 90 days before
+  for (let t = Date.UTC(2026, 0, 1); t < Date.UTC(2036, 0, 1); t += 86400000) {
+    const day = new Date(t).toISOString().slice(0, 10);
+    assert.ok(pageDeals(day).some((d) => d.status === "upcoming"), `${day}: nothing upcoming`);
+  }
+});
+
+test("the invitation-only deal has dates but is in no list", () => {
   assert.equal(OFFERS.length, 20);
-  assert.deepEqual(undated.map((o) => o.href).sort(), [...UNLISTED_PATHS].sort());
-  assert.equal(undated.length, 9);
-  for (const o of undated) assert.equal(nextRun(o, "2026-12-28"), null, o.slug);
-  assert.deepEqual(currentDeals("2026-12-28", Infinity, undated), []);
+  assert.deepEqual([...UNLISTED_PATHS], ["/pricing/deals_and_offers/secret_deal"]);
+  assert.deepEqual(OFFERS.filter((o) => !o.dates), []);
+  assert.equal(nextRun(OFFERS.find((o) => o.slug === "secret_deal")!, "2026-12-29")!.start, "2027-06-05");
+});
+
+test("a campaign without dates is in no list", () => {
+  const undated = { ...OFFERS[0], dates: null };
+  assert.equal(nextRun(undated, "2026-12-29"), null);
+  assert.deepEqual(currentDeals("2026-12-29", Infinity, [undated]), []);
+});
+
+test("the campaigns with chosen dates never overlap another campaign, for ten years", () => {
+  // Cyber Monday can fall inside the Christmas offer (2030); every other campaign has its days to itself
+  const all = OFFERS.map((o) => ({ ...o, listed: true }));
+  for (let t = Date.UTC(2026, 0, 1); t < Date.UTC(2036, 0, 1); t += 86400000) {
+    const day = new Date(t).toISOString().slice(0, 10);
+    const live = currentDeals(day, 0, all).map((d) => d.offer.slug);
+    assert.ok(live.length <= 1 || live.join() === "cyber_monday_offer,christmas_offer", `${day}: ${live}`);
+  }
 });
 
 test("no offers gives an empty list", () => {

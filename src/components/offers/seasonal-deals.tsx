@@ -2,9 +2,10 @@
 
 import Link from "@/components/link";
 import { ArrowRight, CalendarDays, Gift } from "lucide-react";
+import { offerBySlug } from "@/content/offers";
 import { TiltCard } from "@/components/fx/tilt-card";
 import { ScrollReveal } from "@/components/fx/scroll-reveal";
-import { currentDeals, type Deal, type DatedOffer, type DealStatus } from "@/lib/deal-dates";
+import { currentDeals, nextRun, pageDeals, type Deal, type DatedOffer, type DealStatus } from "@/lib/deal-dates";
 import { offerEndsAt, offerPeriod, offerStartsAt, offerText } from "@/lib/offer-text";
 import { openOffers, useNowSeconds } from "@/lib/offers";
 import { useHydrated, useToday } from "@/lib/today";
@@ -17,6 +18,15 @@ import "./offers.css";
 export function useDeals(): { deals: Deal[]; known: boolean } {
   const today = useToday();
   return { deals: currentDeals(today, Infinity), known: useHydrated() };
+}
+
+/** One offer's own dates and status, for its page: also for an offer that no list shows. */
+export function useDeal(slug: string): { deal: Deal | null; known: boolean } {
+  const today = useToday();
+  const known = useHydrated();
+  const offer = offerBySlug(slug);
+  const run = offer ? nextRun(offer, today) : null;
+  return { deal: run && { offer: run, status: run.start <= today ? "live" : "upcoming" }, known };
 }
 
 export function OffersButton() {
@@ -55,8 +65,7 @@ function Countdown({ offer, status }: { offer: DatedOffer; status: DealStatus })
 
 /** The status pill, dates and countdown of one offer (its page's hero). */
 export function OfferStatus({ slug }: { slug: string }) {
-  const { deals, known } = useDeals();
-  const deal = deals.find((d) => d.offer.slug === slug);
+  const { deal, known } = useDeal(slug);
   if (!deal) return null;
   return (
     <div className="of-status" data-known={known}>
@@ -71,8 +80,7 @@ export function OfferStatus({ slug }: { slug: string }) {
 
 /** Only the countdown of one offer (its page's savings band). */
 export function OfferCountdown({ slug }: { slug: string }) {
-  const { deals, known } = useDeals();
-  const deal = deals.find((d) => d.offer.slug === slug);
+  const { deal, known } = useDeal(slug);
   return deal ? <div className="of-status w-full" data-known={known}><Countdown offer={deal.offer} status={deal.status} /></div> : null;
 }
 
@@ -111,7 +119,8 @@ function Grid({ deals, known, className = "of-grid" }: { deals: Deal[]; known: b
  * Static HTML lists the offers without a status, so an old copy of the page never calls a finished offer live.
  */
 export function SeasonalDeals({ upcoming = Infinity }: { upcoming?: number }) {
-  const { deals, known } = useDeals();
+  const deals = pageDeals(useToday());
+  const known = useHydrated();
   const live = deals.filter((d) => d.status === "live");
   const next = deals.filter((d) => d.status === "upcoming").slice(0, upcoming);
   if (!known) return <div className="of"><Grid deals={[...live, ...next]} known={false} /></div>;
@@ -139,7 +148,7 @@ export function SeasonalDeals({ upcoming = Infinity }: { upcoming?: number }) {
           </TiltCard>
         );
       })}
-      <h3 className="of-h3 mt-12">{t("deals.upcomingHeading")}</h3>
+      {next.length > 0 && <h3 className="of-h3 mt-12">{t("deals.upcomingHeading")}</h3>}
       <Grid deals={next} known />
     </div>
   );

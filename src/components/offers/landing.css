@@ -317,7 +317,7 @@
 :root[data-theme="dark"] .cn-bar { box-shadow: 0 1px 0 0 rgb(255 255 255 / .1) inset, 0 30px 60px -10px #000; }
 .cn-bar[data-on="true"] { transform: none; }
 .cn-bar-in { display: flex; align-items: center; justify-content: center; gap: .5rem 1.75rem; padding: .45rem; padding-inline-start: 1.75rem; }
-.cn-bar-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.cn-bar-name { min-width: 0; font-weight: 700; line-height: 1.25; text-wrap: balance; }
 .cn-bar-clock { white-space: nowrap; font-size: .85rem; color: var(--ink-2); }
 .cn-bar-clock b { margin-inline-start: .4rem; font-family: var(--font-mono), monospace; font-size: 1.05rem; font-variant-numeric: tabular-nums; color: var(--ink); }
 .cn-bar .cn-go { flex: none; white-space: nowrap; min-width: min(17rem, 34vw); padding: .95rem 2rem; box-shadow: none; }
