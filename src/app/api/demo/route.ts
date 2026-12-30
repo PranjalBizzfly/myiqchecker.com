@@ -1,12 +1,14 @@
 import { DEMO } from "@/content/demo";
-import { countryByIso } from "@/lib/countries";
-import { normalizeDemo, validateDemo } from "@/lib/demo-validation";
+import { normalizeBooking, phoneNumber, validateBooking, websiteUrl } from "@/lib/booking";
 import { sendLeadToSalesforge, type Context } from "@/lib/salesforge/sender";
-import { formatDay, formatTime, zonedToUtc } from "@/lib/time";
+import { formatTime, utcOffsetLabel } from "@/lib/time";
 
+/** Long enough for two tries of 8 seconds. */
 export const maxDuration = 60;
 
-/** Book a Demo: validates, then answers only after the CRM has (or has not) accepted the request. */
+const day = (at: number, zone: string) => new Intl.DateTimeFormat("en-GB", { timeZone: zone, weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(at);
+
+/** Book a Call: checks everything again, then answers only after Salesforge has (or has not) accepted the request. */
 export async function POST(req: Request) {
   let body: unknown;
   try {
@@ -14,17 +16,16 @@ export async function POST(req: Request) {
   } catch {
     return Response.json({ ok: false, errors: {} }, { status: 400 });
   }
-  if (!body || typeof body !== "object") return Response.json({ ok: false, errors: {} }, { status: 400 });
+  if (!body || typeof body !== "object" || Array.isArray(body)) return Response.json({ ok: false, errors: {} }, { status: 400 });
   const raw = body as Record<string, unknown>;
-  const input = normalizeDemo(raw);
-  const errors = validateDemo(input);
+  const input = normalizeBooking(raw);
+  const errors = validateBooking(input);
   if (Object.keys(errors).length) return Response.json({ ok: false, errors }, { status: 422 });
 
-  // Both times are worked out here from the business slot: the browser's own conversion is never trusted
-  const at = zonedToUtc(input.date, input.slot, DEMO.timeZone);
-  const business = `${formatDay(at, DEMO.timeZone)}, ${formatTime(at, DEMO.timeZone)} ${DEMO.timeZoneAbbr} (${input.date} ${input.slot} ${DEMO.timeZone})`;
-  const local = `${formatDay(at, input.timeZone)}, ${formatTime(at, input.timeZone)} (${input.timeZone})`;
-  const dial = countryByIso(input.country)?.dial;
+  // The times as text are worked out here: the browser's own conversion is never trusted
+  const from = Date.parse(input.start);
+  const to = from + input.length * 60000;
+  const asText = (zone: string, name: string) => `${day(from, zone)}, ${formatTime(from, zone)} – ${formatTime(to, zone)} (${name})`;
   const context: Context = {
     page: raw.page && typeof raw.page === "object" ? (raw.page as Context["page"]) : undefined,
     utm: raw.utm && typeof raw.utm === "object" ? (raw.utm as Context["utm"]) : undefined,
@@ -34,12 +35,20 @@ export async function POST(req: Request) {
     {
       name: input.name,
       email: input.email,
-      phone: dial ? `+${dial}${input.phone}` : input.phone,
+      phone: phoneNumber(input.phone, input.country),
+      notes: input.notes,
       company: input.company,
-      message: [`Demo request: ${business}.`, `Visitor's time: ${local}.`, input.notes && `Notes: ${input.notes}`].filter(Boolean).join(" "),
-      demo_slot_business: business,
-      demo_slot_local: local,
-      visitor_time_zone: input.timeZone,
+      team_size: input.size,
+      role: input.role,
+      website: input.website && websiteUrl(input.website),
+      purpose: DEMO.topics.find((t) => t.id === input.purpose)?.label,
+      guests: input.guests.join(", "),
+      consent: "yes",
+      length: `${input.length} minutes`,
+      start: new Date(from).toISOString(),
+      timezone: input.zone,
+      business_time: asText(DEMO.timeZone, DEMO.timeZoneAbbr),
+      local_time: asText(input.zone, `${input.zone}, ${utcOffsetLabel(input.zone, from)}`),
     },
     context,
     { retries: 1, delaysMs: [800], timeoutMs: 8000 },

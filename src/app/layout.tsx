@@ -17,6 +17,7 @@ import { RouteScrollReset } from "@/components/route-scroll-reset";
 import { AmaWidget } from "@/components/ama/ama-widget";
 import { SalesforgeTracking } from "@/components/salesforge-tracking";
 import { DemoModal } from "@/components/demo/demo-modal";
+import { SiteChrome } from "@/components/demo/site-chrome";
 import { FloatingActions } from "@/components/offers/floating-actions";
 
 export const viewport: Viewport = {
@@ -66,17 +67,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Header />
+        <SiteChrome><Header /></SiteChrome>
         <main id="main" className="flex-1">
           {children}
         </main>
-        <Footer />
+        <SiteChrome><Footer /></SiteChrome>
         <AnimationGate />
         <TextMotion />
         <RouteScrollReset />
         <SalesforgeTracking />
-        <AmaWidget />
-        <FloatingActions />
+        <SiteChrome><AmaWidget /><FloatingActions /></SiteChrome>
         <DemoModal />
       </body>
     </html>

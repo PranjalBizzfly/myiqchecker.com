@@ -17,11 +17,13 @@
     "test:ama": "jiti scripts/ama-knowledge.test.ts",
     "test:ama-ui": "jiti scripts/ama-ui.test.mts",
     "test:salesforge": "jiti scripts/salesforge.test.mts",
+    "test:booking": "jiti scripts/booking.test.ts",
     "salesforge:test-lead": "jiti scripts/salesforge-test-lead.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0",
     "@react-three/fiber": "^9.8.2",
+    "libphonenumber-js": "^1.13.19",
     "lucide-react": "^1.81.0",
     "motion": "^15.0.3",
     "next": "16.4.6",

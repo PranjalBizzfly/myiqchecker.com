@@ -22,8 +22,12 @@ export function isValidZone(zone: string): boolean {
   }
 }
 
+// Creating a formatter is slow and the booking calendar asks for hundreds of times, so each zone keeps its own
+const clocks = new Map<string, Intl.DateTimeFormat>();
+
 function parts(at: number, zone: string) {
-  const f = new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+  let f = clocks.get(zone);
+  if (!f) clocks.set(zone, (f = new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })));
   const p = Object.fromEntries(f.formatToParts(at).map((x) => [x.type, x.value]));
   return { y: +p.year, m: +p.month, d: +p.day, h: +p.hour % 24, min: +p.minute };
 }
@@ -47,6 +51,12 @@ export function zonedToUtc(date: string, time: string, zone: string): number {
 export function dateIn(zone: string, at: number = Date.now()): string {
   const p = parts(at, zone);
   return `${p.y}-${String(p.m).padStart(2, "0")}-${String(p.d).padStart(2, "0")}`;
+}
+
+/** Clock time (HH:mm) in a zone. */
+export function timeIn(zone: string, at: number): string {
+  const p = parts(at, zone);
+  return `${String(p.h).padStart(2, "0")}:${String(p.min).padStart(2, "0")}`;
 }
 
 export function addDays(date: string, n: number): string {

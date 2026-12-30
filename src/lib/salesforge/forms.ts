@@ -25,9 +25,9 @@ export const SALESFORGE_FORMS: Record<string, SalesforgeForm> = {
     product: { field: "topic", options: ["General Question", "Organization Pricing", "Partnership", "Help With My Account", "Other"] },
   },
   demo: {
-    name: "Book a Demo",
-    fields: { name: "name", phone: "phone", email: "email", notes: "message" },
-    extras: ["company", "demo_slot_business", "demo_slot_local", "visitor_time_zone"],
+    name: "Book a call form",
+    fields: { name: "name", phone: "phone", email: "email", notes: "notes" },
+    extras: ["company", "team_size", "role", "website", "purpose", "guests", "consent", "length", "start", "timezone", "business_time", "local_time"],
     product: { fixed: "Product demo" },
   },
 };

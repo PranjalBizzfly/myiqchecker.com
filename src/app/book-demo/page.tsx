@@ -1,7 +1,6 @@
-import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
-import { Container, PageHero } from "@/components/ui";
-import { DemoForm } from "@/components/demo/demo-form";
+import { toUrl } from "@/lib/urls";
+import { BookingFlow } from "@/components/demo/booking-flow";
 
 export const metadata: Metadata = {
   title: "Book a Demo",
@@ -9,13 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: toUrl("/book-demo") },
 };
 
+/** Only the logo and the booking steps: SiteChrome (in the layout) leaves out the header, footer and floating buttons here. */
 export default function Page() {
-  return (
-    <>
-      <PageHero eyebrow="Talk to our team" title="Book a Demo" intro="Pick a date and time that suits you and the team will confirm it by email." crumbs={[{ label: "Book a Demo" }]} calm />
-      <Container className="max-w-5xl py-10">
-        <DemoForm />
-      </Container>
-    </>
-  );
+  return <BookingFlow />;
 }

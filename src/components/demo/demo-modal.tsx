@@ -1,15 +1,26 @@
 "use client";
 
-import { toPath } from "@/lib/urls";
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { CalendarDays, X } from "lucide-react";
+import { LoaderCircle, X } from "lucide-react";
 import { DEMO_PATH } from "@/content/demo";
-import { DemoForm } from "./demo-form";
+import { toPath } from "@/lib/urls";
 
-/** Book a Demo popup: opens from any link to /book-demo; closes with X, Escape, a click outside or a page change. */
+// The booking code is fetched on the first click on a booking link, not with every page
+const BookingFlow = dynamic(() => import("./booking-flow").then((m) => m.BookingFlow), {
+  ssr: false,
+  loading: () => <div className="grid min-h-[60dvh] place-items-center text-muted"><LoaderCircle className="size-7 animate-spin" aria-hidden /></div>,
+});
+
+/**
+ * The booking popup: opens from any link to /book-demo; closes with X, Escape, a click outside or a page change.
+ * It stays in the page after closing, so what the visitor typed is still there when they open it again.
+ */
 export function DemoModal() {
   const [open, setOpen] = useState(false);
+  const [round, setRound] = useState(0); // 0: never opened; a new number starts an empty booking
+  const finished = useRef(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const pathname = toPath(usePathname());
   const [lastPath, setLastPath] = useState(pathname);
@@ -22,8 +33,12 @@ export function DemoModal() {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
-      if (!a || a.target === "_blank" || a.origin !== location.origin || a.pathname !== DEMO_PATH || location.pathname === DEMO_PATH) return;
+      // Links carry the public address (/organizations/book-demo); compare route paths, not raw pathnames
+      if (!a || a.target === "_blank" || a.origin !== location.origin || toPath(a.pathname) !== DEMO_PATH || toPath(location.pathname) === DEMO_PATH) return;
       e.preventDefault(); // also tells next/link not to navigate
+      const fresh = finished.current;
+      finished.current = false;
+      setRound((r) => (r === 0 || fresh ? r + 1 : r));
       setOpen(true);
     };
     document.addEventListener("click", onClick, true);
@@ -38,36 +53,25 @@ export function DemoModal() {
     document.documentElement.style.overflow = "hidden";
     return () => {
       document.documentElement.style.overflow = overflow;
+      if (d.open) d.close();
     };
   }, [open]);
 
-  if (!open) return null;
+  if (!round) return null;
   return (
     <dialog
       ref={dialog}
-      aria-labelledby="demo-modal-title"
+      aria-label="Book a Demo"
       onClose={() => setOpen(false)}
       onPointerDown={(e) => {
         if (e.target === e.currentTarget) setOpen(false);
       }}
-      className="m-auto max-h-[calc(100dvh-1rem)] w-[min(64rem,calc(100vw-1rem))] max-w-none overflow-y-auto rounded-3xl border border-line bg-bg p-0 text-ink shadow-[0_40px_120px_-30px_rgba(94,106,210,0.65)] backdrop:bg-black/65 backdrop:backdrop-blur-sm"
+      className="m-auto max-h-[calc(100dvh-1rem)] w-[min(1088px,calc(100vw-1rem))] max-w-none overflow-y-auto overflow-x-clip overscroll-contain rounded-[22px] border border-line bg-bg p-0 text-ink shadow-2xl backdrop:bg-black/65 backdrop:backdrop-blur-sm"
     >
-      <div className="h-1 bg-gradient-to-r from-[#5e6ad2] via-[#a78bfa] to-[#5e6ad2]" aria-hidden />
-      <div className="flex items-center gap-3 border-b border-line bg-gradient-to-br from-brand/15 to-transparent px-4 py-3 sm:px-5">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#5e6ad2] to-[#7a5ae0] text-white shadow-lg shadow-brand/30">
-          <CalendarDays className="size-5" aria-hidden />
-        </span>
-        <div className="min-w-0 flex-1">
-          <h2 id="demo-modal-title" className="text-lg font-bold leading-tight">Book a Demo</h2>
-          <p className="text-xs text-ink-2">Pick a date and time. The team will confirm it by email.</p>
-        </div>
-        <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="flex size-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface transition hover:rotate-90 hover:border-brand">
-          <X className="size-4" aria-hidden />
-        </button>
-      </div>
-      <div className="p-4 sm:px-5">
-        <DemoForm />
-      </div>
+      <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="absolute inset-e-3 top-3 z-40 flex size-11 items-center justify-center rounded-full border border-line bg-surface text-ink hover:border-brand sm:inset-e-4 sm:top-4">
+        <X className="size-4" aria-hidden />
+      </button>
+      <BookingFlow key={round} popup onClose={() => setOpen(false)} onDone={() => { finished.current = true; }} />
     </dialog>
   );
 }
