@@ -64,7 +64,7 @@ export function useSiteContent(): MdContent {
 /** Socials as Master Dashboard orders them (empty until it loads). Re-read on every site change. */
 export function useMdSocials() {
   const content = useSiteContent();
-  const list = md()?.socials?.() ?? [];
+  const list = (md()?.socials?.() ?? []).filter((s) => s.network !== "youtube"); // not shown on this site
   const placement = md()?.socialPlacement?.() ?? "brand";
   return { list, placement, content };
 }

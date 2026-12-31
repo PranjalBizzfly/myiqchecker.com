@@ -33,7 +33,7 @@ export function DemoModal() {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
-      // Links carry the public address (/organizations/book-demo); compare route paths, not raw pathnames
+      // Links carry the public address (/organizations/book-a-demo); compare route paths, not raw pathnames
       if (!a || a.target === "_blank" || a.origin !== location.origin || toPath(a.pathname) !== DEMO_PATH || toPath(location.pathname) === DEMO_PATH) return;
       e.preventDefault(); // also tells next/link not to navigate
       const fresh = finished.current;

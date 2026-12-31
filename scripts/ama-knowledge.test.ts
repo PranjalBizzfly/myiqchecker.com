@@ -90,7 +90,7 @@ test("small talk: Hindi replies stay Hindi and Marathi replies stay Marathi", ()
 
 test("small talk: a handoff links to the real Contact page", () => {
   const r = talk.smallTalkReply("I want to talk to a human", kb.knownPaths());
-  assert.deepEqual(r?.links.map((l) => l.href), ["/contact"]);
+  assert.deepEqual(r?.links.map((l) => l.href), ["/contact-us"]);
 });
 
 // -------------------------------------------------------------------------------------------- false positives
@@ -177,7 +177,7 @@ for (const q of ["Who won the 2022 World Cup?", "What is the weather today?", "W
   test(`fallback: "${q}"`, () => {
     const a = kb.answerMessage(q);
     assert.equal(a.answer, FALLBACK);
-    assert.deepEqual(a.links, [{ label: "Contact Us", href: "/contact" }]);
+    assert.deepEqual(a.links, [{ label: "Contact Us", href: "/contact-us" }]);
   });
 }
 
@@ -188,20 +188,20 @@ test("safeHref refuses unsafe links", () => {
   }
 });
 test("safeHref accepts real internal links", () => {
-  for (const ok of ["/", "/pricing", "/contact?topic=org", "/resources/help/can-i-retake", "/individuals/for-individuals/what-you-get-for-3-99", "/pricing#plans"]) assert.equal(href.safeHref(ok), ok);
+  for (const ok of ["/", "/pricing", "/contact-us?topic=org", "/resources/help/can-i-retake", "/individuals/for-individuals/what-you-get-for-3-99", "/pricing#plans"]) assert.equal(href.safeHref(ok), ok);
 });
 test("safeHref can require that the page exists", () => {
   assert.equal(href.safeHref("/pricing", kb.knownPaths()), "/pricing");
-  assert.equal(href.safeHref("/contact?topic=org", kb.knownPaths()), "/contact?topic=org");
+  assert.equal(href.safeHref("/contact-us?topic=org", kb.knownPaths()), "/contact-us?topic=org");
   assert.equal(href.safeHref("/no-such-page", kb.knownPaths()), null);
 });
 test("safeLinks keeps at most 3 valid, distinct links", () => {
-  const out = href.safeLinks([{ href: "/pricing", label: "Pricing" }, { href: "javascript:x", label: "Bad" }, { href: "/pricing", label: "Again" }, { href: "/contact", label: "Contact" }, { href: "/faq", label: "FAQ" }, { href: "/about", label: "About" }], undefined, 3);
-  assert.deepEqual(out.map((l) => l.href), ["/pricing", "/contact", "/faq"]);
+  const out = href.safeLinks([{ href: "/pricing", label: "Pricing" }, { href: "javascript:x", label: "Bad" }, { href: "/pricing", label: "Again" }, { href: "/contact-us", label: "Contact" }, { href: "/faq", label: "FAQ" }, { href: "/about", label: "About" }], undefined, 3);
+  assert.deepEqual(out.map((l) => l.href), ["/pricing", "/contact-us", "/faq"]);
   assert.deepEqual(href.safeLinks("nope" as never), []);
 });
 test("every link in every answer is a real page", () => {
-  for (const q of [...KNOWLEDGE.map((k) => k[0]), ...PRODUCT_QUESTIONS]) for (const l of kb.answerMessage(q).links) assert.ok(kb.knownPaths().has(l.href.split(/[?#]/)[0]) || l.href === "/contact", `${q} -> ${l.href}`);
+  for (const q of [...KNOWLEDGE.map((k) => k[0]), ...PRODUCT_QUESTIONS]) for (const l of kb.answerMessage(q).links) assert.ok(kb.knownPaths().has(l.href.split(/[?#]/)[0]) || l.href === "/contact-us", `${q} -> ${l.href}`);
 });
 
 // ------------------------------------------------------------------------------------ missing and bad files
@@ -269,14 +269,14 @@ test("a binary or empty knowledge base does not crash", async () => {
 });
 
 test("invalid links in the small-talk file are dropped, valid ones kept", async () => {
-  const file = "# Test\n\n## Greetings\nTriggers-en: hi\nReply-en: Hello from the test.\nLinks: javascript:alert(1) = Bad | //evil.com = Evil | https://evil.com = Remote | /no-such-page = Missing | /contact = Contact Us | /pricing = Pricing\n";
+  const file = "# Test\n\n## Greetings\nTriggers-en: hi\nReply-en: Hello from the test.\nLinks: javascript:alert(1) = Bad | //evil.com = Evil | https://evil.com = Remote | /no-such-page = Missing | /contact-us = Contact Us | /pricing = Pricing\n";
   const dir = workDir({ "ama-knowledge-base.md": "copy", "ama-small-talk.md": file });
   try {
     const t = await load<Talk>("src/lib/ama-small-talk.ts", dir);
     const k = await load<Kb>("src/lib/ama-knowledge.ts", dir);
     const r = t.smallTalkReply("hi", k.knownPaths());
     assert.equal(r?.answer, "Hello from the test.");
-    assert.deepEqual(r?.links.map((l) => l.href), ["/contact", "/pricing"]);
+    assert.deepEqual(r?.links.map((l) => l.href), ["/contact-us", "/pricing"]);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

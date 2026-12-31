@@ -134,7 +134,7 @@ export function AmaWidget() {
   return (
     <>
       <button ref={launcher} type="button" className="amaw-launcher" data-hidden={open} aria-haspopup="dialog" aria-expanded={open} aria-controls="amaw-panel" onClick={() => setOpen(true)} tabIndex={open ? -1 : 0}>
-        <span className="amaw-launcher-ico"><MessageCircleQuestion className="size-5" aria-hidden /></span>
+        <MessageCircleQuestion className="size-5" aria-hidden />
         <span className="amaw-launcher-txt">Ask Me</span>
       </button>
 

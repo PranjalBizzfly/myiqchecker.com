@@ -14,7 +14,7 @@ This guide contains all the source code. Nothing else is needed.
    2. **The knowledge base** (`knowledge-base/ama-knowledge-base.md`), in **doc-only mode (default, no AI)**: what-is-this and about questions, "how does it work", broad topics (price, contact, report, organizations), install and how-to steps (skipped if the site has no such pages), then keyword search over passages and FAQ entries, answered with the matching full sentences.
    3. **The fallback reply** (section 10 of the knowledge base): "Please contact us and our team will help you with this.", with a Contact Us link.
 5. **AI mode (optional, `AMA_AI=on`):** small talk is still answered first without the AI. Otherwise the best passages are sent to Claude, which writes the answer using only those passages; links it writes are checked against the real pages.
-6. If the document has no answer, the reply is: "Please contact us and our team will help you with this." (the word "contact us" links to `/contact`).
+6. If the document has no answer, the reply is: "Please contact us and our team will help you with this." (the word "contact us" links to `/contact-us`).
 
 Rules the feature keeps: answers come only from this website's document; nothing is invented; no AI key ever reaches the browser; no new database or service; each website has its own document, so websites never share information.
 
@@ -74,7 +74,7 @@ Both documents live in `knowledge-base/`, which is NOT served. Do not put them u
 - **Brand name**: search and replace `MyIQChecker` in the widget, the route's `SYSTEM` prompt and `ama-small-talk.md`.
 - **Welcome text** in the widget (`WELCOME`) and the topics list in the greeting reply.
 - **Topics**: edit `TOPICS` and `FILLER` in `ama-knowledge.ts` so each broad question points to a real page, and add a line for each main product. The install and how-to answers are skipped if the site has no `/download` or `/features` pages.
-- **Contact page path**: the "not found" reply links to `/contact`. Change `NOT_FOUND` in `ama-knowledge.ts` and the "Answer not available" paragraph in `ama-small-talk.md` if the site uses another path.
+- **Contact page path**: the "not found" reply links to `/contact-us`. Change `NOT_FOUND` in `ama-knowledge.ts` and the "Answer not available" paragraph in `ama-small-talk.md` if the site uses another path.
 - **Widget imports**: the widget imports `LIMITS` from `@/lib/ama` and `Link` from `@/components/link`, which are project-specific. In a new project create `src/lib/ama.ts` containing `export const LIMITS = { question: 600 };` and replace the `Link` import with `import Link from "next/link";`. The link to `/ama` ("Submit a question for review") should be removed if the site has no such page.
 - **Theme**: the CSS uses these variables with the site's own tokens: `--brand`, `--brand-ink`, `--surface`, `--surface-2`, `--bg`, `--ink`, `--ink-2`, `--muted`, `--line`, `--bad`. Define them or map them to the site's tokens.
 - **Crawler**: in `build-knowledge-base.mts`, edit `SKIP` (pages not to include) and the Markdown title. It reads `/sitemap.xml`, so the site needs one. It reads the `<main>` element of each page; adjust `grab(html, "main")` if the layout differs.
@@ -151,7 +151,7 @@ type Index = {
   starters: { category: string; items: { question: string; path: string }[] }[];
 };
 
-const DEFAULT_FALLBACK = "Please [contact us](/contact) and our team will help you with this.";
+const DEFAULT_FALLBACK = "Please [contact us](/contact-us) and our team will help you with this.";
 
 const STOP = new Set("a an and are as at be but by can do does did for from has have how i if in is it its me my of on or our so that the their them there these they this to us was we what when where which who why will with you your about tell please much many any some get got am im ive us".split(" "));
 
@@ -346,7 +346,7 @@ export function splitLinks(markdown: string): Answer {
 /** The reply when the document has no answer: the fallback line of section 10, linked to the Contact page. */
 export function notFound(): Answer {
   const { answer, links } = splitLinks(index().fallback);
-  return { answer, links: [{ label: "Contact Us", href: links[0]?.href ?? "/contact" }] };
+  return { answer, links: [{ label: "Contact Us", href: links[0]?.href ?? "/contact-us" }] };
 }
 
 /** The readable statements of a passage. Menus, link lists and headings are dropped, and an FAQ question
@@ -436,7 +436,7 @@ const TOPICS: Topic[] = [
   {
     key: "contact reach email call talk support sales",
     also: "team",
-    path: "/contact",
+    path: "/contact-us",
     link: "Contact Us",
     body: (p) => {
       const email = p.match(/[\w.+-]+@[\w-]+\.(com|in|org|net|io)/)?.[0];
@@ -488,7 +488,7 @@ function aboutAnswer(question: string): Answer | null {
   const named = !!name && [site, site.replace(/^my/, "")].some((n) => n.length > 3 && distance(name, n) <= (n.length > 7 ? 2 : 1));
   const pointed = !rest.length && words.length > 1 && words.some((w) => SUBJECT.includes(w));
   if (!named && !pointed) return null;
-  const about = [...pages.keys()].find((p) => /\/about$/.test(p));
+  const about = [...pages.keys()].find((p) => /\/about(-us)?$/.test(p));
   const body = about && statements(pageText(about)).slice(0, 3).map((x) => x.show).join("\n");
   return about && body ? ans(body, [about, "About Us"]) : null;
 }
@@ -1178,7 +1178,7 @@ for (let i = 0; i < paths.length; i += 8) {
       const html = await get(base + path);
       if (path === "/") home = html;
       const main = grab(html, "main");
-      if (path === "/contact") contactTopics = [...main.matchAll(/<option\b[^>]*value="([^"]+)"[^>]*>([^<]*)<\/option>/g)].filter((m) => m[1]).map((m) => decode(m[2]).trim()).filter(Boolean);
+      if (path === "/contact-us") contactTopics = [...main.matchAll(/<option\b[^>]*value="([^"]+)"[^>]*>([^<]*)<\/option>/g)].filter((m) => m[1]).map((m) => decode(m[2]).trim()).filter(Boolean);
       const md = toMarkdown(main);
       const title = md.match(/^# (.+)$/m)?.[1] ?? decode(html.match(/<title>([^<]*)/i)?.[1] ?? path).replace(/\s*[—|-]\s*MyIQChecker.*$/i, "");
       const half = title.length / 2;
@@ -1257,9 +1257,9 @@ const today = new Date().toISOString().slice(0, 10);
 
 // 2. Product / platform overview
 const overview = section("2. Product and platform overview", [
-  from("Overview", "/resources/about", 6),
+  from("Overview", "/resources/about-us", 6),
   from("Overview", "/resources/about/mission-and-vision", 3),
-  from("Overview", "/resources/about/myiqchecker", 4),
+  from("Overview", "/resources/about/myiqchecker-overview", 4),
   from("Overview", "/individuals/for-individuals", 4),
   from("Overview", "/organizations/for-organizations", 4),
 ]);
@@ -1331,8 +1331,8 @@ const security = section("6. Security, privacy and data handling", [
 ]);
 
 // 7. Support, contact and demo booking
-const contact = byPath.get("/contact");
-const emails = ["/contact", "/resources/contact/partnerships", "/resources/contact/media"].flatMap((path) =>
+const contact = byPath.get("/contact-us");
+const emails = ["/contact-us", "/resources/contact/partnerships", "/resources/contact/media"].flatMap((path) =>
   (byPath.get(path)?.body.split("\n") ?? []).flatMap((l) => {
     // Only a line that starts with the address: "contact@example.comFor anything: ..."
     const m = l.match(/^([\w.+-]+@[\w-]+\.(?:com|in|org|net|io))(?=[A-Z]|\s|$)(.*)$/);
@@ -1345,7 +1345,7 @@ const support = section("7. Support, contact and demo booking", [
   from("Support", "/resources/help/contacting-support", 5),
   from("Support", "/resources/support/contact-support", 4),
   from("Support", "/resources/support/help-centre", 3),
-  from("Demo booking", "/organizations/book-demo", 8),
+  from("Demo booking", "/organizations/book-a-demo", 8),
   from("Company details", "/resources/contact/locations", 4),
   from("Company details", "/resources/about/locations", 3),
   entry("Company details: footer", "/", footer.split("\n")),
@@ -1380,7 +1380,7 @@ for (const p of kept) {
   if (text.length) { seen.add(p.title.toLowerCase()); faq.push(entry(p.title, p.path, text)); }
 }
 const EDGE: [string, RegExp, RegExp][] = [
-  ["Do you offer phone support?", /^\/contact$/, /no phone line|no published phone|email only|by email only/i],
+  ["Do you offer phone support?", /^\/contact-us$/, /no phone line|no published phone|email only|by email only/i],
   ["Do credits expire?", /^\/(organizations|resources)\//, /never expire/i],
   ["Is there a subscription?", /^\/(pricing|individuals)/, /no subscription|not a subscription|no recurring/i],
   ["Is the free trial really free?", /^\/(pricing|resources\/help)/, /trial is always free|trial is free|nothing to pay/i],
@@ -1403,7 +1403,7 @@ const faqs = section("9. Comprehensive FAQs and edge cases", faq.slice(0, 1500))
 
 // 10. Fallback rules (the first line is read by the assistant)
 const fallback = section("10. Strict fallback rules", [
-  "Fallback reply: Please [contact us](/contact) and our team will help you with this.",
+  "Fallback reply: Please [contact us](/contact-us) and our team will help you with this.",
   "",
   "- Answer only from this document. Do not guess, do not invent prices, features, policies or contact details.",
   "- If the answer is not in this document, give the fallback reply and point to the Contact page.",
@@ -1430,7 +1430,7 @@ const synonyms = section("11. Synonyms and keywords mapping", [
 // 12. Starter questions: shown before the first question, and offered again as follow-ups after an answer.
 // Each is kept only if the page that answers it exists; the page is stored so a follow-up is never about a page just shown.
 const STARTERS: [string, string, string][] = [
-  ["Getting started", "What is MyIQChecker?", "/resources/about"],
+  ["Getting started", "What is MyIQChecker?", "/resources/about-us"],
   ["Getting started", "How does it work?", "/individuals/for-individuals/how-it-works"],
   ["Features and functionality", "What is in the report?", "/individuals/results/sample-report"],
   ["Features and functionality", "Which skills does the test measure?", "/resources/help/which-sub-skills"],
@@ -1440,8 +1440,8 @@ const STARTERS: [string, string, string][] = [
   ["Integrations", "What integrations do you support?", "/organizations/integrations"],
   ["Security and privacy", "Where is my data stored?", "/resources/legal/data-location-and-security"],
   ["Security and privacy", "How is my data protected?", "/resources/trust/security"],
-  ["Support and demo booking", "How do I contact support?", "/contact"],
-  ["Support and demo booking", "How do I book a demo?", "/organizations/book-demo"],
+  ["Support and demo booking", "How do I contact support?", "/contact-us"],
+  ["Support and demo booking", "How do I book a demo?", "/organizations/book-a-demo"],
 ];
 const starters = (() => {
   const groups = new Map<string, [string, string][]>();
@@ -1521,7 +1521,7 @@ Triggers-mr: पुन्हा भेटू | पुन्हा भेटू�
 Reply-en: Thanks for stopping by. If you need anything else, I'm here. You can also reach the team from the Contact Us page.
 Reply-hi: आने के लिए धन्यवाद। कुछ और चाहिए तो मैं यहीं हूँ। आप Contact Us पेज से टीम तक भी पहुँच सकते हैं।
 Reply-mr: भेट दिल्याबद्दल धन्यवाद. आणखी काही हवे असल्यास मी इथेच आहे. तुम्ही Contact Us पेजवरून टीमशीही संपर्क साधू शकता.
-Links: /contact = Contact Us
+Links: /contact-us = Contact Us
 
 ## Confirmations
 Triggers-en: ok | okay | k | kk | got it | sure | great | perfect | understood | alright | fine | cool | nice | awesome | good | sounds good | makes sense | yes | yep | yeah | noted
@@ -1546,7 +1546,7 @@ Triggers-mr: तुम्ही कोण आहात | तू कोण आह
 Reply-en: I'm the MyIQChecker assistant, an automated helper rather than a person. I answer questions using the information published on this website.
 Reply-hi: मैं MyIQChecker का सहायक हूँ, कोई इंसान नहीं बल्कि एक स्वचालित सहायक। मैं इस वेबसाइट पर प्रकाशित जानकारी से सवालों के जवाब देता हूँ।
 Reply-mr: मी MyIQChecker चा सहाय्यक आहे, माणूस नाही तर एक स्वयंचलित सहाय्यक. मी या वेबसाइटवर प्रकाशित माहितीच्या आधारे प्रश्नांची उत्तरे देतो.
-Links: /contact = Contact Us
+Links: /contact-us = Contact Us
 
 ## What I can do
 Triggers-en: help | help me | i need help | can you help me | can you help | how can you help me | how can you help | what can you do | what can i ask you | what can i ask | what do you do | what can you help me with | how do you work | how to use you | i need assistance | assist me
@@ -1579,7 +1579,7 @@ Triggers-mr: मला माणसाशी बोलायचं आहे | �
 Reply-en: Of course. Please use the Contact Us page and our team will help you.
 Reply-hi: जी ज़रूर। कृपया Contact Us पेज का उपयोग करें, हमारी टीम आपकी मदद करेगी।
 Reply-mr: नक्कीच. कृपया Contact Us पेज वापरा, आमची टीम तुम्हाला मदत करेल.
-Links: /contact = Contact Us
+Links: /contact-us = Contact Us
 ````## `src/lib/safe-href.ts`
 
 ```ts
@@ -1796,7 +1796,7 @@ Triggers-mr: पुन्हा भेटू | पुन्हा भेटू�
 Reply-en: Thanks for stopping by. If you need anything else, I'm here. You can also reach the team from the Contact Us page.
 Reply-hi: आने के लिए धन्यवाद। कुछ और चाहिए तो मैं यहीं हूँ। आप Contact Us पेज से टीम तक भी पहुँच सकते हैं।
 Reply-mr: भेट दिल्याबद्दल धन्यवाद. आणखी काही हवे असल्यास मी इथेच आहे. तुम्ही Contact Us पेजवरून टीमशीही संपर्क साधू शकता.
-Links: /contact = Contact Us
+Links: /contact-us = Contact Us
 
 ## Confirmations
 Triggers-en: ok | okay | k | kk | got it | sure | great | perfect | understood | alright | fine | cool | nice | awesome | good | sounds good | makes sense | yes | yep | yeah | noted
@@ -1821,7 +1821,7 @@ Triggers-mr: तुम्ही कोण आहात | तू कोण आह
 Reply-en: I'm the MyIQChecker assistant, an automated helper rather than a person. I answer questions using the information published on this website.
 Reply-hi: मैं MyIQChecker का सहायक हूँ, कोई इंसान नहीं बल्कि एक स्वचालित सहायक। मैं इस वेबसाइट पर प्रकाशित जानकारी से सवालों के जवाब देता हूँ।
 Reply-mr: मी MyIQChecker चा सहाय्यक आहे, माणूस नाही तर एक स्वयंचलित सहाय्यक. मी या वेबसाइटवर प्रकाशित माहितीच्या आधारे प्रश्नांची उत्तरे देतो.
-Links: /contact = Contact Us
+Links: /contact-us = Contact Us
 
 ## What I can do
 Triggers-en: help | help me | i need help | can you help me | can you help | how can you help me | how can you help | what can you do | what can i ask you | what can i ask | what do you do | what can you help me with | how do you work | how to use you | i need assistance | assist me
@@ -1854,7 +1854,7 @@ Triggers-mr: मला माणसाशी बोलायचं आहे | �
 Reply-en: Of course. Please use the Contact Us page and our team will help you.
 Reply-hi: जी ज़रूर। कृपया Contact Us पेज का उपयोग करें, हमारी टीम आपकी मदद करेगी।
 Reply-mr: नक्कीच. कृपया Contact Us पेज वापरा, आमची टीम तुम्हाला मदत करेल.
-Links: /contact = Contact Us
+Links: /contact-us = Contact Us
 ````
 
 ## `scripts/stubs/server-only.ts`
@@ -1959,7 +1959,7 @@ test("small talk: Hindi replies stay Hindi and Marathi replies stay Marathi", ()
 
 test("small talk: a handoff links to the real Contact page", () => {
   const r = talk.smallTalkReply("I want to talk to a human", kb.knownPaths());
-  assert.deepEqual(r?.links.map((l) => l.href), ["/contact"]);
+  assert.deepEqual(r?.links.map((l) => l.href), ["/contact-us"]);
 });
 
 // -------------------------------------------------------------------------------------------- false positives
@@ -2046,7 +2046,7 @@ for (const q of ["Who won the 2022 World Cup?", "What is the weather today?", "W
   test(`fallback: "${q}"`, () => {
     const a = kb.answerMessage(q);
     assert.equal(a.answer, FALLBACK);
-    assert.deepEqual(a.links, [{ label: "Contact Us", href: "/contact" }]);
+    assert.deepEqual(a.links, [{ label: "Contact Us", href: "/contact-us" }]);
   });
 }
 
@@ -2057,20 +2057,20 @@ test("safeHref refuses unsafe links", () => {
   }
 });
 test("safeHref accepts real internal links", () => {
-  for (const ok of ["/", "/pricing", "/contact?topic=org", "/resources/help/can-i-retake", "/individuals/for-individuals/what-you-get-for-3-99", "/pricing#plans"]) assert.equal(href.safeHref(ok), ok);
+  for (const ok of ["/", "/pricing", "/contact-us?topic=org", "/resources/help/can-i-retake", "/individuals/for-individuals/what-you-get-for-3-99", "/pricing#plans"]) assert.equal(href.safeHref(ok), ok);
 });
 test("safeHref can require that the page exists", () => {
   assert.equal(href.safeHref("/pricing", kb.knownPaths()), "/pricing");
-  assert.equal(href.safeHref("/contact?topic=org", kb.knownPaths()), "/contact?topic=org");
+  assert.equal(href.safeHref("/contact-us?topic=org", kb.knownPaths()), "/contact-us?topic=org");
   assert.equal(href.safeHref("/no-such-page", kb.knownPaths()), null);
 });
 test("safeLinks keeps at most 3 valid, distinct links", () => {
-  const out = href.safeLinks([{ href: "/pricing", label: "Pricing" }, { href: "javascript:x", label: "Bad" }, { href: "/pricing", label: "Again" }, { href: "/contact", label: "Contact" }, { href: "/faq", label: "FAQ" }, { href: "/about", label: "About" }], undefined, 3);
-  assert.deepEqual(out.map((l) => l.href), ["/pricing", "/contact", "/faq"]);
+  const out = href.safeLinks([{ href: "/pricing", label: "Pricing" }, { href: "javascript:x", label: "Bad" }, { href: "/pricing", label: "Again" }, { href: "/contact-us", label: "Contact" }, { href: "/faq", label: "FAQ" }, { href: "/about", label: "About" }], undefined, 3);
+  assert.deepEqual(out.map((l) => l.href), ["/pricing", "/contact-us", "/faq"]);
   assert.deepEqual(href.safeLinks("nope" as never), []);
 });
 test("every link in every answer is a real page", () => {
-  for (const q of [...KNOWLEDGE.map((k) => k[0]), ...PRODUCT_QUESTIONS]) for (const l of kb.answerMessage(q).links) assert.ok(kb.knownPaths().has(l.href.split(/[?#]/)[0]) || l.href === "/contact", `${q} -> ${l.href}`);
+  for (const q of [...KNOWLEDGE.map((k) => k[0]), ...PRODUCT_QUESTIONS]) for (const l of kb.answerMessage(q).links) assert.ok(kb.knownPaths().has(l.href.split(/[?#]/)[0]) || l.href === "/contact-us", `${q} -> ${l.href}`);
 });
 
 // ------------------------------------------------------------------------------------ missing and bad files
@@ -2138,14 +2138,14 @@ test("a binary or empty knowledge base does not crash", async () => {
 });
 
 test("invalid links in the small-talk file are dropped, valid ones kept", async () => {
-  const file = "# Test\n\n## Greetings\nTriggers-en: hi\nReply-en: Hello from the test.\nLinks: javascript:alert(1) = Bad | //evil.com = Evil | https://evil.com = Remote | /no-such-page = Missing | /contact = Contact Us | /pricing = Pricing\n";
+  const file = "# Test\n\n## Greetings\nTriggers-en: hi\nReply-en: Hello from the test.\nLinks: javascript:alert(1) = Bad | //evil.com = Evil | https://evil.com = Remote | /no-such-page = Missing | /contact-us = Contact Us | /pricing = Pricing\n";
   const dir = workDir({ "ama-knowledge-base.md": "copy", "ama-small-talk.md": file });
   try {
     const t = await load<Talk>("src/lib/ama-small-talk.ts", dir);
     const k = await load<Kb>("src/lib/ama-knowledge.ts", dir);
     const r = t.smallTalkReply("hi", k.knownPaths());
     assert.equal(r?.answer, "Hello from the test.");
-    assert.deepEqual(r?.links.map((l) => l.href), ["/contact", "/pricing"]);
+    assert.deepEqual(r?.links.map((l) => l.href), ["/contact-us", "/pricing"]);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -2396,7 +2396,7 @@ for (const theme of ["light", "dark"] as const) {
     await ask(p, "Help me understand the pricing plans");
     ok(`${tag}: "help me understand the pricing plans" reaches pricing, not small talk`, /\$3\.99/.test((await lastBot(p).textContent()) ?? ""));
     await ask(p, "Who won the 2022 World Cup?");
-    ok(`${tag}: an unknown question gets the contact reply with a Contact link`, /contact us/i.test((await lastBot(p).textContent()) ?? "") && (await lastBot(p).locator('.amaw-related a[href="/contact"]').count()) === 1);
+    ok(`${tag}: an unknown question gets the contact reply with a Contact link`, /contact-us us/i.test((await lastBot(p).textContent()) ?? "") && (await lastBot(p).locator('.amaw-related a[href="/contact-us"]').count()) === 1);
     await ask(p, "कैसे हो");
     ok(`${tag}: a Hindi message gets a Hindi reply`, /मैं ठीक हूँ/.test((await lastBot(p).textContent()) ?? ""));
 

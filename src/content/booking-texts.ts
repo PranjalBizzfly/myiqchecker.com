@@ -27,6 +27,7 @@ export const BOOKING_TEXTS = {
       afternoon: "Afternoon",
       evening: "Evening",
       next: "Next",
+      noneToday: "No times are left today. Please choose another day.",
       noTimes: "No times are available right now. Please email {email}.",
       zoneSearch: "Search country, code (IN, US), city or +5:30",
       nothingFound: "Nothing found. Try another spelling.",

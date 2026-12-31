@@ -1,9 +1,8 @@
 /* Floating Ask Me chatbot. Theme tokens only, so bright and dark mode both work. */
-.amaw-launcher { position: fixed; z-index: 60; right: 1.25rem; bottom: 1.25rem; display: inline-flex; align-items: center; gap: .55rem; height: 3.25rem; padding: 0 1.2rem 0 .5rem; border: 0; border-radius: 999px; background: var(--brand); color: #fff; font: inherit; font-size: .95rem; font-weight: 700; cursor: pointer; box-shadow: 0 12px 30px -8px color-mix(in srgb, var(--brand) 70%, transparent); transition: transform .25s cubic-bezier(.22,1,.36,1), opacity .2s, box-shadow .25s; animation: amaw-pulse 3.2s ease-in-out 2s 3; }
+.amaw-launcher { position: fixed; z-index: 60; right: 1.25rem; bottom: 1.25rem; display: inline-flex; align-items: center; gap: .5rem; height: 3rem; padding: 0 1.1rem 0 1rem; border: 0; border-radius: 999px; background: linear-gradient(135deg, #5e6ad2, #7a5ae0); color: #fff; font: inherit; font-size: .95rem; font-weight: 700; cursor: pointer; box-shadow: 0 12px 30px -8px color-mix(in srgb, var(--brand) 70%, transparent); transition: transform .25s cubic-bezier(.22,1,.36,1), opacity .2s, box-shadow .25s; animation: amaw-pulse 3.2s ease-in-out 2s 3; }
 .amaw-launcher:hover { transform: translateY(-3px); box-shadow: 0 16px 34px -8px color-mix(in srgb, var(--brand) 80%, transparent); }
 .amaw-launcher:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .amaw-launcher[data-hidden="true"] { opacity: 0; transform: scale(.85); pointer-events: none; }
-.amaw-launcher-ico { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: rgb(255 255 255 / .2); }
 @keyframes amaw-pulse { 0%, 100% { box-shadow: 0 12px 30px -8px color-mix(in srgb, var(--brand) 70%, transparent), 0 0 0 0 color-mix(in srgb, var(--brand) 45%, transparent); } 50% { box-shadow: 0 12px 30px -8px color-mix(in srgb, var(--brand) 70%, transparent), 0 0 0 12px transparent; } }
 
 .amaw-panel { position: fixed; z-index: 70; right: 1.25rem; bottom: 1.25rem; display: flex; flex-direction: column; width: min(24rem, calc(100vw - 2rem)); max-height: min(40rem, calc(100dvh - 2.5rem)); overflow: hidden; border: 1px solid var(--line); border-radius: 1.5rem; background: var(--bg); color: var(--ink); box-shadow: 0 30px 80px -20px rgb(0 0 0 / .45); transform-origin: bottom right; transform: translateY(16px) scale(.92); opacity: 0; visibility: hidden; transition: transform .3s cubic-bezier(.22,1,.36,1), opacity .22s, visibility 0s .3s; }
@@ -58,7 +57,7 @@
 /* Visibility pass: a clear edge, ring and shadow in BOTH themes so the widget never melts into the page */
 .amaw-launcher, .amaw-panel { --amaw-edge: color-mix(in srgb, var(--ink) 30%, var(--line)); }
 .amaw-panel { border: 1.5px solid var(--amaw-edge); background: var(--surface); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 14%, transparent), 0 28px 70px -12px rgb(0 0 0 / .55), 0 6px 18px rgb(0 0 0 / .18); }
-.amaw-launcher { border: 2px solid rgb(255 255 255 / .85); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 35%, transparent), 0 12px 30px -6px rgb(0 0 0 / .45); }
+.amaw-launcher { box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 35%, transparent), 0 12px 30px -6px rgb(0 0 0 / .45); }
 .amaw-log { background: var(--surface-2); }
 .amaw-bot { background: var(--surface); border-color: var(--amaw-edge); color: var(--ink); }
 .amaw-form { background: var(--surface); border-top-color: var(--amaw-edge); }

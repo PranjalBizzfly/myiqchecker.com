@@ -116,6 +116,19 @@ function Flow({ detected, popup, onClose, onDone }: FlowProps & { detected: stri
   const starts = useMemo(() => offeredStarts(length, now).filter((at) => !taken.includes(at)), [length, now, taken]);
   const days = useMemo(() => startsByDay(starts, zone), [starts, zone]);
 
+  // The clock moves on while the page is open: times that pass leave the list, and midnight starts a new day
+  useEffect(() => {
+    const tick = () => setNow((n) => (Math.floor(n / 60000) === Math.floor(Date.now() / 60000) ? n : Date.now()));
+    const timer = setInterval(tick, 5000);
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", tick);
+    };
+  }, []);
+  // A chosen time that passes during step 1 is no longer chosen (in step 2, Submit checks it and explains)
+  if (step === 1 && start !== null && start <= now) setStart(null);
+
   // A new step opens at its top, and screen readers start at its heading
   const first = useRef(true);
   useEffect(() => {
@@ -144,7 +157,7 @@ function Flow({ detected, popup, onClose, onDone }: FlowProps & { detected: stri
       <TopBar step={step} popup={popup} />
       {step === 1 && (
         <PickTime
-          {...shared} days={days} start={start} gone={gone} popup={popup}
+          {...shared} days={days} today={dateIn(zone, now)} start={start} gone={gone} popup={popup}
           onZone={setZone} onLength={chooseLength} onClock={setH24}
           onStart={(at) => { setStart(at); setGone(false); }}
           onNext={() => setStep(2)}
@@ -171,17 +184,17 @@ const shiftMonth = (month: string, n: number) => {
   return new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 7);
 };
 
-function PickTime({ lang, zone, length, h24, popup, days, start, gone, onZone, onLength, onClock, onStart, onNext }: Shared & {
-  days: Map<string, number[]>; start: number | null; gone: boolean;
+function PickTime({ lang, zone, length, h24, popup, days, today, start, gone, onZone, onLength, onClock, onStart, onNext }: Shared & {
+  days: Map<string, number[]>; today: string; start: number | null; gone: boolean;
   onZone: (z: string) => void; onLength: (n: number) => void; onClock: (h24: boolean) => void; onStart: (at: number) => void; onNext: () => void;
 }) {
   const dayList = [...days.keys()];
   const [picked, setPicked] = useState<string | null>(start !== null ? dateIn(zone, start) : null);
-  const day = picked && days.has(picked) ? picked : dayList[0];
+  // Today can always be opened, also when its last time has passed
+  const day = picked && (days.has(picked) || picked === today) ? picked : dayList[0];
   const [shown, setShown] = useState<string | null>(null);
-  const [firstMonth, lastMonth] = [monthOf(dayList[0] ?? ""), monthOf(dayList[dayList.length - 1] ?? "")];
+  const [firstMonth, lastMonth] = [monthOf(today), monthOf(dayList[dayList.length - 1] ?? "")];
   const month = shown && shown >= firstMonth && shown <= lastMonth ? shown : monthOf(day ?? "");
-  const today = dateIn(zone);
   const times = useRef<HTMLDivElement>(null);
 
   const cells: (string | null)[] = [];
@@ -193,7 +206,7 @@ function PickTime({ lang, zone, length, h24, popup, days, start, gone, onZone, o
   const week = (["short", "narrow"] as const).map((w) => [4, 5, 6, 7, 8, 9, 10].map((d) => format(lang, "UTC", w, { weekday: w }).format(Date.UTC(2024, 1, d))));
   const heads = week[0].every((n) => n.length <= 3) ? week[0] : week[1];
   const parts = [["morning", 0, 12], ["afternoon", 12, 17], ["evening", 17, 24]] as const;
-  const list = day ? days.get(day)! : [];
+  const list = day ? days.get(day) ?? [] : [];
   const heading = day ? format(lang, "UTC", "day", { weekday: "short", month: "short", day: "numeric" }).format(noon(day)) : "";
 
   return (
@@ -233,7 +246,7 @@ function PickTime({ lang, zone, length, h24, popup, days, start, gone, onZone, o
               {heads.map((h, i) => <span key={i} aria-hidden>{h}</span>)}
               {cells.map((d, i) => d ? (
                 <button
-                  key={d} type="button" data-date={d} data-today={d === today} disabled={!days.has(d)} aria-pressed={d === day}
+                  key={d} type="button" data-date={d} data-today={d === today} data-none={!days.has(d)} disabled={!days.has(d) && d !== today} aria-pressed={d === day}
                   aria-current={d === today ? "date" : undefined} aria-label={showDate(lang, "UTC", noon(d))}
                   onClick={() => {
                     setPicked(d);
@@ -255,6 +268,7 @@ function PickTime({ lang, zone, length, h24, popup, days, start, gone, onZone, o
               </div>
             </div>
             <div className="bk-list" tabIndex={-1}>
+              {list.length === 0 && <p className="bk-nothing">{t("forms.booking.noneToday")}</p>}
               {parts.map(([name, from, to]) => {
                 const group = list.filter((at) => { const h = Number(timeIn(zone, at).slice(0, 2)); return h >= from && h < to; });
                 return group.length > 0 && (

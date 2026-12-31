@@ -30,9 +30,9 @@ test("start times: the whole call fits into the hours and outside the break", ()
   assert.deepEqual(b.startTimes(45), ["10:00", "10:30", "11:00", "11:30", "12:00", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00"]);
 });
 
-test("offered days: tomorrow to 45 days ahead, working days only", () => {
+test("offered days: today to 45 days ahead, working days only", () => {
   const days = [...b.startsByDay(b.offeredStarts(30, NOW), DEMO.timeZone).keys()];
-  assert.equal(days[0], "2026-12-31");
+  assert.equal(days[0], "2026-12-30");
   assert.equal(days.at(-1), addDays("2026-12-30", 45));
   assert.ok(days.every((d) => (DEMO.days as readonly number[]).includes(weekday(d))));
   assert.ok(!days.includes("2027-01-03")); // Sunday
@@ -41,14 +41,32 @@ test("offered days: tomorrow to 45 days ahead, working days only", () => {
   assert.ok(!b.isOffered(Date.parse("2026-12-31T04:35:00Z"), 30, NOW));
 });
 
+test("today: only times still to come, and nothing once the last one has passed", () => {
+  const today = (time: string, length = 30) => (b.startsByDay(b.offeredStarts(length, Date.parse(`2026-12-31T${time}:00+05:30`)), DEMO.timeZone).get("2026-12-31") ?? []).map((at) => timeIn(DEMO.timeZone, at));
+  assert.deepEqual(today("11:33"), ["12:00", "12:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30"]);
+  assert.equal(today("08:00").length, 14);
+  assert.equal(today("11:29")[0], "11:30");
+  assert.equal(today("11:30")[0], "12:00"); // a time that starts now has started
+  assert.deepEqual(today("17:31"), []);
+  assert.deepEqual(today("17:01", 45), []);
+  // The next day starts by itself at midnight, business time
+  assert.equal(dateIn(DEMO.timeZone, b.offeredStarts(30, Date.parse("2026-12-31T18:31:00Z"))[0]), "2027-01-01");
+  // The server's check
+  const at = (time: string) => ({ ...good, start: new Date(Date.parse(`2026-12-31T${time}:00+05:30`)).toISOString() });
+  const now = Date.parse("2026-12-31T11:33:00+05:30");
+  assert.equal(b.validateBooking(at("10:30"), now).start, "timeGone");
+  assert.equal(b.validateBooking(at("12:00"), now).start, undefined);
+  assert.equal(b.validateBooking({ ...good, start: "2026-12-30T06:30:00.000Z" }, now).start, "timeGone");
+});
+
 test("another zone: times and days move to the visitor's calendar", () => {
   const first = b.offeredStarts(30, NOW)[0];
-  assert.equal(new Date(first).toISOString(), "2026-12-31T04:30:00.000Z");
-  assert.equal(`${dateIn("America/Los_Angeles", first)} ${timeIn("America/Los_Angeles", first)}`, "2026-12-30 20:30");
+  assert.equal(new Date(first).toISOString(), "2026-12-30T06:30:00.000Z"); // 12:00 in India
+  assert.equal(`${dateIn("America/Los_Angeles", first)} ${timeIn("America/Los_Angeles", first)}`, "2026-12-29 22:30");
   const la = b.startsByDay(b.offeredStarts(30, NOW), "America/Los_Angeles");
-  assert.equal([...la.keys()][0], "2026-12-30");
+  assert.equal([...la.keys()][0], "2026-12-29");
   assert.equal([...la.values()].flat().length, b.offeredStarts(30, NOW).length);
-  assert.equal(timeIn("Asia/Kathmandu", first), "10:15");
+  assert.equal(timeIn("Asia/Kathmandu", first), "12:15");
 });
 
 test("clock changes: the visitor's time moves by an hour, the business time does not", () => {

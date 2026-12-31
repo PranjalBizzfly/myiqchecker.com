@@ -65,13 +65,12 @@ export function MdSocials({ builtIn }: { builtIn: BuiltInSocial[] }) {
   const items = [
     ...list.map((s) => {
       const own = builtIn.find((b) => b.network === s.network);
-      const logo = s.icon ? (
+      // The site's own official logos first; the dashboard's drawing only for a network the site does not have
+      const logo = own?.logo ?? (s.icon ? (
         <svg viewBox="0 0 24 24" fill="currentColor" className="size-4" aria-hidden>
           <path d={s.icon} />
         </svg>
-      ) : (
-        own?.logo
-      );
+      ) : undefined);
       return { network: s.network, label: s.label || own?.label || s.network, url: s.url ?? own?.url ?? null, logo };
     }),
     ...builtIn.filter((b) => !known.has(b.network)),
@@ -82,7 +81,7 @@ export function MdSocials({ builtIn }: { builtIn: BuiltInSocial[] }) {
       {items.map((s) => (
         <li key={s.network}>
           {s.url ? (
-            <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} data-network={s.network} className={cls}>{s.logo}</a>
+            <a href={s.url} {...(s.url.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" })} aria-label={s.label} data-network={s.network} className={cls}>{s.logo}</a>
           ) : (
             <span role="img" aria-label={s.label} data-network={s.network} className={cls}>{s.logo}</span>
           )}

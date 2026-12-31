@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 import { DEMO } from "./src/content/demo";
 import { dateIn } from "./src/lib/time";
 import { DEALS_PATH } from "./src/lib/nav";
-import { URL_MAP, URL_PREFIXES, URL_SECTIONS } from "./src/lib/urls";
+import { OLD_URLS, URL_MAP, URL_PREFIXES, URL_SECTIONS } from "./src/lib/urls";
 
 // Menu pages first, then the other children of each section
 const MOVED: [string, string][] = [
@@ -18,6 +18,7 @@ const MOVED: [string, string][] = [
 // URLs stream a 200 instead of a real 404 (dynamicParams is unavailable with it).
 // Pages renamed so their URL matches their page name. Old addresses redirect permanently (one hop).
 const RENAMED: [string, string][] = [
+  ...OLD_URLS,
   ["/privacy", "/privacy-policy"],
   ["/terms", "/terms-of-service"],
   ["/refund", "/refund-policy"],

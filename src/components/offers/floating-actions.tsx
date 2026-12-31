@@ -4,7 +4,7 @@ import { toPath } from "@/lib/urls";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "@/components/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, CalendarDays, Gift, Snowflake, Sparkles, Tag, X } from "lucide-react";
+import { ArrowRight, CalendarDays, Gift, Snowflake, Sparkles, X } from "lucide-react";
 import { ScrollToggleButton } from "@/components/scroll-top";
 import { DEMO_PATH } from "@/content/demo";
 import { OPEN_OFFERS_EVENT, useLiveOffers } from "@/lib/offers";
@@ -131,7 +131,7 @@ export function FloatingActions() {
         aria-expanded={open && !closing}
         onClick={() => (open ? dismiss() : show())}
       >
-        <Gift className="size-6" aria-hidden />
+        <Gift className="size-5" aria-hidden />
         <span className="fab-count" aria-hidden>{count}</span>
       </button>
 
@@ -141,7 +141,7 @@ export function FloatingActions() {
         <div ref={overlay} className="offers-overlay" onPointerDown={(e) => e.target === e.currentTarget && dismiss()}>
           <div ref={card} role="dialog" aria-modal="true" aria-labelledby="offers-title" className="offers-card">
             <header className="offers-head">
-              <span className="offers-tile"><Tag className="size-5" aria-hidden /></span>
+              <span className="offers-tile"><Gift className="size-5" aria-hidden /></span>
               <div className="min-w-0 flex-1">
                 <h2 id="offers-title" className="text-lg font-bold leading-tight">{t("deals.offersAndDeals")}</h2>
                 <p className="text-sm text-ink-2">{t("deals.activeCampaigns", { count })}</p>

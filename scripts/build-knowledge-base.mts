@@ -88,7 +88,7 @@ for (let i = 0; i < paths.length; i += 8) {
       const html = await get(base + path);
       if (path === "/") home = html;
       const main = grab(html, "main");
-      if (path === "/contact") contactTopics = [...main.matchAll(/<option\b[^>]*value="([^"]+)"[^>]*>([^<]*)<\/option>/g)].filter((m) => m[1]).map((m) => decode(m[2]).trim()).filter(Boolean);
+      if (path === "/contact-us") contactTopics = [...main.matchAll(/<option\b[^>]*value="([^"]+)"[^>]*>([^<]*)<\/option>/g)].filter((m) => m[1]).map((m) => decode(m[2]).trim()).filter(Boolean);
       const md = toMarkdown(main);
       const title = md.match(/^# (.+)$/m)?.[1] ?? decode(html.match(/<title>([^<]*)/i)?.[1] ?? path).replace(/\s*[—|-]\s*MyIQChecker.*$/i, "");
       const half = title.length / 2;
@@ -167,9 +167,9 @@ const today = new Date().toISOString().slice(0, 10);
 
 // 2. Product / platform overview
 const overview = section("2. Product and platform overview", [
-  from("Overview", "/resources/about", 6),
+  from("Overview", "/resources/about-us", 6),
   from("Overview", "/resources/about/mission-and-vision", 3),
-  from("Overview", "/resources/about/myiqchecker", 4),
+  from("Overview", "/resources/about/myiqchecker-overview", 4),
   from("Overview", "/individuals/for-individuals", 4),
   from("Overview", "/organizations/for-organizations", 4),
 ]);
@@ -241,8 +241,8 @@ const security = section("6. Security, privacy and data handling", [
 ]);
 
 // 7. Support, contact and demo booking
-const contact = byPath.get("/contact");
-const emails = ["/contact", "/resources/contact/partnerships", "/resources/contact/media"].flatMap((path) =>
+const contact = byPath.get("/contact-us");
+const emails = ["/contact-us", "/resources/contact/partnerships", "/resources/contact/media"].flatMap((path) =>
   (byPath.get(path)?.body.split("\n") ?? []).flatMap((l) => {
     // Only a line that starts with the address: "contact@example.comFor anything: ..."
     const m = l.match(/^([\w.+-]+@[\w-]+\.(?:com|in|org|net|io))(?=[A-Z]|\s|$)(.*)$/);
@@ -255,7 +255,7 @@ const support = section("7. Support, contact and demo booking", [
   from("Support", "/resources/help/contacting-support", 5),
   from("Support", "/resources/support/contact-support", 4),
   from("Support", "/resources/support/help-centre", 3),
-  from("Demo booking", "/organizations/book-demo", 8),
+  from("Demo booking", "/organizations/book-a-demo", 8),
   from("Company details", "/resources/contact/locations", 4),
   from("Company details", "/resources/about/locations", 3),
   entry("Company details: footer", "/", footer.split("\n")),
@@ -290,7 +290,7 @@ for (const p of kept) {
   if (text.length) { seen.add(p.title.toLowerCase()); faq.push(entry(p.title, p.path, text)); }
 }
 const EDGE: [string, RegExp, RegExp][] = [
-  ["Do you offer phone support?", /^\/contact$/, /no phone line|no published phone|email only|by email only/i],
+  ["Do you offer phone support?", /^\/contact-us$/, /no phone line|no published phone|email only|by email only/i],
   ["Do credits expire?", /^\/(organizations|resources)\//, /never expire/i],
   ["Is there a subscription?", /^\/(pricing|individuals)/, /no subscription|not a subscription|no recurring/i],
   ["Is the free trial really free?", /^\/(pricing|resources\/help)/, /trial is always free|trial is free|nothing to pay/i],
@@ -313,7 +313,7 @@ const faqs = section("9. Comprehensive FAQs and edge cases", faq.slice(0, 1500))
 
 // 10. Fallback rules (the first line is read by the assistant)
 const fallback = section("10. Strict fallback rules", [
-  "Fallback reply: Please [contact us](/contact) and our team will help you with this.",
+  "Fallback reply: Please [contact us](/contact-us) and our team will help you with this.",
   "",
   "- Answer only from this document. Do not guess, do not invent prices, features, policies or contact details.",
   "- If the answer is not in this document, give the fallback reply and point to the Contact page.",
@@ -340,7 +340,7 @@ const synonyms = section("11. Synonyms and keywords mapping", [
 // 12. Starter questions: shown before the first question, and offered again as follow-ups after an answer.
 // Each is kept only if the page that answers it exists; the page is stored so a follow-up is never about a page just shown.
 const STARTERS: [string, string, string][] = [
-  ["Getting started", "What is MyIQChecker?", "/resources/about"],
+  ["Getting started", "What is MyIQChecker?", "/resources/about-us"],
   ["Getting started", "How does it work?", "/individuals/for-individuals/how-it-works"],
   ["Features and functionality", "What is in the report?", "/individuals/results/sample-report"],
   ["Features and functionality", "Which skills does the test measure?", "/resources/help/which-sub-skills"],
@@ -350,8 +350,8 @@ const STARTERS: [string, string, string][] = [
   ["Integrations", "What integrations do you support?", "/organizations/integrations"],
   ["Security and privacy", "Where is my data stored?", "/resources/legal/data-location-and-security"],
   ["Security and privacy", "How is my data protected?", "/resources/trust/security"],
-  ["Support and demo booking", "How do I contact support?", "/contact"],
-  ["Support and demo booking", "How do I book a demo?", "/organizations/book-demo"],
+  ["Support and demo booking", "How do I contact support?", "/contact-us"],
+  ["Support and demo booking", "How do I book a demo?", "/organizations/book-a-demo"],
 ];
 const starters = (() => {
   const groups = new Map<string, [string, string][]>();

@@ -42,7 +42,7 @@ Triggers-mr: पुन्हा भेटू | पुन्हा भेटू�
 Reply-en: Thanks for stopping by. If you need anything else, I'm here. You can also reach the team from the Contact Us page.
 Reply-hi: आने के लिए धन्यवाद। कुछ और चाहिए तो मैं यहीं हूँ। आप Contact Us पेज से टीम तक भी पहुँच सकते हैं।
 Reply-mr: भेट दिल्याबद्दल धन्यवाद. आणखी काही हवे असल्यास मी इथेच आहे. तुम्ही Contact Us पेजवरून टीमशीही संपर्क साधू शकता.
-Links: /contact = Contact Us
+Links: /contact-us = Contact Us
 
 ## Confirmations
 Triggers-en: ok | okay | k | kk | got it | sure | great | perfect | understood | alright | fine | cool | nice | awesome | good | sounds good | makes sense | yes | yep | yeah | noted
@@ -67,7 +67,7 @@ Triggers-mr: तुम्ही कोण आहात | तू कोण आह
 Reply-en: I'm the MyIQChecker assistant, an automated helper rather than a person. I answer questions using the information published on this website.
 Reply-hi: मैं MyIQChecker का सहायक हूँ, कोई इंसान नहीं बल्कि एक स्वचालित सहायक। मैं इस वेबसाइट पर प्रकाशित जानकारी से सवालों के जवाब देता हूँ।
 Reply-mr: मी MyIQChecker चा सहाय्यक आहे, माणूस नाही तर एक स्वयंचलित सहाय्यक. मी या वेबसाइटवर प्रकाशित माहितीच्या आधारे प्रश्नांची उत्तरे देतो.
-Links: /contact = Contact Us
+Links: /contact-us = Contact Us
 
 ## What I can do
 Triggers-en: help | help me | i need help | can you help me | can you help | how can you help me | how can you help | what can you do | what can i ask you | what can i ask | what do you do | what can you help me with | how do you work | how to use you | i need assistance | assist me
@@ -100,4 +100,4 @@ Triggers-mr: मला माणसाशी बोलायचं आहे | �
 Reply-en: Of course. Please use the Contact Us page and our team will help you.
 Reply-hi: जी ज़रूर। कृपया Contact Us पेज का उपयोग करें, हमारी टीम आपकी मदद करेगी।
 Reply-mr: नक्कीच. कृपया Contact Us पेज वापरा, आमची टीम तुम्हाला मदत करेल.
-Links: /contact = Contact Us
+Links: /contact-us = Contact Us

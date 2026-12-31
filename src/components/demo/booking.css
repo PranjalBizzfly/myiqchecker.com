@@ -71,7 +71,8 @@ dialog .bk-top { padding-inline-end: 52px; }
 .bk-days button:disabled { opacity: .55; }
 .bk-days button:enabled { background: var(--bk-tint); color: var(--bk-link); font-weight: 700; }
 .bk-days button:enabled:hover { box-shadow: inset 0 0 0 1.5px var(--bk-accent); }
-.bk-days button[aria-pressed="true"] { background: var(--bk-accent); color: #fff; }
+.bk-days button[data-none="true"]:enabled { background: none; color: var(--ink); }
+.bk-days button:enabled[aria-pressed="true"] { background: var(--bk-accent); color: #fff; }
 .bk-days button[data-today="true"]::after { content: ""; position: absolute; inset: auto 0 12%; width: 5px; height: 5px; margin-inline: auto; border-radius: 50%; background: currentColor; }
 .bk-key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 16px; font-size: 13px; color: var(--muted); }
 .bk-key span { display: flex; align-items: center; gap: 8px; }
@@ -89,6 +90,7 @@ dialog .bk-top { padding-inline-end: 52px; }
 :root[data-theme="dark"] .bk-switch button[aria-pressed="true"] { background: var(--bk-line-2); }
 .bk-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 12px; }
 .bk-list > div { display: grid; gap: 8px; min-width: 0; }
+.bk-nothing { color: var(--ink-2); }
 .bk-slot { display: flex; gap: 8px; }
 .bk-slot button { display: flex; flex: 1; align-items: center; justify-content: center; gap: 8px; min-width: 0; min-height: 44px; padding: 0 8px; border: 1px solid var(--bk-line-2); border-radius: 12px; background: var(--surface); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .bk-slot button:hover { border-color: var(--bk-accent); background: var(--bk-tint); }

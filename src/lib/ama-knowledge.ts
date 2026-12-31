@@ -29,7 +29,7 @@ type Index = {
   starters: { category: string; items: { question: string; path: string }[] }[];
 };
 
-const DEFAULT_FALLBACK = "Please [contact us](/contact) and our team will help you with this.";
+const DEFAULT_FALLBACK = "Please [contact us](/contact-us) and our team will help you with this.";
 
 const STOP = new Set("a an and are as at be but by can do does did for from has have how i if in is it its me my of on or our so that the their them there these they this to us was we what when where which who why will with you your about tell please much many any some get got am im ive us".split(" "));
 
@@ -224,7 +224,7 @@ export function splitLinks(markdown: string): Answer {
 /** The reply when the document has no answer: the fallback line of section 10, linked to the Contact page. */
 export function notFound(): Answer {
   const { answer, links } = splitLinks(index().fallback);
-  return { answer, links: [{ label: "Contact Us", href: links[0]?.href ?? "/contact" }] };
+  return { answer, links: [{ label: "Contact Us", href: links[0]?.href ?? "/contact-us" }] };
 }
 
 /** The readable statements of a passage. Menus, link lists and headings are dropped, and an FAQ question
@@ -314,7 +314,7 @@ const TOPICS: Topic[] = [
   {
     key: "contact reach email call talk support sales",
     also: "team",
-    path: "/contact",
+    path: "/contact-us",
     link: "Contact Us",
     body: (p) => {
       const email = p.match(/[\w.+-]+@[\w-]+\.(com|in|org|net|io)/)?.[0];
@@ -366,7 +366,7 @@ function aboutAnswer(question: string): Answer | null {
   const named = !!name && [site, site.replace(/^my/, "")].some((n) => n.length > 3 && distance(name, n) <= (n.length > 7 ? 2 : 1));
   const pointed = !rest.length && words.length > 1 && words.some((w) => SUBJECT.includes(w));
   if (!named && !pointed) return null;
-  const about = [...pages.keys()].find((p) => /\/about$/.test(p));
+  const about = [...pages.keys()].find((p) => /\/about(-us)?$/.test(p));
   const body = about && statements(pageText(about)).slice(0, 3).map((x) => x.show).join("\n");
   return about && body ? ans(body, [about, "About Us"]) : null;
 }

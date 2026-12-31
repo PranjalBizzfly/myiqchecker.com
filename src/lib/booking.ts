@@ -16,7 +16,7 @@ export function startTimes(length: number): string[] {
   return out;
 }
 
-/** Every offered start (an instant in ms), in order. */
+/** Every offered start (an instant in ms) that is still to come, in order. The browser and /api/demo both ask here. */
 export function offeredStarts(length: number, now: number = Date.now()): number[] {
   if (!(DEMO.lengths as readonly number[]).includes(length)) return [];
   const today = dateIn(DEMO.timeZone, now);
@@ -27,7 +27,7 @@ export function offeredStarts(length: number, now: number = Date.now()): number[
     if (!(DEMO.days as readonly number[]).includes(weekday(day))) continue;
     for (const t of times) {
       const at = zonedToUtc(day, t, DEMO.timeZone);
-      if (timeIn(DEMO.timeZone, at) === t) out.push(at); // skips an hour that a clock change removes
+      if (at > now && timeIn(DEMO.timeZone, at) === t) out.push(at); // skips an hour that a clock change removes
     }
   }
   return out;

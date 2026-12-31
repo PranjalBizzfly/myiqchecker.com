@@ -25,8 +25,8 @@ export const DEMO = {
   /** Call lengths in minutes. */
   lengths: [15, 30, 45],
   defaultLength: 30,
-  /** Bookable window, counted from today in the business time zone. */
-  firstDay: 1,
+  /** Bookable days, counted from today (0 = today; times that have passed are never offered) */
+  firstDay: 0,
   lastDay: 45,
 
   /** `label` is what Salesforge receives; the page shows forms.booking.topics.<id>. */

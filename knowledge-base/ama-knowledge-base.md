@@ -12,7 +12,7 @@
 # 2. Product and platform overview
 
 ## Overview: About
-Path: /resources/about
+Path: /resources/about-us
 
 MyIQChecker is an image-based IQ assessment that's fair across languages, quick to take, and backed by a report worth reading.
 Mean 100, SD 15, range 40–200, with norms re-fit every quarter.
@@ -29,7 +29,7 @@ Our vision is an assessment people can understand, trust and use responsibly.
 MyIQChecker exists to provide an image-based IQ assessment that is fair across languages, quick to take and backed by a report worth reading.
 
 ## Overview: Know Your Real IQ In 20 Minutes.
-Path: /resources/about/myiqchecker
+Path: /resources/about/myiqchecker-overview
 
 A picture-based, language-independent IQ test with a published scoring formula.
 Try the free 20-question trial, then unlock a 10-page report with your composite IQ, percentile rank and sub-skill bands.
@@ -418,7 +418,7 @@ The full Privacy Policy at /privacy is the binding document and prevails over an
 # 7. Support, contact and demo booking
 
 ## Contact information
-Path: /contact
+Path: /contact-us
 
 - contact@myiqchecker.com: For anything: support, billing, organizations, partnerships or data requests. We reply within one business day.
 For organization pricing, partnerships, or anything the FAQ doesn't cover.
@@ -429,7 +429,7 @@ Refund requests are processed within 7 business days.
 After that, your bank or card provider typically takes another 5 to 10 business days to show the money.
 
 ## Contact form topics
-Path: /contact
+Path: /contact-us
 
 The contact form lets you choose a topic: General Question, Organization Pricing, Partnership, Help With My Account, Other.
 
@@ -458,7 +458,7 @@ This page shows what is covered and how to find the right article quickly.
 The help centre at /help is organised by task.
 
 ## Demo booking: Book a Demo
-Path: /organizations/book-demo
+Path: /organizations/book-a-demo
 
 Pick a date and time that suits you and the team will confirm it by email.
 The booking calendar needs JavaScript.
@@ -555,27 +555,27 @@ Currency is detected automatically from your country at signup.
 Supported currencies include INR, USD, GBP, EUR, AED, SGD and more.
 
 ## Is there a phone number?
-Path: /contact
+Path: /contact-us
 
 MyIQChecker handles support by email, Monday to Friday, 9:00 to 18:00 IST.
 Messages get a reply within one business day.
 
 ## My test stopped halfway. Have I lost my credit?
-Path: /contact
+Path: /contact-us
 
 Answers save automatically.
 If a test fails because of a platform issue, the credit is restored automatically.
 If it isn't, send us your test ID using the form above.
 
 ## I was invited by an employer or school. Who should I contact?
-Path: /contact
+Path: /contact-us
 
 For questions about why you were invited or what happens with your results, contact the organization that invited you.
 Your score and report are shared with them.
 For technical problems with the test itself, use the form above.
 
 ## Can I get organization pricing without talking to sales?
-Path: /contact
+Path: /contact-us
 
 Organization pricing is quoted by the sales team in your currency.
 Use the form above with the organization topic selected.
@@ -5122,46 +5122,46 @@ Path: /resources/about/mission-and-vision
 The full formula and the quality targets are published on the Science page.
 
 ## Curious about the maths?
-Path: /resources/about/myiqchecker
+Path: /resources/about/myiqchecker-overview
 
 The scoring formula is published in full.
 
 ## Testing a team?
-Path: /resources/about/myiqchecker
+Path: /resources/about/myiqchecker-overview
 
 Tell us your volume and we will quote your pool.
 
 ## Ready for step one?
-Path: /resources/about/myiqchecker
+Path: /resources/about/myiqchecker-overview
 
 Start with the free trial.
 
 ## Not sure which fits?
-Path: /resources/about/myiqchecker
+Path: /resources/about/myiqchecker-overview
 
 Tell us about your use case.
 
 ## How does the 8-day return work for organizations?
-Path: /resources/about/myiqchecker
+Path: /resources/about/myiqchecker-overview
 
 When you invite a candidate, a credit is reserved from your pool.
 If the candidate doesn't take the test within 8 days, the credit returns to the pool automatically.
 
 ## Can I assign different roles to my team?
-Path: /resources/about/myiqchecker
+Path: /resources/about/myiqchecker-overview
 
 Owners control billing, settings and members.
 Staff can invite candidates and view cohorts and reports, but never see billing.
 External cohort viewers see scores and reports only, with no personal data.
 
 ## Can I send credits to another organization?
-Path: /resources/about/myiqchecker
+Path: /resources/about/myiqchecker-overview
 
 An organization owner can transfer credits to a partner organization by its owner's email.
 There's no fee, transfers can be refunded within 7 days, and declined transfers return automatically.
 
 ## Ready To See Where You Really Stand?Ready To See Where You Really Stand?
-Path: /resources/about/myiqchecker
+Path: /resources/about/myiqchecker-overview
 
 Take the free 20-question trial.
 Unlock the full report whenever you are ready.
@@ -6256,7 +6256,7 @@ Email privacy@myiqchecker.com before setting one up if you have questions about 
 Path: /resources/help/creating-an-account
 
 The /for-organizations page describes credit pools, roles and bulk invites.
-Its contact route is via /contact, and teams above 500 candidates should email sales@myiqchecker.com.
+Its contact route is via /contact-us, and teams above 500 candidates should email sales@myiqchecker.com.
 The live site does not detail the organization signup steps, so ask sales@ or support@ if unsure.
 
 ## Why was my country detected incorrectly?
@@ -7645,12 +7645,12 @@ It is a useful summary, but it is only one way of describing a mind.
 IQ is a relative score, comparing you with a norm group.
 
 ## Do you offer phone support?
-Path: /contact
+Path: /contact-us
 
 MyIQChecker supports customers by email only.
 
 ## Which currencies do you support?
-Path: /resources/about/myiqchecker
+Path: /resources/about/myiqchecker-overview
 
 Supported currencies include INR, USD, GBP, EUR, AED, SGD and more.
 
@@ -7666,7 +7666,7 @@ Refunds depend on whether you are an individual or an organization and whether t
 
 # 10. Strict fallback rules
 
-Fallback reply: Please [contact us](/contact) and our team will help you with this.
+Fallback reply: Please [contact us](/contact-us) and our team will help you with this.
 - Answer only from this document. Do not guess, do not invent prices, features, policies or contact details.
 - If the answer is not in this document, give the fallback reply and point to the Contact page.
 - A greeting or casual message is handled by the separate small-talk document, never by guessing.
@@ -7690,7 +7690,7 @@ Fallback reply: Please [contact us](/contact) and our team will help you with th
 # 12. Suggested starter questions
 
 ### Getting started
-- What is MyIQChecker? | /resources/about
+- What is MyIQChecker? | /resources/about-us
 - How does it work? | /individuals/for-individuals/how-it-works
 
 ### Features and functionality
@@ -7710,8 +7710,8 @@ Fallback reply: Please [contact us](/contact) and our team will help you with th
 - How is my data protected? | /resources/trust/security
 
 ### Support and demo booking
-- How do I contact support? | /contact
-- How do I book a demo? | /organizations/book-demo
+- How do I contact support? | /contact-us
+- How do I book a demo? | /organizations/book-a-demo
 
 # 13. Source page text
 
@@ -8026,7 +8026,7 @@ Save 17%. Transfer one test to a friend.
 Organizations
 Custom
 Bulk credit pools that never expire. Quotes from sales.
-[Talk to sales →](/contact?topic=org)
+[Talk to sales →](/contact-us?topic=org)
 
 Published in USD and shown converted to your currency (≈). Organization pricing is quoted by the sales team.
 
@@ -8092,7 +8092,7 @@ FAQ
 ### Common questions
 Can't find your answer? We reply within one business day.
 [See all questions](/resources/help/faq)
-[Contact Us](/contact)
+[Contact Us](/contact-us)
 ?
 
 Is the trial really free?+
@@ -8150,14 +8150,14 @@ Submit question
 Every answer below was reviewed and published personally.
 
 ## Contact Us
-Path: /contact
+Path: /contact-us
 
 - [Home](/)
 - Contact Us
 Talk to our team
 
 For organization pricing, partnerships, or anything the FAQ doesn't cover.
-[Book a Demo](/organizations/book-demo)
+[Book a Demo](/organizations/book-a-demo)
 
 People, not just numbers
 
@@ -26909,7 +26909,7 @@ If your governance requires records beyond the 30-day log retention, keep a writ
 ### Assess candidates with one consistent, language-neutral test
 
 ## Book a Demo
-Path: /organizations/book-demo
+Path: /organizations/book-a-demo
 
 - [Home](/)
 - Book a Demo
@@ -30243,7 +30243,7 @@ Category
 Load more (13 left)
 
 ### Looking for something else?
-[Request an integration Tell us what you need to connect. Open](/contact)
+[Request an integration Tell us what you need to connect. Open](/contact-us)
 [Build on the API See what the REST API and webhooks cover. Open](/organizations/api-integrations)
 [See what the product does A walk through the test and report. Open](/individuals/for-individuals/how-it-works)
 [Learn more Guides for individuals and teams. Open](/individuals/guides)
@@ -31422,7 +31422,7 @@ Custom Quote, quoted in USD
 Credit pools
 Bulk pricing in your currency. Credits never expire. Above 500 candidates: bespoke pricing, SSO and white-label.
 Billing: bulk credit purchase, quoted by sales
-[Contact Sales](/contact?topic=org)
+[Contact Sales](/contact-us?topic=org)
 
 Verified prices are published in USD on myiqchecker.com. Your currency is detected from your country and shown as a converted amount; the exact price is confirmed at checkout. Organization pricing is quoted by our sales team in your currency.
 Offers & Deals
@@ -31680,7 +31680,7 @@ Gibraltar | GIB | Not reported | Reviewed Individually
 Korea, Dem. People's Rep. | PRK | Not reported | Reviewed Individually
 
 [How the guarantee works](/resources/about/fair-price-guarantee)
-[Request verification](/contact)
+[Request verification](/contact-us)
 
 Deals & Offers
 
@@ -31857,7 +31857,7 @@ If you are about to take a test, start with the guides. If you want background, 
 ### Curious how a picture-based test feels?
 
 ## About
-Path: /resources/about
+Path: /resources/about-us
 
 - [Home](/)
 - About
@@ -31940,7 +31940,7 @@ If an organization invites you, your score and report are shared with that organ
 Individuals buy single tests or a 3-pack. Organization credits never expire, and credits reserved for no-shows return after 8 days.
 
 [Take free test](/start)
-[Contact Us](/contact)
+[Contact Us](/contact-us)
 
 ### Ready to see where you stand?
 [Take free test](/start)
@@ -31949,7 +31949,7 @@ Individuals buy single tests or a 3-pack. Organization credits never expire, and
 Path: /resources/about/awards-and-recognition
 
 - [Home](/)
-- [About Us](/resources/about)
+- [About Us](/resources/about-us)
 - Awards & Recognition
 Company
 
@@ -32145,7 +32145,7 @@ We confirm your tier and the rate once rates are published.
 #### Rate Applied
 The approved rate is applied to your credit purchase at checkout.
 
-[Request Verification](/contact)
+[Request Verification](/contact-us)
 
 Discount Per Country
 
@@ -32383,13 +32383,13 @@ Korea, Dem. People's Rep. | PRK | Not reported | Reviewed Individually
 Tell us where you are based and we will confirm your tier.
 
 [Take The Free Test](/start)
-[Talk To Our Team](/contact)
+[Talk To Our Team](/contact-us)
 
 ## Leadership
 Path: /resources/about/leadership
 
 - [Home](/)
-- [About Us](/resources/about)
+- [About Us](/resources/about-us)
 - Leadership
 Company
 
@@ -32477,7 +32477,7 @@ On the Science, Privacy, Terms and Pricing pages, which change when the underlyi
 Path: /resources/about/locations
 
 - [Home](/)
-- [About Us](/resources/about)
+- [About Us](/resources/about-us)
 - Locations
 Company
 
@@ -32563,7 +32563,7 @@ Office addresses are not published at present. Please reach us by email or the c
 Path: /resources/about/mission-and-vision
 
 - [Home](/)
-- [About Us](/resources/about)
+- [About Us](/resources/about-us)
 - Mission & Vision
 About
 
@@ -32647,7 +32647,7 @@ The full formula and the quality targets are published on the Science page.
 ### Curious how a picture-based test feels?
 
 ## Know Your Real IQ In 20 Minutes.
-Path: /resources/about/myiqchecker
+Path: /resources/about/myiqchecker-overview
 
 MyIQChecker · Image-Based IQ Assessment
 
@@ -32770,7 +32770,7 @@ Credit TransfersOrganizationsSend credits to a partner organization by its owner
 #### Testing a team?
 Tell us your volume and we will quote your pool.
 
-[Talk To Sales](/contact?topic=org)
+[Talk To Sales](/contact-us?topic=org)
 [For Organizations](/organizations/for-organizations)
 
 Step by step
@@ -32875,7 +32875,7 @@ Use it as a benchmark across an international cohort.
 #### Not sure which fits?
 Tell us about your use case.
 
-[Contact Us](/contact)
+[Contact Us](/contact-us)
 
 Pricing
 
@@ -32897,7 +32897,7 @@ $9.99 3-pack · save 17% · transfer 1 to a friend. Full 10-page report with lif
 #### Organizations
 Credit pools
 Bulk pricing in your currency. Credits never expire. Above 500 candidates: bespoke pricing, SSO and white-label.
-[Contact Sales](/contact?topic=org)
+[Contact Sales](/contact-us?topic=org)
 
 See [full pricing](/pricing) and the [Fair Price Guarantee](/resources/about/fair-price-guarantee).
 
@@ -32937,7 +32937,7 @@ Get started
 ### Ready To See Where You Really Stand?Ready To See Where You Really Stand?
 Take the free 20-question trial. Unlock the full report whenever you are ready.
 [Take The Free Test](/start)
-[Talk To Our Team](/contact)
+[Talk To Our Team](/contact-us)
 
 MyIQCheckerImage-based, language-independent IQ assessment for individuals and the organizations that test them.
 [Create Account](/signup)
@@ -32953,8 +32953,8 @@ MyIQCheckerImage-based, language-independent IQ assessment for individuals and t
 
 #### Company
 
-- [About Us](/resources/about)
-- [Contact Us](/contact)
+- [About Us](/resources/about-us)
+- [Contact Us](/contact-us)
 - [Awards & Recognition](/resources/about/recognition)
 
 #### Resources
@@ -32984,7 +32984,7 @@ Try the free 20-question testPricing
 Path: /resources/about/our-story
 
 - [Home](/)
-- [About Us](/resources/about)
+- [About Us](/resources/about-us)
 - Our Story
 About
 
@@ -33197,7 +33197,7 @@ A B2B marketplace that lists and ranks agencies by service.
 
 ### Using MyIQChecker?
 Honest feedback helps us improve. Tell us how MyIQChecker works for you or your team.
-[Share Your Feedback](/contact)
+[Share Your Feedback](/contact-us)
 
 ## Site Map
 Path: /resources/about/site-map
@@ -33254,19 +33254,19 @@ Deals & Offers20
 - [Science](/learn/platform/science)
 - [How It Works](/individuals/for-individuals/how-it-works)
 - [FAQ](/resources/help/faq)
-- [About Us](/resources/about)
-- [Contact Us](/contact)
-- [Book a Demo](/organizations/book-demo)
+- [About Us](/resources/about-us)
+- [Contact Us](/contact-us)
+- [Book a Demo](/organizations/book-a-demo)
 - [Privacy Policy](/resources/legal/privacy-policy)
 - [Terms Of Service](/resources/legal/terms-of-service)
 - [Refund Policy](/resources/legal/refund-policy)
 - [Free Sample Test](/individuals/for-individuals/free-sample-test)
-- [Ask Me Anything](/resources/ama)
+- [Ask Me Anything](/resources/ask-me-anything)
 - [Site Map](/resources/about/site-map)
 - [Our Other Products](/resources/about/our-other-products)
 - [Awards & Recognition](/resources/about/recognition)
 - [Fair Price Guarantee](/resources/about/fair-price-guarantee)
-- [MyIQChecker Overview](/resources/about/myiqchecker)
+- [MyIQChecker Overview](/resources/about/myiqchecker-overview)
 - [Integrations](/organizations/integrations)
 
 ### Platform
@@ -33787,7 +33787,7 @@ Deals & Offers20
 Path: /resources/about/team
 
 - [Home](/)
-- [About Us](/resources/about)
+- [About Us](/resources/about-us)
 - Team
 Company
 
@@ -33869,7 +33869,7 @@ Openings are posted when available. You can send an introduction to contact@myiq
 Path: /resources/about/values
 
 - [Home](/)
-- [About Us](/resources/about)
+- [About Us](/resources/about-us)
 - Values
 About
 
@@ -34259,7 +34259,7 @@ Specific rewards and conditions are confirmed in writing if your application is 
 [Take free test](/start)
 
 ## Ask Me Anything
-Path: /resources/ama
+Path: /resources/ask-me-anything
 
 - [Home](/)
 - Ask Me Anything
@@ -39047,7 +39047,7 @@ Can I set up an account for my child?+
 The minimum age is 13, and anyone under 18 needs a parent or guardian's consent. The live site does not describe parent-managed accounts. Email privacy@myiqchecker.com before setting one up if you have questions about consent.
 
 Can I create an organization account myself?+
-The /for-organizations page describes credit pools, roles and bulk invites. Its contact route is via /contact, and teams above 500 candidates should email sales@myiqchecker.com. The live site does not detail the organization signup steps, so ask sales@ or support@ if unsure.
+The /for-organizations page describes credit pools, roles and bulk invites. Its contact route is via /contact-us, and teams above 500 candidates should email sales@myiqchecker.com. The live site does not detail the organization signup steps, so ask sales@ or support@ if unsure.
 
 Why was my country detected incorrectly?+
 Country is auto-detected, which can be thrown off by travel or networks routed through another country. It mainly affects the currency shown at checkout. If it is wrong, email billing@myiqchecker.com before paying, with your account email and actual country.
@@ -39329,7 +39329,7 @@ How your data is used, how to report a security problem, and how to reach the te
 - [Contacting support](/resources/help/contacting-support)
 
 [Browse the help centre](/resources/help)
-[Contact Us](/contact)
+[Contact Us](/contact-us)
 
 ## How My Data Is Used
 Path: /resources/help/how-my-data-is-used
@@ -41692,7 +41692,7 @@ You can ask to access, export, correct or delete your data, or withdraw consent,
 - [Summary: data location and security Where data is stored and how it's protected.](/resources/legal/data-location-and-security)
 - [Summary: children's privacy and age Age limits and deletion requests.](/resources/legal/childrens-privacy-and-age)
 - [Help: how my data is used A short help-centre answer.](/resources/help/how-my-data-is-used)
-- [Contact the team Privacy requests go to privacy@myiqchecker.com.](/contact)
+- [Contact the team Privacy requests go to privacy@myiqchecker.com.](/contact-us)
 
 Questions about this policy? Contact legal@myiqchecker.com.
 
@@ -41829,7 +41829,7 @@ The free trial costs nothing, so there is nothing to refund for it.
 - [Summary: credits and account terms How credits work under the Terms.](/resources/legal/credits-and-account-terms)
 - [Summary: chargebacks and disputes What to do before disputing a charge.](/resources/legal/chargebacks-and-disputes)
 - [Terms of Service The full rules for using MyIQChecker.](/resources/legal/terms-of-service)
-- [Contact the team Billing, support and general addresses in one place.](/contact)
+- [Contact the team Billing, support and general addresses in one place.](/contact-us)
 
 Questions about this policy? Contact legal@myiqchecker.com.
 

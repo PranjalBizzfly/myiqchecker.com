@@ -41,7 +41,7 @@ export function MqFooter() {
             </div>
             <div className="mq-f-social">
               {SOCIAL_LINKS.map((s) => (
-                <a key={s.network} href={s.url ?? undefined} target="_blank" rel="noopener noreferrer" aria-label={`MyIQChecker on ${s.label}`} data-network={s.network} className="social-icon"><SocialIcon name={s.network} className="size-[18px]" /></a>
+                <a key={s.network} href={s.url ?? undefined} {...(s.network === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" })} aria-label={s.network === "email" ? s.label : `MyIQChecker on ${s.label}`} data-network={s.network} className="social-icon"><SocialIcon name={s.network} className="size-[18px]" /></a>
               ))}
             </div>
           </div>
