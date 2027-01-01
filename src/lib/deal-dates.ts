@@ -4,7 +4,6 @@
  * `today` must be the date in the business time zone: see useToday() and businessToday() in ./today.
  */
 import { OFFERS, type Offer } from "@/content/offers";
-import { addDays } from "@/lib/time";
 
 export type DatedOffer = Offer & { start: string; end: string };
 export type DealStatus = "live" | "upcoming";
@@ -30,12 +29,8 @@ export function currentDeals(today: string, upcoming = 3, offers: Offer[] = OFFE
   return [...live.map((offer) => ({ offer, status: "live" as const })), ...next.map((offer) => ({ offer, status: "upcoming" as const }))];
 }
 
-/** How far ahead the Deals & Offers page looks: a campaign that has just ended does not come back at once with next year's dates. */
-export const UPCOMING_DAYS = 90;
-
-/** The Deals & Offers page: live campaigns, then those starting within UPCOMING_DAYS. */
-export const pageDeals = (today: string, offers: Offer[] = OFFERS): Deal[] =>
-  currentDeals(today, Infinity, offers).filter((d) => d.offer.start <= addDays(today, UPCOMING_DAYS));
+/** The Deals & Offers page: every listed campaign, the live ones first, then the others by their next start date. */
+export const pageDeals = (today: string, offers: Offer[] = OFFERS): Deal[] => currentDeals(today, Infinity, offers);
 
 /** The footer's rows: at most two live deals, then the next three. */
 export function footerDeals(today: string, offers: Offer[] = OFFERS): Deal[] {

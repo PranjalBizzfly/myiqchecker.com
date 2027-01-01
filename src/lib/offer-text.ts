@@ -1,6 +1,7 @@
 /** An offer's dates and instants. Plain functions, for Server and Client Components. */
 import { DEMO } from "@/content/demo";
-import type { Offer } from "@/content/offers";
+import { t } from "@/content/deal-texts";
+import { offerCode, type Offer } from "@/content/offers";
 import type { DatedOffer } from "./deal-dates";
 import { addDays, zonedToUtc } from "./time";
 
@@ -14,4 +15,7 @@ const fmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", y
 export const offerPeriod = (o: DatedOffer) => ({ start: fmt.format(Date.parse(`${o.start}T00:00:00Z`)), end: fmt.format(Date.parse(`${o.end}T00:00:00Z`)), zone: DEMO.timeZoneAbbr });
 
 /** An offer's visible texts (src/content/offers.ts). */
-export const offerText = (o: Offer) => ({ name: o.name, title: o.title, description: o.description, badge: o.badge, cta: o.ctaLabel, discount: o.discount });
+export function offerText(o: Offer) {
+  const code = offerCode(o);
+  return { name: o.name, title: o.title, description: o.description, badge: o.badge, cta: o.ctaLabel, discount: code ? t("deals.percentOff", { percent: code.percent }) : undefined };
+}

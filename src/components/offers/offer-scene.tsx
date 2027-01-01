@@ -133,8 +133,8 @@ export function OfferScene({ theme, badge, pack }: { theme: OfferTheme; badge: s
             </>
           }
         />
-        {/* Foil band: the scroll carries it across the card, and the mouse moves it a little further */}
-        {!still && <motion.span className="os-sweep" style={{ x: sweep }} aria-hidden><i /></motion.span>}
+        {/* Foil band: the scroll carries it across the card, and the mouse moves it a little further; hidden in CSS with reduced motion */}
+        <motion.span className="os-sweep" style={{ x: sweep }} aria-hidden><i /></motion.span>
       </div>
     </TiltCard>
   );

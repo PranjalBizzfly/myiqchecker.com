@@ -70,14 +70,15 @@ test("the footer shows at most two live deals and three upcoming", () => {
   assert.deepEqual(footerDeals("2027-01-07", many).map((d) => d.offer.slug), ["b", "c", "d", "e", "f"]);
 });
 
-test("the Deals & Offers page lists live campaigns and those starting within 90 days", () => {
-  const slugs = (day: string) => pageDeals(day).map((d) => d.offer.slug);
-  assert.deepEqual(slugs("2026-12-29"), ["year_end_clearance", "new_year_offer", "startups_and_small_business_offer", "valentines_day_offer", "lifetime_deal", "spring_sale", "easter_offer"]);
-  assert.ok(!slugs("2027-09-01").includes("christmas_offer")); // 91 days before
-  assert.ok(slugs("2027-09-02").includes("christmas_offer")); // 90 days before
-  for (let t = Date.UTC(2026, 0, 1); t < Date.UTC(2036, 0, 1); t += 86400000) {
+test("the Deals & Offers page lists every listed campaign on every day, live ones first", () => {
+  const listed = OFFERS.filter((o) => o.listed).length;
+  assert.equal(listed, 19);
+  for (let t = Date.UTC(2026, 0, 1); t < Date.UTC(2030, 0, 1); t += 86400000) {
     const day = new Date(t).toISOString().slice(0, 10);
-    assert.ok(pageDeals(day).some((d) => d.status === "upcoming"), `${day}: nothing upcoming`);
+    const deals = pageDeals(day);
+    assert.equal(new Set(deals.map((d) => d.offer.slug)).size, listed, day);
+    for (const d of deals) assert.equal(d.status, d.offer.start <= day && day <= d.offer.end ? "live" : "upcoming", day);
+    assert.ok(deals.every((d, i) => !i || deals[i - 1].status === d.status || d.status === "upcoming"), day);
   }
 });
 

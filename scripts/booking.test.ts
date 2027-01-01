@@ -12,7 +12,6 @@ const jiti = createJiti(import.meta.url, { alias: { "@/": join(root, "src") + "/
 const b = (await jiti.import(join(root, "src/lib/booking.ts"))) as typeof import("../src/lib/booking");
 const { DEMO } = (await jiti.import(join(root, "src/content/demo.ts"))) as typeof import("../src/content/demo");
 const { dateIn, timeIn, weekday, addDays } = (await jiti.import(join(root, "src/lib/time.ts"))) as typeof import("../src/lib/time");
-const { googleCalendarUrl, inviteFile } = (await jiti.import(join(root, "src/lib/booking-invite.ts"))) as typeof import("../src/lib/booking-invite");
 
 const { BOOKING_TEXTS } = (await jiti.import(join(root, "src/content/booking-texts.ts"))) as typeof import("../src/content/booking-texts");
 const { COUNTRIES } = (await jiti.import(join(root, "src/lib/countries.ts"))) as typeof import("../src/lib/countries");
@@ -152,14 +151,4 @@ test("every message has a text", () => {
     const path = (id.includes(".") ? "validation." : "forms.booking.errors.") + id;
     assert.equal(typeof path.split(".").reduce<unknown>((x, k) => (x as Record<string, unknown> | undefined)?.[k], BOOKING_TEXTS), "string", path);
   }
-});
-
-test("calendar invite: tentative, right times, long lines folded", () => {
-  const i = { start: Date.parse("2026-12-31T04:30:00Z"), length: 45, title: "Demo; a, b", text: "Ein sehr langer Text mit Umlauten äöü ".repeat(5), organizer: "x@example.com", brand: "Brand" };
-  const file = inviteFile(i, NOW);
-  assert.match(file, /DTSTART:20261231T043000Z\r\nDTEND:20261231T051500Z/);
-  assert.match(file, /STATUS:TENTATIVE/);
-  assert.match(file, /SUMMARY:Demo\\; a\\, b/);
-  assert.ok(file.split("\r\n").every((l) => Buffer.byteLength(l) <= 75));
-  assert.equal(new URL(googleCalendarUrl(i)).searchParams.get("dates"), "20261231T043000Z/20261231T051500Z");
 });

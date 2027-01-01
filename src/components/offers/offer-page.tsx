@@ -11,6 +11,7 @@ import { t } from "@/content/deal-texts";
 import { DEALS_PATH } from "@/lib/nav";
 import { offerText } from "@/lib/offer-text";
 import { SITE } from "@/lib/site";
+import { ByStatus, ClaimCta, OfferCode } from "./offer-claim";
 import { FlipCard, Magnetic, OfferDeck } from "./offer-fx";
 import { LitHeading, ProductStage, Statement, StepRail, StickyCta, Tour, type TourItem } from "./offer-landing";
 import { Question, ReportSheet, type MockTexts } from "./offer-mock";
@@ -38,10 +39,10 @@ const TERM_ICONS = [Sparkles, Coins, FileCheck2, Receipt, InfinityIcon, RotateCc
 const QUOTES: string[] = ["Tomás L.", "Mei C.", "Rin O."];
 
 /** The two buttons that close a section: the main action in the offer's colours and one step to read more. */
-function Actions({ go, more }: { go: { href: string; label: string }; more?: { href: string; label: string } }) {
+function Actions({ go, more }: { go: ReactNode; more?: { href: string; label: string } }) {
   return (
     <div className="cn-cta">
-      <Magnetic><Link href={go.href} className="cn-go of-foil">{go.label} <ArrowRight className="size-5 rtl:rotate-180" aria-hidden /></Link></Magnetic>
+      <Magnetic>{go}</Magnetic>
       {more && <Magnetic><Button href={more.href} variant="secondary">{more.label}</Button></Magnetic>}
     </div>
   );
@@ -79,13 +80,15 @@ export function OfferPageView({ offer }: { offer: Offer }) {
   const tour = parts.map((p, i) => ({ ...p, name: names[i] }));
   const row = (k: string) => t(`pricing.compare.rows.${k}`);
   const plans = [
-    { id: "trial", price: t("home.pricing.plans.trial.coin"), points: [t("home.hero.facts.length"), t("home.hero.facts.noCard")], href: SITE.app.start, cta: t("home.pricing.plans.trial.cta") },
-    { id: "single", price: <Price item="single" />, points: [row("report"), row("compareAttempts"), row("payPerTest")], href: SITE.app.signup, cta: t("header.getStarted") },
-    { id: "pack", price: <Price item="pack" />, points: [row("report"), ...common.compare.filter((r) => !r.single).map((r) => r.label)], href: SITE.app.signup, cta: t("header.getStarted") },
-    { id: "org", price: t("home.pricing.plans.org.price"), points: ["pooledCredits", "brandedReports", "inviteLinks", "roles"].map(row), href: "/contact?topic=org", cta: t("home.pricing.plans.org.cta") },
+    { id: "trial", price: t("home.pricing.plans.trial.coin"), points: [t("home.hero.facts.length"), t("home.hero.facts.noCard")], go: <ByStatus slug={offer.slug} live={<Button href={SITE.app.start} variant="secondary">{t("home.pricing.plans.trial.cta")}</Button>} other={<Button href="/free-sample-test" variant="secondary">{t("home.hero.sampleQuestions")}</Button>} /> },
+    { id: "single", price: <Price item="single" />, points: [row("report"), row("compareAttempts"), row("payPerTest")], go: <ClaimCta slug={offer.slug} plan="single" className="of-plan-go" /> },
+    { id: "pack", price: <Price item="pack" />, points: [row("report"), ...common.compare.filter((r) => !r.single).map((r) => r.label)], go: <ClaimCta slug={offer.slug} plan="pack" className="of-plan-go" /> },
+    { id: "org", price: t("home.pricing.plans.org.price"), points: ["pooledCredits", "brandedReports", "inviteLinks", "roles"].map(row), go: <Button href="/contact?topic=org" variant="secondary">{t("home.pricing.plans.org.cta")}</Button> },
   ];
-  const buy = { href: SITE.app.signup, label: t("header.getStarted") };
-  const trial = { href: SITE.app.start, label: t("home.hero.startTest") };
+  const buy = <ClaimCta slug={offer.slug} className="cn-go of-foil" />;
+  const goTo = (href: string, label: string) => <Link href={href} className="cn-go of-foil">{label} <ArrowRight className="size-5 rtl:rotate-180" aria-hidden /></Link>;
+  // An offer that has not started leads to the sample questions, not into the sign-up
+  const trial = <ByStatus slug={offer.slug} live={goTo(SITE.app.start, t("home.hero.startTest"))} other={goTo("/free-sample-test", t("home.hero.sampleQuestions"))} />;
   const cell = (yes: boolean) => {
     const Icon = yes ? Check : Minus;
     return (
@@ -108,8 +111,9 @@ export function OfferPageView({ offer }: { offer: Offer }) {
             {text.discount && <p className="of-discount">{text.discount}</p>}
             <p className="cn-lead">{page.intro}</p>
             <OfferStatus slug={offer.slug} />
+            <OfferCode slug={offer.slug} />
             <div className="cn-actions">
-              <Magnetic><a href={SITE.app.signup} className="cn-go of-foil">{t("header.getStarted")} <ArrowRight className="size-5 rtl:rotate-180" aria-hidden /></a></Magnetic>
+              <Magnetic><ClaimCta slug={offer.slug} className="cn-go of-foil" /></Magnetic>
               <Magnetic><Button href="#of-plans" variant="secondary">{t("deals.seePricing")}</Button></Magnetic>
             </div>
             <ul className="cn-facts">
@@ -131,7 +135,7 @@ export function OfferPageView({ offer }: { offer: Offer }) {
         <section className="cn-sec" aria-labelledby="of-how">
           <LitHeading id="of-how" eyebrow={t("home.process.eyebrow")} title={t("home.process.title")} />
           <StepRail steps={STEPS.map((id) => ({ title: t(`home.process.steps.${id}.title`), text: t(`home.process.steps.${id}.text`) }))} />
-          <Actions go={trial} more={{ href: "/free-sample-test", label: t("home.hero.sampleQuestions") }} />
+          <Actions go={trial} more={{ href: "/how-it-works", label: t("home.skills.learnMore") }} />
         </section>
 
         <section className="cn-sec" aria-labelledby="of-plans">
@@ -146,7 +150,7 @@ export function OfferPageView({ offer }: { offer: Offer }) {
                   <p className="cn-plan-text">{t(`home.pricing.plans.${p.id}.text`)}</p>
                   <ul>{p.points.map((x) => <li key={x}><Check className="size-4" aria-hidden />{x}</li>)}</ul>
                   {p.id === "org" && <p className="cn-plan-quote"><CustomQuote /></p>}
-                  <Button href={p.href} variant={p.id === "pack" ? "primary" : "secondary"}>{p.cta}</Button>
+                  {p.go}
                 </article>
               </ScrollReveal>
             ))}
@@ -252,7 +256,7 @@ export function OfferPageView({ offer }: { offer: Offer }) {
             <h2 id="of-cta-h"><span className="cn-ink">{text.title}</span></h2>
             <p>{text.description}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Magnetic><a href={SITE.app.signup} className="cn-go of-foil">{t("header.getStarted")} <ArrowRight className="size-5 rtl:rotate-180" aria-hidden /></a></Magnetic>
+              <Magnetic><ClaimCta slug={offer.slug} className="cn-go of-foil" /></Magnetic>
               <Magnetic><Button href={DEALS_PATH} variant="secondary">{t("deals.allDeals")}</Button></Magnetic>
             </div>
           </Statement>

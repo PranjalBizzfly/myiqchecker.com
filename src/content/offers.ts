@@ -6,7 +6,7 @@
  * `dates` gives the start and end day for a year ("YYYY-MM-DD", both inclusive, business time zone), so
  * campaigns repeat every year without edits. An offer is never marked live or upcoming by hand: the status is
  * worked out from these dates (src/lib/deal-dates.ts), so an offer cannot stay "live" after it ends.
- * `discount` is shown only when filled in with an approved value.
+ * Codes and discounts are in OFFER_CODES below; they reach the public site only when OFFER_CODES_APPROVED is true.
  *
  * A campaign without dates (null) has its page, but is not listed anywhere until dates are filled in here.
  */
@@ -42,7 +42,6 @@ export type Offer = {
   name: string;
   title: string;
   description: string;
-  discount?: string;
   /** null: not scheduled, so never live, upcoming or listed */
   dates: ((year: number) => OfferDates) | null;
   ctaLabel: string;
@@ -84,5 +83,39 @@ export const OFFERS: Offer[] = [
 
 /** Pages of invitation-only campaigns and of campaigns without dates: reachable by their address, left out of every list, the search and the sitemap. */
 export const UNLISTED_PATHS = new Set(OFFERS.filter((o) => !o.listed || !o.dates).map((o) => o.href));
+
+/**
+ * Each offer's own code and its percentage off the regular price of the paid plans (single test and 3-pack).
+ * DRAFT VALUES, not yet approved by the owner. Before setting OFFER_CODES_APPROVED to true, create the same code with
+ * the same percentage and dates in the live app, which charges the customer. Until then the public site shows no code
+ * and no lower price; `next dev` (or a build with NEXT_PUBLIC_OFFER_CODES=preview) shows the drafts for testing.
+ * An offer without an entry has no code: the Secret Deal's terms come with its invitation.
+ */
+export const OFFER_CODES_APPROVED: boolean = false;
+export const OFFER_CODES: Partial<Record<OfferSlug, { code: string; percent: number }>> = {
+  christmas_offer: { code: "XMAS25", percent: 25 },
+  boxing_day_offer: { code: "BOXING20", percent: 20 },
+  year_end_clearance: { code: "YEAREND30", percent: 30 },
+  new_year_offer: { code: "NEWYEAR25", percent: 25 },
+  startups_and_small_business_offer: { code: "STARTUP20", percent: 20 },
+  valentines_day_offer: { code: "LOVE15", percent: 15 },
+  lifetime_deal: { code: "LIFETIME20", percent: 20 },
+  spring_sale: { code: "SPRING15", percent: 15 },
+  easter_offer: { code: "EASTER15", percent: 15 },
+  founders_day_offer: { code: "FOUNDERS20", percent: 20 },
+  world_productivity_day_offer: { code: "FOCUS15", percent: 15 },
+  summer_sale: { code: "SUMMER15", percent: 15 },
+  flash_sale: { code: "FLASH30", percent: 30 },
+  back_to_business_offer: { code: "BUSINESS20", percent: 20 },
+  anniversary_offer: { code: "BIRTHDAY25", percent: 25 },
+  halloween_offer: { code: "SPOOKY15", percent: 15 },
+  singles_day_offer: { code: "SINGLES11", percent: 11 },
+  black_friday_offer: { code: "BLACK40", percent: 40 },
+  cyber_monday_offer: { code: "CYBER35", percent: 35 },
+};
+const codesOn = OFFER_CODES_APPROVED || process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_OFFER_CODES === "preview";
+
+/** The offer's code and discount, or null when it has none that may be shown. */
+export const offerCode = (o: { slug: OfferSlug }) => (codesOn && OFFER_CODES[o.slug]) || null;
 
 export const offerBySlug = (slug: string) => OFFERS.find((o) => o.slug === slug);

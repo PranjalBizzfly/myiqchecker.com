@@ -71,7 +71,7 @@ export function DemoModal() {
       <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="absolute inset-e-3 top-3 z-40 flex size-11 items-center justify-center rounded-full border border-line bg-surface text-ink hover:border-brand sm:inset-e-4 sm:top-4">
         <X className="size-4" aria-hidden />
       </button>
-      <BookingFlow key={round} popup onClose={() => setOpen(false)} onDone={() => { finished.current = true; }} />
+      <BookingFlow key={round} popup onDone={() => { finished.current = true; }} />
     </dialog>
   );
 }

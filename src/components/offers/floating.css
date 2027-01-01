@@ -37,7 +37,17 @@
 .offer-card:hover::after { transform: translateX(120%); }
 .offer-art { position: absolute; right: -.5rem; top: -.5rem; width: 6rem; height: 6rem; opacity: .16; }
 .offer-flake { position: absolute; width: 1.1rem; height: 1.1rem; opacity: .35; }
-.offers-card .offer-card { padding: 1.5rem; }
+.offers-card .offer-card { padding: 1.35rem; }
+/* Popup card: badge and discount on one line, then title, text, dates, the code and the claim button */
+.offer-top { position: relative; display: flex; align-items: center; gap: .75rem; padding-inline-end: 3.5rem; }
+.offer-off { flex: none; padding: .35rem .75rem; border-radius: 999px; background: linear-gradient(100deg, #ffe9ad, #f7c64b); color: #2b1d00; font-size: 12px; font-weight: 800; letter-spacing: .03em; line-height: 1.2; text-transform: uppercase; box-shadow: 0 6px 16px -8px rgb(247 198 75 / .9); }
+.offers-card .offer-title { max-width: none; font-size: 1.45rem; }
+.offers-card .offer-desc { max-width: none; }
+.offer-claim { position: relative; z-index: 1; display: grid; gap: .65rem; margin-top: 1.1rem; }
+.offer-more { justify-self: center; display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .5rem; font-size: .8rem; font-weight: 600; color: #c3ccff; text-underline-offset: 3px; }
+.offer-more:hover { color: #fff; text-decoration: underline; }
+/* The code and buttons sit inside the card: no lift or shine while using them */
+.offers-card .offer-card:has(.offer-claim):hover { translate: none; }
 .offer-badge { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .75rem; border: 1px solid rgb(255 255 255 / .3); border-radius: 999px; background: rgb(255 255 255 / .14); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .offer-title { position: relative; margin-top: .9rem; max-width: 20rem; font-size: 1.75rem; line-height: 1.15; font-weight: 800; letter-spacing: -.02em; }
 .offer-desc { position: relative; margin-top: .75rem; max-width: 19rem; font-size: .9rem; line-height: 1.6; opacity: .92; }

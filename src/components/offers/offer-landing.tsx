@@ -2,15 +2,14 @@
 
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
-import { ArrowRight } from "lucide-react";
 import Link from "@/components/link";
 import { offerBySlug, type OfferTheme } from "@/content/offers";
 import { t } from "@/content/deal-texts";
 import { offerEndsAt, offerStartsAt, offerText } from "@/lib/offer-text";
 import { useNowSeconds } from "@/lib/offers";
-import { SITE } from "@/lib/site";
 import { ApiView, LanguageView, Question, ReportSheet, type MockTexts, type QuestionKind } from "./offer-mock";
 import { OfferScene } from "./offer-scene";
+import { ClaimCta } from "./offer-claim";
 import { useDeal } from "./seasonal-deals";
 
 /** Where each layer of the stage rests, and where the scroll takes it: turn in degrees, x and y in px */
@@ -183,7 +182,7 @@ export function StickyCta({ slug }: { slug: string }) {
         <div className="cn-bar-in">
           {offer && <p className="cn-bar-name">{offerText(offer).title}</p>}
           {deal && known && now > 0 && <p className="cn-bar-clock"><span>{t(live ? "deals.endsIn" : "deals.startsIn")}</span> <b dir="ltr">{clock}</b></p>}
-          <a href={SITE.app.signup} className="cn-go of-foil">{t("header.getStarted")} <ArrowRight className="size-4 rtl:rotate-180" aria-hidden /></a>
+          <ClaimCta slug={slug} className="cn-go of-foil" />
         </div>
       </div>
   );

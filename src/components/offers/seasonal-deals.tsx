@@ -37,7 +37,7 @@ export function OffersButton() {
   );
 }
 
-function StatusPill({ status }: { status: DealStatus }) {
+export function StatusPill({ status }: { status: DealStatus }) {
   return <span className="of-foil of-pill" data-status={status}>{t(status === "live" ? "deals.live" : "deals.upcoming")}</span>;
 }
 

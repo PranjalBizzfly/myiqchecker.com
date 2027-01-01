@@ -30,6 +30,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { NAV, SITE, type NavIcon, type NavItem } from "@/lib/site";
+import { usePlan, useRememberedCode } from "@/lib/applied-offer";
+import { isPlan, startHref } from "@/lib/offer-code";
 import { Logo } from "./logo";
 import { PanelHead, SingleGroupPanel, triggerAria, useDropdown } from "./nav-dropdown";
 import { ThemeToggle } from "./theme-toggle";
@@ -85,6 +87,10 @@ export function Header() {
   const { open: openGroup, setRoot, close, closeSoon, keep, trig, panelProps } = useDropdown("mega-menu");
   // Close menus whenever the route changes (state adjusted during render, per React guidance)
   const pathname = toPath(usePathname());
+  // A claimed offer stays with the visitor on every page
+  const offerCode = useRememberedCode();
+  const offerPlan = usePlan();
+  const signup = offerCode ? startHref(offerCode, isPlan(offerPlan) ? offerPlan : undefined) : SITE.app.signup;
   const [lastPath, setLastPath] = useState(pathname);
   if (pathname !== lastPath) {
     setLastPath(pathname);
@@ -203,7 +209,7 @@ export function Header() {
               Sign In
             </a>
             <a
-              href={SITE.app.signup}
+              href={signup}
               className="group hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-linear-to-r from-brand to-[#7a5ae0] h-9 pl-3.5 pr-1 text-[13px] font-semibold text-white shadow-[0_8px_28px_-6px_rgba(122,90,224,0.75)] transition hover:brightness-110 min-[1400px]:flex"
             >
               Get Started
@@ -376,7 +382,7 @@ export function Header() {
               <a href={SITE.app.login} className="flex-1 rounded-full border border-line py-2.5 text-center text-sm font-semibold">
                 Sign In
               </a>
-              <a href={SITE.app.signup} className="flex-1 rounded-full bg-brand py-2.5 text-center text-sm font-semibold text-white">
+              <a href={signup} className="flex-1 rounded-full bg-brand py-2.5 text-center text-sm font-semibold text-white">
                 Get Started
               </a>
             </div>

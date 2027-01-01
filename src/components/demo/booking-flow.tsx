@@ -4,13 +4,12 @@ import "./booking.css";
 import { Fragment, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import examples from "libphonenumber-js/examples.mobile.json";
 import { getExampleNumber, type CountryCode } from "libphonenumber-js/max";
-import { ArrowLeft, CalendarPlus, Check, ChevronLeft, ChevronRight, Clock, Download, Globe, LoaderCircle, Plus, UsersRound, Video, X } from "lucide-react";
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, Clock, Globe, LoaderCircle, Plus, UsersRound, Video, X } from "lucide-react";
 import Link from "@/components/link";
 import { Logo } from "@/components/logo";
 import { salesforgeTracking } from "@/components/salesforge-tracking";
 import { DEMO } from "@/content/demo";
 import { BOOKING_FIELDS, NOTES_MAX, emailSuggestion, fieldError, guestsError, normalizeBooking, offeredStarts, phoneLengths, readPhone, startsByDay, typingError, validateBooking, type BookingErrors, type BookingField, type BookingInput } from "@/lib/booking";
-import { googleCalendarUrl, inviteFile } from "@/lib/booking-invite";
 import { DEFAULT_COUNTRY, countryByIso } from "@/lib/countries";
 import { addDays, countryOfZone, dateIn, isValidZone, timeIn, weekday } from "@/lib/time";
 import { CountrySelect, TimeZoneSelect, sameClock, zoneText } from "./pickers";
@@ -51,7 +50,7 @@ const remember = (at: number) => {
 const nothing = () => () => {};
 const browserZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone || DEMO.timeZone;
 
-type FlowProps = { popup?: boolean; onClose?: () => void; onDone?: () => void };
+type FlowProps = { popup?: boolean; onDone?: () => void };
 
 /** The booking steps. They need the visitor's clock and time zone, so they are drawn in the browser only. */
 export function BookingFlow(props: FlowProps) {
@@ -95,7 +94,7 @@ function Team({ heading: H = "h2", children }: { heading?: "h1" | "h2"; children
   );
 }
 
-function Flow({ detected, popup, onClose, onDone }: FlowProps & { detected: string }) {
+function Flow({ detected, popup, onDone }: FlowProps & { detected: string }) {
   const lang = LANG;
   const [now, setNow] = useState(() => Date.now());
   const [step, setStep] = useState<Step>(1);
@@ -170,7 +169,7 @@ function Flow({ detected, popup, onClose, onDone }: FlowProps & { detected: stri
           onSent={(all) => { setGuests(all); setDraft(""); remember(start); setStep(3); onDone?.(); }}
         />
       )}
-      {step === 3 && start !== null && <Done {...shared} start={start} values={values} guests={guests} popup={popup} onClose={onClose} />}
+      {step === 3 && start !== null && <Done {...shared} start={start} values={values} guests={guests} popup={popup} />}
     </div>
   );
 }
@@ -533,9 +532,8 @@ function Details({ lang, zone, length, h24, popup, start, values, setValues, gue
 }
 
 // ── Step 3 ──
-function Done({ lang, zone, length, h24, popup, start, values, guests, onClose }: Shared & { start: number; values: Values; guests: string[]; onClose?: () => void }) {
+function Done({ lang, zone, length, h24, popup, start, values, guests }: Shared & { start: number; values: Values; guests: string[] }) {
   const H = popup ? "h2" : "h1";
-  const invite = { start, length, title: `${t("forms.booking.callName")} · ${DEMO.brand}`, text: t("forms.booking.linkLater"), organizer: DEMO.email, brand: DEMO.brand };
   const email = values.email.trim();
   const rows: [string, ReactNode][] = [
     [t("forms.booking.what"), <b key="v">{t("forms.booking.callName")} ({t("forms.booking.minutesShort", { count: length })})</b>],
@@ -544,14 +542,6 @@ function Done({ lang, zone, length, h24, popup, start, values, guests, onClose }
     [t("forms.booking.about"), <b key="v">{t(`forms.booking.topics.${values.purpose}`)}</b>],
     [t("forms.booking.link"), <span key="v">{t("forms.booking.linkLater")}</span>],
   ];
-  const download = () => {
-    const url = URL.createObjectURL(new Blob([inviteFile(invite)], { type: "text/calendar;charset=utf-8" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${DEMO.brand.toLowerCase()}-call.ics`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
   return (
     <div className="bk-card bk-three">
       <div className="bk-done">
@@ -559,18 +549,6 @@ function Done({ lang, zone, length, h24, popup, start, values, guests, onClose }
         <H tabIndex={-1} data-step-heading>{t("forms.booking.doneTitle")}</H>
         <p className="bk-lead">{fill(t("forms.booking.doneNote"), { email: <b><bdi>{email}</bdi></b> })}</p>
         <dl>{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-        <div className="bk-after">
-          <a className="bk-main" href={googleCalendarUrl(invite)} target="_blank" rel="noopener noreferrer"><CalendarPlus aria-hidden />{t("forms.booking.google")}</a>
-          <button type="button" className="bk-back" onClick={download}><Download aria-hidden />{t("forms.booking.ics")}</button>
-          {popup ? <button type="button" className="bk-quiet" onClick={onClose}>{t("forms.demo.close")}</button> : <Link className="bk-quiet" href="/">{t("forms.booking.home")}</Link>}
-        </div>
-      </div>
-      <div className="bk-then">
-        <h3>{t("forms.booking.nextTitle")}</h3>
-        <ul>
-          <li><p><b>{t("forms.booking.toTeam")}</b><small>{t("forms.booking.callName")}</small></p><span data-ok="true">{t("forms.booking.sent")}</span></li>
-          <li><p><b>{t("forms.booking.toYou")}</b><small><bdi>{email}</bdi></small></p><span>{t("forms.booking.follow")}</span></li>
-        </ul>
       </div>
     </div>
   );

@@ -2,11 +2,10 @@
 
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
-import { ArrowRight } from "lucide-react";
 import { Price, packSavings, useCurrency } from "@/components/price";
 import { t } from "@/content/deal-texts";
-import { SITE } from "@/lib/site";
 import { Magnetic } from "./offer-fx";
+import { ClaimCta } from "./offer-claim";
 import { OfferCountdown } from "./seasonal-deals";
 
 /** One price bar: `share` is its full length, and the scroll fills it (scaleX) and empties it again on the way up. */
@@ -54,7 +53,7 @@ export function OfferSavings({ slug, pack }: { slug: string; pack: string }) {
       <div className="of-savings-side">
         <OfferCountdown slug={slug} />
         <Magnetic>
-          <a href={SITE.app.signup} className="of-go">{t("header.getStarted")} <ArrowRight className="size-4" aria-hidden /></a>
+          <ClaimCta slug={slug} className="of-go" />
         </Magnetic>
       </div>
     </section>

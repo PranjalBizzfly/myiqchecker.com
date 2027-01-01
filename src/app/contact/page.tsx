@@ -5,7 +5,6 @@ import { Mail } from "lucide-react";
 import { Button, Container, FaqList, PageHero } from "@/components/ui";
 import { DetailGrid, ProseSection } from "@/components/page-sections";
 import { ContactForm } from "@/components/contact-form";
-import { BookDemoButton } from "@/components/demo/book-demo-button";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -39,9 +38,7 @@ async function Form({ searchParams }: { searchParams: Promise<{ topic?: string |
 export default function Page({ searchParams }: PageProps<"/contact">) {
   return (
     <>
-      <PageHero eyebrow="Talk to our team" title="Contact Us" intro="For organization pricing, partnerships, or anything the FAQ doesn't cover." crumbs={[{ label: "Contact Us" }]} topic="people" calm>
-        <BookDemoButton />
-      </PageHero>
+      <PageHero eyebrow="Talk to our team" title="Contact Us" intro="For organization pricing, partnerships, or anything the FAQ doesn't cover." crumbs={[{ label: "Contact Us" }]} topic="people" calm />
       <Container className="grid gap-12 py-16 lg:grid-cols-[1fr_1.3fr]">
         <div className="order-2 space-y-4 lg:order-1">
           <div className="flex gap-4 rounded-2xl border border-line bg-surface p-5">

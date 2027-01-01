@@ -5,6 +5,8 @@ import { Button, Container, CtaBand, FaqList, PageHero } from "@/components/ui";
 import { DEALS_PATH } from "@/lib/nav";
 import { SITE } from "@/lib/site";
 import { Price, CurrencyControl, CustomQuote } from "@/components/price";
+import { Suspense } from "react";
+import { OfferNotice, OfferPlans } from "@/components/offers/offer-pricing";
 import { OffersButton, SeasonalDeals } from "@/components/offers/seasonal-deals";
 import { COUNTRIES, DISCOUNTS_APPROVED, TIERS } from "@/content/fair-price";
 import { DetailGrid, ProseSection } from "@/components/page-sections";
@@ -43,7 +45,8 @@ export default function Page() {
       <PageHero eyebrow="Pay for the tests you take" title="Pricing" intro="No subscriptions for individuals. Organizations buy a pool. Top up whenever you like. Currency is detected from your country." crumbs={[{ label: "Pricing" }]} topic="coins" />
       <Container className="py-16">
         <CurrencyControl />
-        <div className="grid gap-6 lg:grid-cols-3">
+        <Suspense fallback={null}><OfferNotice /></Suspense>
+        <div id="plans" className="grid scroll-mt-28 gap-6 lg:grid-cols-3">
           <TiltCard className="h-full rounded-3xl" max={5}><div className="h-full rounded-3xl border border-line bg-surface p-7">
             <h2 className="font-semibold">Free trial</h2>
             <p className="mt-2 font-display text-4xl font-bold">Free</p>
@@ -54,11 +57,19 @@ export default function Page() {
           <TiltCard className="h-full rounded-3xl lg:-translate-y-3" max={5}><div className="relative h-full overflow-hidden rounded-3xl border border-brand bg-brand-soft p-7 shadow-2xl shadow-brand/20">
             <span className="absolute right-5 top-5 rounded-full bg-brand px-2.5 py-1 text-[11px] font-semibold text-white">Most flexible</span>
             <h2 className="font-semibold">Individuals</h2>
+            <OfferPlans
+              names={{ single: "Single test", pack: "3-pack" }}
+              details={<>
+            <p className="mt-3 text-sm text-ink-2">Full 10-page report with lifetime access for each test.</p>
+            <p className="mt-2 text-xs font-semibold text-muted">Billing: one-off payment per purchase, no subscription</p>
+              </>}
+            >
             <p className="mt-2"><Price item="single" className="font-display text-4xl font-bold" /> <span className="text-sm text-ink-2">single test</span></p>
             <p className="mt-1 text-sm"><strong><Price item="pack" /></strong> 3-pack · save 17% · transfer 1 to a friend</p>
             <p className="mt-3 text-sm text-ink-2">Full 10-page report with lifetime access for each test.</p>
             <p className="mt-2 text-xs font-semibold text-muted">Billing: one-off payment per purchase, no subscription</p>
             <div className="mt-6"><Button href={SITE.app.signup}>Create account</Button></div>
+            </OfferPlans>
           </div></TiltCard>
           <TiltCard className="h-full rounded-3xl" max={5}><div id="b2b" className="midnight on-panel h-full scroll-mt-32 rounded-3xl border border-white/10 p-7 text-white">
             <h2 className="font-semibold">Organizations</h2>
