@@ -19,6 +19,7 @@
     "test:salesforge": "jiti scripts/salesforge.test.mts",
     "test:booking": "jiti scripts/booking.test.ts",
     "test:offer-code": "jiti scripts/offer-code.test.ts",
+    "test:fx": "jiti scripts/fx.test.ts",
     "salesforge:test-lead": "jiti scripts/salesforge-test-lead.mts"
   },
   "dependencies": {

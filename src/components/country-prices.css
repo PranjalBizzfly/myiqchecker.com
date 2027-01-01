@@ -1,0 +1,15 @@
+/* Country selector and the prices it changes (pricing page and Fair Pricing tables) */
+.pc-select { min-width: 0; max-width: 100%; min-height: 2.75rem; padding: 0 .9rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--bg); color: var(--ink); font: inherit; font-weight: 600; text-overflow: ellipsis; cursor: pointer; }
+.pc-select:hover { border-color: color-mix(in srgb, var(--brand) 50%, var(--line)); }
+.pc-select:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.pc { display: grid; gap: 1rem 1.5rem; align-items: end; padding: 1.25rem; border-bottom: 1px solid var(--line); background: var(--brand-soft); }
+.pc-pick { display: grid; gap: .35rem; min-width: 0; }
+.pc-pick span { font-size: .8rem; font-weight: 700; color: var(--ink-2); }
+.pc-pick .pc-select { width: 100%; background: var(--surface); }
+.pc-prices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 0; }
+.pc-prices > div { min-width: 0; padding: .7rem 1rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--surface); }
+.pc-prices dt { font-size: .8rem; font-weight: 600; color: var(--muted); }
+.pc-prices dd { margin: .1rem 0 0; font-family: var(--font-display), sans-serif; font-size: clamp(1.15rem, 4.6vw, 1.5rem); font-weight: 700; line-height: 1.25; color: var(--brand-ink); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.pc-note { font-size: .82rem; line-height: 1.55; color: var(--ink-2); }
+.pc-note b { color: var(--ink); }
+@media (min-width: 800px) { .pc { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); } .pc-note { grid-column: 1 / -1; } }

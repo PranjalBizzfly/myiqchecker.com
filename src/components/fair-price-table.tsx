@@ -1,9 +1,9 @@
 "use client";
 
 import { useDeferredValue, useMemo, useState, type ReactNode } from "react";
+import { CountryPrices, usdIn, useCurrency } from "@/components/price";
 import { COUNTRIES, DISCOUNTS_APPROVED, TIERS, tierById, type CountryRow, type TierId } from "@/content/fair-price";
 
-const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 type SortKey = "name" | "code" | "gdp" | "discount";
 type SortState = { key: SortKey; dir: 1 | -1 };
 
@@ -30,6 +30,7 @@ function Th({ k, sort, onSort, children }: { k: SortKey; sort: SortState; onSort
 }
 
 export function FairPriceTable() {
+  const currency = useCurrency();
   const [q, setQ] = useState("");
   const [region, setRegion] = useState("all");
   const [tier, setTier] = useState<"all" | TierId>("all");
@@ -60,6 +61,7 @@ export function FairPriceTable() {
 
   return (
     <div className="fp-table-card">
+      <CountryPrices plans={{ single: "Single test", pack: "3-pack" }} />
       <div className="fp-controls">
         <label className="fp-search">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.35-4.35" /></svg>
@@ -100,7 +102,7 @@ export function FairPriceTable() {
               <tr key={c.code3}>
                 <th scope="row" data-label="Primary country">{c.name}</th>
                 <td data-label="Country code">{c.code3}</td>
-                <td data-label="GDP per capita">{c.gdpPerCapita != null ? `${usd.format(c.gdpPerCapita)}${c.year ? ` (${c.year})` : ""}` : "Not reported"}</td>
+                <td data-label="GDP per capita">{c.gdpPerCapita != null ? `${usdIn(c.gdpPerCapita, currency)}${c.year ? ` (${c.year})` : ""}` : "Not reported"}</td>
                 <td data-label="% Discount">{discountText(c)}</td>
               </tr>
             ))}
