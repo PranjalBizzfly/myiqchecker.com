@@ -115,11 +115,12 @@ function Grid({ deals, known, className = "of-grid" }: { deals: Deal[]; known: b
 }
 
 /**
- * The live offers (with a countdown), then the next `upcoming` ones: the pricing section and the Deals & Offers page.
+ * The live offers (with a countdown), then the next `upcoming` ones that start within `days` days: the pricing section
+ * and the Deals & Offers page.
  * Static HTML lists the offers without a status, so an old copy of the page never calls a finished offer live.
  */
-export function SeasonalDeals({ upcoming = Infinity }: { upcoming?: number }) {
-  const deals = pageDeals(useToday());
+export function SeasonalDeals({ upcoming = Infinity, days = Infinity }: { upcoming?: number; days?: number }) {
+  const deals = pageDeals(useToday(), days);
   const known = useHydrated();
   const live = deals.filter((d) => d.status === "live");
   const next = deals.filter((d) => d.status === "upcoming").slice(0, upcoming);
@@ -149,7 +150,7 @@ export function SeasonalDeals({ upcoming = Infinity }: { upcoming?: number }) {
         );
       })}
       {next.length > 0 && <h3 className="of-h3 mt-12">{t("deals.upcomingHeading")}</h3>}
-      <Grid deals={next} known />
+      {next.length > 0 && <Grid deals={next} known />}
     </div>
   );
 }

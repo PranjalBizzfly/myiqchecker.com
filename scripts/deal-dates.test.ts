@@ -6,7 +6,7 @@ import { createJiti } from "jiti";
 
 const root = resolve(import.meta.dirname, "..");
 const jiti = createJiti(import.meta.url, { alias: { "@/": join(root, "src") + "/" } });
-const { currentDeals, footerDeals, nextRun, pageDeals } = (await jiti.import(join(root, "src/lib/deal-dates.ts"))) as typeof import("../src/lib/deal-dates");
+const { PAGE_DAYS, currentDeals, footerDeals, nextRun, pageDeals } = (await jiti.import(join(root, "src/lib/deal-dates.ts"))) as typeof import("../src/lib/deal-dates");
 const { businessToday } = (await jiti.import(join(root, "src/lib/today.ts"))) as typeof import("../src/lib/today");
 const { OFFERS, UNLISTED_PATHS } = (await jiti.import(join(root, "src/content/offers.ts"))) as typeof import("../src/content/offers");
 const { KNOWN_PATHS } = (await jiti.import(join(root, "src/content/index.ts"))) as typeof import("../src/content");
@@ -79,6 +79,18 @@ test("the Deals & Offers page lists every listed campaign on every day, live one
     assert.equal(new Set(deals.map((d) => d.offer.slug)).size, listed, day);
     for (const d of deals) assert.equal(d.status, d.offer.start <= day && day <= d.offer.end ? "live" : "upcoming", day);
     assert.ok(deals.every((d, i) => !i || deals[i - 1].status === d.status || d.status === "upcoming"), day);
+  }
+});
+
+test("the Deals & Offers page: live deals, and upcoming ones only from 30 days before they start", () => {
+  const page = (day: string) => pageDeals(day, PAGE_DAYS).map((d) => `${d.status} ${d.offer.slug}`);
+  assert.deepEqual(page("2027-01-01"), ["live new_year_offer", "upcoming startups_and_small_business_offer"]);
+  assert.ok(!page("2027-01-14").includes("upcoming valentines_day_offer"), "31 days before");
+  assert.ok(page("2027-01-15").includes("upcoming valentines_day_offer"), "30 days before");
+  assert.ok(page("2026-12-16").includes("upcoming startups_and_small_business_offer"), "across New Year");
+  for (let t = Date.UTC(2026, 0, 1); t < Date.UTC(2030, 0, 1); t += 86400000) {
+    const day = new Date(t).toISOString().slice(0, 10), all = pageDeals(day), shown = pageDeals(day, PAGE_DAYS);
+    assert.deepEqual(shown, all.filter((d) => d.status === "live" || (Date.parse(d.offer.start) - t) / 86400000 <= 30), day);
   }
 });
 

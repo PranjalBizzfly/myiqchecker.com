@@ -29,8 +29,16 @@ export function currentDeals(today: string, upcoming = 3, offers: Offer[] = OFFE
   return [...live.map((offer) => ({ offer, status: "live" as const })), ...next.map((offer) => ({ offer, status: "upcoming" as const }))];
 }
 
-/** The Deals & Offers page: every listed campaign, the live ones first, then the others by their next start date. */
-export const pageDeals = (today: string, offers: Offer[] = OFFERS): Deal[] => currentDeals(today, Infinity, offers);
+/** The Deals & Offers page shows an upcoming deal from this many days before it starts. */
+export const PAGE_DAYS = 30;
+
+/** Every live campaign, then the upcoming ones that start within `days` days of today (day `days` included) by start date. */
+export function pageDeals(today: string, days = Infinity, offers: Offer[] = OFFERS): Deal[] {
+  const deals = currentDeals(today, Infinity, offers);
+  if (days === Infinity) return deals;
+  const last = new Date(Date.parse(today) + days * 86_400_000).toISOString().slice(0, 10);
+  return deals.filter((d) => d.status === "live" || d.offer.start <= last);
+}
 
 /** The footer's rows: at most two live deals, then the next three. */
 export function footerDeals(today: string, offers: Offer[] = OFFERS): Deal[] {
