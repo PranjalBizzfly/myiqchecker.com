@@ -5,7 +5,7 @@ import { ArrowRight, CalendarDays, Gift } from "lucide-react";
 import { offerBySlug } from "@/content/offers";
 import { TiltCard } from "@/components/fx/tilt-card";
 import { ScrollReveal } from "@/components/fx/scroll-reveal";
-import { currentDeals, nextRun, pageDeals, type Deal, type DatedOffer, type DealStatus } from "@/lib/deal-dates";
+import { currentDeals, isWithin, nextRun, pageDeals, type Deal, type DatedOffer, type DealStatus } from "@/lib/deal-dates";
 import { offerEndsAt, offerPeriod, offerStartsAt, offerText } from "@/lib/offer-text";
 import { openOffers, useNowSeconds } from "@/lib/offers";
 import { useHydrated, useToday } from "@/lib/today";
@@ -84,7 +84,7 @@ export function OfferCountdown({ slug }: { slug: string }) {
   return deal ? <div className="of-status w-full" data-known={known}><Countdown offer={deal.offer} status={deal.status} /></div> : null;
 }
 
-function OfferCard({ deal: { offer, status }, known }: { deal: Deal; known: boolean }) {
+function OfferCard({ deal: { offer, status }, badge }: { deal: Deal; badge: boolean }) {
   const Icon = THEME_ICON[offer.theme];
   const text = offerText(offer);
   return (
@@ -92,7 +92,7 @@ function OfferCard({ deal: { offer, status }, known }: { deal: Deal; known: bool
       <Link href={offer.href} className="of-card" data-offer={offer.slug}>
         <span className="of-card-top">
           <span className="of-icon"><Icon className="size-5" aria-hidden /></span>
-          {known && <StatusPill status={status} />}
+          {badge && <StatusPill status={status} />}
         </span>
         <span className="of-card-title">{text.title}</span>
         <span className="of-card-text">{text.description}</span>
@@ -104,23 +104,24 @@ function OfferCard({ deal: { offer, status }, known }: { deal: Deal; known: bool
   );
 }
 
-function Grid({ deals, known, className = "of-grid" }: { deals: Deal[]; known: boolean; className?: string }) {
+/** `badgeDays`: only deals that start within this many days carry the Upcoming badge. */
+function Grid({ deals, known, badgeDays = Infinity, className = "of-grid" }: { deals: Deal[]; known: boolean; badgeDays?: number; className?: string }) {
+  const today = useToday();
   return (
     <ul className={className}>
       {deals.map((d, i) => (
-        <ScrollReveal as="li" key={d.offer.slug} delay={(i % 3) * 90}><OfferCard deal={d} known={known} /></ScrollReveal>
+        <ScrollReveal as="li" key={d.offer.slug} delay={(i % 3) * 90}><OfferCard deal={d} badge={known && isWithin(d, today, badgeDays)} /></ScrollReveal>
       ))}
     </ul>
   );
 }
 
 /**
- * The live offers (with a countdown), then the next `upcoming` ones that start within `days` days: the pricing section
- * and the Deals & Offers page.
+ * The live offers (with a countdown), then the next `upcoming` ones: the pricing section and the Deals & Offers page.
  * Static HTML lists the offers without a status, so an old copy of the page never calls a finished offer live.
  */
-export function SeasonalDeals({ upcoming = Infinity, days = Infinity }: { upcoming?: number; days?: number }) {
-  const deals = pageDeals(useToday(), days);
+export function SeasonalDeals({ upcoming = Infinity, badgeDays }: { upcoming?: number; badgeDays?: number }) {
+  const deals = pageDeals(useToday());
   const known = useHydrated();
   const live = deals.filter((d) => d.status === "live");
   const next = deals.filter((d) => d.status === "upcoming").slice(0, upcoming);
@@ -150,7 +151,7 @@ export function SeasonalDeals({ upcoming = Infinity, days = Infinity }: { upcomi
         );
       })}
       {next.length > 0 && <h3 className="of-h3 mt-12">{t("deals.upcomingHeading")}</h3>}
-      {next.length > 0 && <Grid deals={next} known />}
+      <Grid deals={next} known badgeDays={badgeDays} />
     </div>
   );
 }

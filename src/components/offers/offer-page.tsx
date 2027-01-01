@@ -8,7 +8,7 @@ import { DEALS_HUB, OFFER_COMMON, pages } from "@/content/corp/deals";
 import type { Offer } from "@/content/offers";
 import { MAIN_FAQ, TESTIMONIALS } from "@/content/shared";
 import { t } from "@/content/deal-texts";
-import { PAGE_DAYS } from "@/lib/deal-dates";
+import { BADGE_DAYS } from "@/lib/deal-dates";
 import { DEALS_PATH } from "@/lib/nav";
 import { offerText } from "@/lib/offer-text";
 import { SITE } from "@/lib/site";
@@ -286,7 +286,7 @@ export function DealsHubView() {
           <LeadScene pack={OFFER_COMMON.plans.pack.label} />
         </Container>
       </section>
-      <Container className="pb-16 pt-6"><SeasonalDeals days={PAGE_DAYS} /></Container>
+      <Container className="pb-16 pt-6"><SeasonalDeals badgeDays={BADGE_DAYS} /></Container>
     </div>
   );
 }
