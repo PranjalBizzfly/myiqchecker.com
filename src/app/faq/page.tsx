@@ -1,3 +1,4 @@
+import { trail } from "@/lib/crumbs";
 import { toUrl } from "@/lib/urls";
 import Link from "@/components/link";
 import type { Metadata } from "next";
@@ -71,7 +72,7 @@ const HELP_TOPICS: { h: string; d: string; links: [string, string][] }[] = [
 export default function Page() {
   return (
     <>
-      <PageHero eyebrow="Frequently asked questions" title="FAQ" intro={`${MAIN_FAQ.length} questions answered. Can't find yours? We reply within one business day.`} crumbs={[{ label: "FAQ" }]} topic="logic" />
+      <PageHero eyebrow="Frequently asked questions" title="FAQ" intro={`${MAIN_FAQ.length} questions answered. Can't find yours? We reply within one business day.`} crumbs={trail("/faq", "FAQ")} topic="logic" />
       <Container className="max-w-3xl py-16">
         <FaqList faqs={MAIN_FAQ} />
         <section className="mt-16">

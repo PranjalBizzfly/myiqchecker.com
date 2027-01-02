@@ -1,3 +1,4 @@
+import { trail } from "@/lib/crumbs";
 import { toUrl } from "@/lib/urls";
 import Link from "@/components/link";
 import type { Metadata } from "next";
@@ -43,7 +44,7 @@ export default async function SectionHub({ params }: PageProps<"/[section]">) {
 
   return (
     <>
-      <PageHero eyebrow={`${entries.length} articles`} title={s.title} intro={s.description} crumbs={[{ label: s.label }]} topic={pickTopic(section, section)} calm={section === "help" || section === "legal"} />
+      <PageHero eyebrow={`${entries.length} articles`} title={s.title} intro={s.description} crumbs={trail(`/${section}`, s.label)} topic={pickTopic(section, section)} calm={section === "help" || section === "legal"} />
       <Container className="py-14">
         <section aria-labelledby="section-overview" className="mb-14 grid gap-10 border-b border-line pb-14 lg:grid-cols-[1.6fr_1fr]">
           <div>

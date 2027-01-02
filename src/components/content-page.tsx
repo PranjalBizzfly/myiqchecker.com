@@ -1,3 +1,4 @@
+import { trail } from "@/lib/crumbs";
 import { toUrl } from "@/lib/urls";
 import Link from "@/components/link";
 import { CheckCircle2, Info } from "lucide-react";
@@ -35,7 +36,7 @@ export function ContentPageView({ entry }: { entry: Entry }) {
         eyebrow={entry.eyebrow ?? entry.hub?.label ?? section.label}
         title={entry.title}
         intro={entry.intro}
-        crumbs={entry.hub && entry.hub.href !== entry.path ? [{ label: entry.hub.label, href: entry.hub.href }, { label: entry.title }] : entry.hub ? [{ label: entry.title }] : [{ label: section.label, href: `/${entry.section}` }, { label: entry.title }]}
+        crumbs={trail(entry.path, entry.title)}
         topic={topic} calm={calm}
       />
       {longRead && <ReadingProgress />}

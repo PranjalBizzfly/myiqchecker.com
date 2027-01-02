@@ -1,3 +1,4 @@
+import { trail } from "@/lib/crumbs";
 import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { Button, Container, CtaBand, FaqList, JsonLd, PageHero } from "@/components/ui";
@@ -33,7 +34,7 @@ export default function Page() {
           step: STEPS.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.t, text: s.d })),
         }}
       />
-      <PageHero eyebrow="From signup to your IQ in five steps" title="How It Works" intro="Five steps, twenty minutes, and lifetime access to your report. No subscription." crumbs={[{ label: "How It Works" }]} topic="timer" />
+      <PageHero eyebrow="From signup to your IQ in five steps" title="How It Works" intro="Five steps, twenty minutes, and lifetime access to your report. No subscription." crumbs={trail("/how-it-works", "How It Works")} topic="timer" />
       <Container className="py-16">
         <h2 className="text-2xl font-bold">The five steps</h2>
         <ScrollReveal className="mt-10">

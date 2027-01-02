@@ -368,7 +368,7 @@ function aboutAnswer(question: string): Answer | null {
   if (!named && !pointed) return null;
   const about = [...pages.keys()].find((p) => /\/about(-us)?$/.test(p));
   const body = about && statements(pageText(about)).slice(0, 3).map((x) => x.show).join("\n");
-  return about && body ? ans(body, [about, "About Us"]) : null;
+  return about && body ? ans(body, [about, "About"]) : null;
 }
 
 function topicAnswer(question: string): Answer | null {

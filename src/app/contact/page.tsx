@@ -1,3 +1,4 @@
+import { trail } from "@/lib/crumbs";
 import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { Suspense } from "react";
@@ -38,7 +39,7 @@ async function Form({ searchParams }: { searchParams: Promise<{ topic?: string |
 export default function Page({ searchParams }: PageProps<"/contact">) {
   return (
     <>
-      <PageHero eyebrow="Talk to our team" title="Contact Us" intro="For organization pricing, partnerships, or anything the FAQ doesn't cover." crumbs={[{ label: "Contact Us" }]} topic="people" calm />
+      <PageHero eyebrow="Talk to our team" title="Contact Us" intro="For organization pricing, partnerships, or anything the FAQ doesn't cover." crumbs={trail("/contact", "Contact Us")} topic="people" calm />
       <Container className="grid gap-12 py-16 lg:grid-cols-[1fr_1.3fr]">
         <div className="order-2 space-y-4 lg:order-1">
           <div className="flex gap-4 rounded-2xl border border-line bg-surface p-5">

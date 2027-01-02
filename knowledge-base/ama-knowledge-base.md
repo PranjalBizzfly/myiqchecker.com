@@ -12,7 +12,7 @@
 # 2. Product and platform overview
 
 ## Overview: About
-Path: /resources/about-us
+Path: /about
 
 MyIQChecker is an image-based IQ assessment that's fair across languages, quick to take, and backed by a report worth reading.
 Mean 100, SD 15, range 40–200, with norms re-fit every quarter.
@@ -22,14 +22,14 @@ AES-256 at rest, TLS 1.3 in transit, GDPR-ready.
 Individual results are never sold.
 
 ## Overview: Mission & Vision
-Path: /resources/about/mission-and-vision
+Path: /resources/about-us/mission-and-vision
 
 Our mission is to give individuals and organizations a fair, transparent measure of visual reasoning that anyone can take regardless of language.
 Our vision is an assessment people can understand, trust and use responsibly.
 MyIQChecker exists to provide an image-based IQ assessment that is fair across languages, quick to take and backed by a report worth reading.
 
 ## Overview: Know Your Real IQ In 20 Minutes.
-Path: /resources/about/myiqchecker-overview
+Path: /resources/about-us/myiqchecker-overview
 
 A picture-based, language-independent IQ test with a published scoring formula.
 Try the free 20-question trial, then unlock a 10-page report with your composite IQ, percentile rank and sub-skill bands.
@@ -209,7 +209,7 @@ The list is not exhaustive; the site states that other currencies are supported 
 What you see depends on the country detected for your account, and the checkout screen always shows the final amount before you confirm.
 
 ## Pricing: Fair Price Guarantee
-Path: /resources/about/fair-price-guarantee
+Path: /pricing/fair-price-guarantee
 
 Knowing where you stand should not depend on where your business is based.
 MyIQChecker plans to adjust pricing by country, using GDP per capita, so people in every economy pay a price that is fair for them.
@@ -289,7 +289,7 @@ This page explains what each of those destinations is typically used for and wha
 We do not name or endorse specific vendors.
 
 ## Integrations: Integrations
-Path: /resources/ecosystem/integrations
+Path: /resources/technology-ecosystem/integrations
 
 SaaS companies often list connectors in a directory such as integrations.myiqchecker.com.
 MyIQChecker does not offer a marketplace of prebuilt connectors; organizations integrate through the REST API and webhooks.
@@ -320,7 +320,7 @@ Answers you have already given are saved automatically.
 # 6. Security, privacy and data handling
 
 ## Security: Security
-Path: /resources/trust/security
+Path: /resources/trust-and-security/security
 
 This page sets out the security measures MyIQChecker publishes and the things it does not.
 Data is encrypted with AES-256 at rest and TLS 1.3 in transit, and stored in the EU (Frankfurt) or India (Mumbai).
@@ -345,7 +345,7 @@ This page sets out what MyIQChecker states about its own safeguards and what int
 The site states that data is encrypted with AES-256 at rest and TLS 1.3 in transit, that the platform is "GDPR-ready", and that data is stored in the EU (Frankfurt) or India (Mumbai).
 
 ## Privacy: Privacy
-Path: /resources/trust/privacy
+Path: /resources/trust-and-security/privacy
 
 IQ results are personal, and we treat them that way.
 This page summarises how MyIQChecker handles personal data; the full Privacy Policy always prevails.
@@ -385,7 +385,7 @@ The full Privacy Policy at /privacy is the binding document and prevails over an
 Data is region-pinned to the EU (Frankfurt) or India (Mumbai).
 
 ## Compliance: Compliance
-Path: /resources/trust/compliance
+Path: /resources/trust-and-security/compliance
 
 Compliance for us means following our published policies, honouring data rights and giving organizations accurate answers for their own obligations.
 We do not claim certifications or audits we do not hold.
@@ -393,7 +393,7 @@ We build compliance from concrete commitments: what we collect, how long we keep
 These are written into the Privacy Policy and Terms.
 
 ## Compliance: Certifications
-Path: /resources/trust/certifications
+Path: /resources/trust-and-security/certifications
 
 MyIQChecker does not currently claim any third-party security or privacy certifications.
 This page explains that plainly, lists what is published instead and says how certification details will be shared if they are obtained.
@@ -409,7 +409,7 @@ You must be at least 13, or the digital-consent age where you live, to take the 
 Under-18s need parental consent.
 
 ## Cookies: Cookie Notice
-Path: /resources/legal/cookie-notice
+Path: /resources/legal-documents/cookie-notice
 
 MyIQChecker uses essential session cookies to run the service, and analytics cookies only if you consent.
 This page is a plain-language summary.
@@ -443,7 +443,7 @@ Write from the email on your account and include what you were doing, the time, 
 For payments, include the purchase date and amount, but never send full card numbers.
 
 ## Support: Contact Support
-Path: /resources/support/contact-support
+Path: /resources/support-and-contact/contact-support
 
 Support is handled by email.
 Choosing the right address and including the right details means your message reaches the right person and needs fewer back-and-forth replies.
@@ -451,7 +451,7 @@ Many questions are answered at /help and /faq, available any time.
 Support, billing, privacy or security, depending on your issue.
 
 ## Support: Help Centre
-Path: /resources/support/help-centre
+Path: /resources/support-and-contact/help-centre
 
 The help centre collects practical guides for test-takers and organizations.
 This page shows what is covered and how to find the right article quickly.
@@ -465,7 +465,7 @@ The booking calendar needs JavaScript.
 You can also email sales@myiqchecker.com to arrange a demo.
 
 ## Company details: Locations
-Path: /resources/contact/locations
+Path: /resources/support-and-contact/locations
 
 MyIQChecker is delivered online, so you can take the test wherever you have a device and a stable internet connection.
 This page explains how the service is offered across locations and how to reach the team.
@@ -473,7 +473,7 @@ MyIQChecker does not run test centres or offices open to visitors.
 The assessment, reports and organization tools are all delivered through the website, so there is nowhere you need to travel to.
 
 ## Company details: Locations
-Path: /resources/about/locations
+Path: /resources/about-us/locations
 
 MyIQChecker is an online service, so you can take a test from anywhere with a browser.
 This page explains where your data is stored, when support is available and how to reach the right team.
@@ -499,7 +499,7 @@ Made with mengo.si
 # 8. Awards and recognition
 
 ## Awards: Awards & Recognition
-Path: /resources/about/awards-and-recognition
+Path: /resources/about-us/awards-and-recognition
 
 This page lists awards and recognition MyIQChecker has received.
 None are listed at present; anything we add will be verifiable, and in the meantime you can judge the product by evidence that is already public.
@@ -511,7 +511,7 @@ We will not display certifications we do not hold, imply endorsements we have no
 The Science page already follows this rule by labelling reliability and validity figures as targets.
 
 ## Awards: Recognised For Excellence
-Path: /resources/about/recognition
+Path: /resources/about-us/recognition
 
 MyIQChecker is building its track record.
 We never claim awards we have not earned: every verified award or rating will be published on this page.
@@ -5050,353 +5050,353 @@ If you are about to take a test, start with the guides.
 If you want background, start with the learn articles.
 
 ## Has MyIQChecker won any awards?
-Path: /resources/about/awards-and-recognition
+Path: /resources/about-us/awards-and-recognition
 
 None are listed at present.
 Verified recognition will be added to this page as it is received.
 
 ## Does MyIQChecker hold security certifications?
-Path: /resources/about/awards-and-recognition
+Path: /resources/about-us/awards-and-recognition
 
 We do not claim any certifications on this site.
 Our published security measures include AES-256 encryption at rest, TLS 1.3 in transit and regional storage.
 Questions go to security@myiqchecker.com.
 
 ## How can I evaluate quality without awards?
-Path: /resources/about/awards-and-recognition
+Path: /resources/about-us/awards-and-recognition
 
 Read the published formula on the Science page and try the free 20-question trial.
 
 ## Questions About Your Country's Price?
-Path: /resources/about/fair-price-guarantee
+Path: /pricing/fair-price-guarantee
 
 Tell us where you are based and we will confirm your tier.
 
 ## Why are there no leadership bios yet?
-Path: /resources/about/leadership
+Path: /resources/about-us/leadership
 
 We publish only verified information.
 Profiles will appear on this page once they are ready.
 
 ## How can I reach someone senior about a partnership?
-Path: /resources/about/leadership
+Path: /resources/about-us/leadership
 
 Email sales@myiqchecker.com or use the contact page, and your message will be routed appropriately.
 
 ## Where are company decisions documented?
-Path: /resources/about/leadership
+Path: /resources/about-us/leadership
 
 On the Science, Privacy, Terms and Pricing pages, which change when the underlying decisions change.
 
 ## Can I take the test from any country?
-Path: /resources/about/locations
+Path: /resources/about-us/locations
 
 The test runs in a browser and is picture-based, so it does not depend on language.
 
 ## Can my organization choose where data is stored?
-Path: /resources/about/locations
+Path: /resources/about-us/locations
 
 Data is stored in the EU (Frankfurt) or India (Mumbai).
 Contact sales@myiqchecker.com to discuss residency needs.
 
 ## Is there a physical office I can visit?
-Path: /resources/about/locations
+Path: /resources/about-us/locations
 
 Office addresses are not published at present.
 Please reach us by email or the contact page.
 
 ## Why is language independence part of the mission?
-Path: /resources/about/mission-and-vision
+Path: /resources/about-us/mission-and-vision
 
 Questions that rely on vocabulary favour people who know the test language well.
 Picture-based items let the same assessment work across regions and first languages.
 
 ## Does MyIQChecker claim to measure intelligence completely?
-Path: /resources/about/mission-and-vision
+Path: /resources/about-us/mission-and-vision
 
 It does not measure creativity, social skills, motivation or domain knowledge.
 
 ## Where can I read the scoring method?
-Path: /resources/about/mission-and-vision
+Path: /resources/about-us/mission-and-vision
 
 The full formula and the quality targets are published on the Science page.
 
 ## Curious about the maths?
-Path: /resources/about/myiqchecker-overview
+Path: /resources/about-us/myiqchecker-overview
 
 The scoring formula is published in full.
 
 ## Testing a team?
-Path: /resources/about/myiqchecker-overview
+Path: /resources/about-us/myiqchecker-overview
 
 Tell us your volume and we will quote your pool.
 
 ## Ready for step one?
-Path: /resources/about/myiqchecker-overview
+Path: /resources/about-us/myiqchecker-overview
 
 Start with the free trial.
 
 ## Not sure which fits?
-Path: /resources/about/myiqchecker-overview
+Path: /resources/about-us/myiqchecker-overview
 
 Tell us about your use case.
 
 ## How does the 8-day return work for organizations?
-Path: /resources/about/myiqchecker-overview
+Path: /resources/about-us/myiqchecker-overview
 
 When you invite a candidate, a credit is reserved from your pool.
 If the candidate doesn't take the test within 8 days, the credit returns to the pool automatically.
 
 ## Can I assign different roles to my team?
-Path: /resources/about/myiqchecker-overview
+Path: /resources/about-us/myiqchecker-overview
 
 Owners control billing, settings and members.
 Staff can invite candidates and view cohorts and reports, but never see billing.
 External cohort viewers see scores and reports only, with no personal data.
 
 ## Can I send credits to another organization?
-Path: /resources/about/myiqchecker-overview
+Path: /resources/about-us/myiqchecker-overview
 
 An organization owner can transfer credits to a partner organization by its owner's email.
 There's no fee, transfers can be refunded within 7 days, and declined transfers return automatically.
 
 ## Ready To See Where You Really Stand?Ready To See Where You Really Stand?
-Path: /resources/about/myiqchecker-overview
+Path: /resources/about-us/myiqchecker-overview
 
 Take the free 20-question trial.
 Unlock the full report whenever you are ready.
 
 ## What makes MyIQChecker different from other online IQ tests?
-Path: /resources/about/our-story
+Path: /resources/about-us/our-story
 
 It uses only picture-based items, publishes its scoring formula, re-fits norms quarterly and avoids gamified or flattering results.
 Reports state plainly that they are informational, not clinical.
 
 ## Is MyIQChecker a clinical assessment?
-Path: /resources/about/our-story
+Path: /resources/about-us/our-story
 
 Reports are informational.
 IQ does not measure creativity, social skills, motivation or domain knowledge, and the site says so plainly.
 
 ## Who can I contact about the company?
-Path: /resources/about/our-story
+Path: /resources/about-us/our-story
 
 General questions go to contact@myiqchecker.com.
 Press, partnership and organizational enquiries can also start there or through the contact page.
 
 ## Using MyIQChecker?
-Path: /resources/about/recognition
+Path: /resources/about-us/recognition
 
 Honest feedback helps us improve.
 Tell us how MyIQChecker works for you or your team.
 
 ## How do I reach support?
-Path: /resources/about/team
+Path: /resources/about-us/team
 
 Email support@myiqchecker.com.
 The team responds Monday to Friday, 9:00 to 18:00 IST.
 
 ## Does the team see my individual answers?
-Path: /resources/about/team
+Path: /resources/about-us/team
 
 Question-bank improvements use anonymized aggregates.
 Individual answers are never sold or used to train third-party AI models.
 
 ## Is MyIQChecker hiring?
-Path: /resources/about/team
+Path: /resources/about-us/team
 
 Openings are posted when available.
 You can send an introduction to contact@myiqchecker.com.
 
 ## Are these values enforced in the product?
-Path: /resources/about/values
+Path: /resources/about-us/values
 
 Each value maps to concrete behaviour: a published formula, encryption and regional storage, refund and credit-restoration rules, and plain limits stated in every report.
 
 ## Can I get a refund?
-Path: /resources/about/values
+Path: /resources/about-us/values
 
 Unused individual credits are refundable within 30 days.
 Billing questions go to billing@myiqchecker.com.
 
 ## Who sees my results?
-Path: /resources/about/values
+Path: /resources/about-us/values
 
 If an organization invited you, that organization also sees your score and report.
 
 ## What commission do affiliates earn?
-Path: /resources/affiliates
+Path: /resources/partners-and-vendors/affiliates
 
 Rewards are not published on this site.
 The exact terms are confirmed in writing when your application is accepted.
 
 ## Can I use refer & earn instead?
-Path: /resources/affiliates
+Path: /resources/partners-and-vendors/affiliates
 
 Yes, if you are recommending MyIQChecker to friends.
 Refer & earn is available from your account and rewards you with bonus credits when a friend takes their first paid test.
 
 ## Can I promote MyIQChecker as a clinical IQ test?
-Path: /resources/affiliates
+Path: /resources/partners-and-vendors/affiliates
 
 The test is informational and not a clinical assessment, and affiliates must describe it accurately.
 
 ## Is this page the full contract?
-Path: /resources/affiliates/affiliate-terms
+Path: /resources/partners-and-vendors/affiliate-terms
 
 It is a plain-language summary.
 The binding terms, including rewards, are confirmed in writing when your application is accepted.
 
 ## Do refunded purchases count toward rewards?
-Path: /resources/affiliates/affiliate-terms
+Path: /resources/partners-and-vendors/affiliate-terms
 
 The written terms explain exactly how refunds, chargebacks and fraud affect rewards.
 
 ## Will I see the test results of people I refer?
-Path: /resources/affiliates/affiliate-terms
+Path: /resources/partners-and-vendors/affiliate-terms
 
 Test results are never shared with affiliates.
 
 ## Who do I contact with questions about the terms?
-Path: /resources/affiliates/affiliate-terms
+Path: /resources/partners-and-vendors/affiliate-terms
 
 Email contact@myiqchecker.com, or legal@myiqchecker.com for questions about the written agreement itself.
 
 ## Is there an online sign-up form?
-Path: /resources/affiliates/join-affiliates
+Path: /resources/partners-and-vendors/join-affiliates
 
 This site has no backend form, so affiliate applications are made by email to contact@myiqchecker.com.
 
 ## Do I need a minimum audience size?
-Path: /resources/affiliates/join-affiliates
+Path: /resources/partners-and-vendors/join-affiliates
 
 We do not publish a minimum.
 We look at fit and trust as much as reach.
 
 ## When will I know my rewards?
-Path: /resources/affiliates/join-affiliates
+Path: /resources/partners-and-vendors/join-affiliates
 
 Specific rewards and conditions are confirmed in writing if your application is accepted, before you start promoting.
 
 ## How often do you post?
-Path: /resources/blog
+Path: /resources/resource-library/blog
 
 Posts are published when they are ready rather than on a fixed schedule.
 
 ## Can I republish a post?
-Path: /resources/blog
+Path: /resources/resource-library/blog
 
 Please link to it instead.
 For other uses, contact legal@myiqchecker.com.
 
 ## Where are the longer articles?
-Path: /resources/blog
+Path: /resources/resource-library/blog
 
 In the learn, guides and cognitive skills sections.
 
 ## Are you hiring?
-Path: /resources/careers
+Path: /resources/corporate/careers
 
 No roles are published at the moment.
 Any opening will be listed on this page with full details.
 
 ## Can I send my CV anyway?
-Path: /resources/careers
+Path: /resources/corporate/careers
 
 Email contact@myiqchecker.com with a short note and a link to your CV.
 We may not reply individually while nothing is open.
 
 ## Do you offer internships?
-Path: /resources/careers
+Path: /resources/corporate/careers
 
 If that changes, they will appear here.
 
 ## Someone offered me a job and asked for a fee. Is it real?
-Path: /resources/careers
+Path: /resources/corporate/careers
 
 We never charge candidates.
 Forward the message to security@myiqchecker.com.
 
 ## Why are there few or no case studies listed yet?
-Path: /resources/case-studies
+Path: /resources/customers/case-studies
 
 We publish studies only with explicit customer permission and verified facts.
 New studies are added as they become available.
 
 ## Will my candidates' scores appear in a case study?
-Path: /resources/case-studies
+Path: /resources/customers/case-studies
 
 Individual candidate results are never published.
 Aggregate figures appear only if the organization chooses to share them.
 
 ## Can a case study be anonymous?
-Path: /resources/case-studies
+Path: /resources/customers/case-studies
 
 Yes, if the customer prefers.
 We will describe the sector and size in general terms without naming the organization.
 
 ## Can I visit an office?
-Path: /resources/contact/locations
+Path: /resources/support-and-contact/locations
 
 MyIQChecker is an online service and does not have offices open to visitors.
 
 ## Is the test available in my country?
-Path: /resources/contact/locations
+Path: /resources/support-and-contact/locations
 
 It is online and picture-based, so it is designed to work broadly.
 If you cannot access it, email support@myiqchecker.com.
 
 ## What time zone is support in?
-Path: /resources/contact/locations
+Path: /resources/support-and-contact/locations
 
 IST (UTC+5:30), Monday to Friday, 9:00 to 18:00.
 
 ## Is there a press office phone number?
-Path: /resources/contact/media
+Path: /resources/support-and-contact/media
 
 Media enquiries are handled by email at contact@myiqchecker.com.
 
 ## Can I take the test for a review?
-Path: /resources/contact/media
+Path: /resources/support-and-contact/media
 
 Mention this in your email; the team can discuss access for review purposes.
 
 ## Can you share average scores?
-Path: /resources/contact/media
+Path: /resources/support-and-contact/media
 
 We do not share individual results, and any aggregate figures would only be shared if the team can stand behind them.
 
 ## Is there a formal partner programme?
-Path: /resources/contact/partnerships
+Path: /resources/support-and-contact/partnerships
 
 No published programme exists.
 Proposals are discussed individually by email.
 
 ## Can I resell MyIQChecker?
-Path: /resources/contact/partnerships
+Path: /resources/support-and-contact/partnerships
 
 Email sales@myiqchecker.com with your proposal and the team will discuss whether it is possible.
 
 ## Is there an API?
-Path: /resources/contact/partnerships
+Path: /resources/support-and-contact/partnerships
 
 The site does not publish one.
 Ask sales@myiqchecker.com about your integration needs.
 
 ## Do you donate tests to schools or charities?
-Path: /resources/csr
+Path: /resources/corporate/csr
 
 No such programme is published.
 Proposals can be sent to contact@myiqchecker.com.
 
 ## Is the test fair to non-native speakers?
-Path: /resources/csr
+Path: /resources/corporate/csr
 
 It is picture-based to reduce language effects.
 See /platform/fairness-review for how bias is reviewed.
 
 ## Can children take the test?
-Path: /resources/csr
+Path: /resources/corporate/csr
 
 Users must be 13 or older, and under-18s need parental consent.
 
@@ -5508,505 +5508,505 @@ Path: /pricing/deals_and_offers/easter_offer
 Yes. The free sample test shows the format and a locked preview of your score.
 
 ## Can I take a course now?
-Path: /resources/ecosystem/academy
+Path: /resources/customer-ecosystem/academy
 
 The guides and science pages on this site are available today.
 
 ## Will courses cost money?
-Path: /resources/ecosystem/academy
+Path: /resources/customer-ecosystem/academy
 
 Any costs would be published before launch.
 
 ## Will the academy help me raise my score?
-Path: /resources/ecosystem/academy
+Path: /resources/customer-ecosystem/academy
 
 It would explain what the test measures and how to approach it calmly.
 It would not promise score gains.
 
 ## Is account.myiqchecker.com a separate site I need to visit?
-Path: /resources/ecosystem/account
+Path: /resources/customer-ecosystem/account
 
 It is the name a dedicated account area would use.
 Today sign-up and sign-in are part of the main app at https://myiqchecker.com/signup and https://myiqchecker.com/login.
 
 ## Can I change the email on my account?
-Path: /resources/ecosystem/account
+Path: /resources/customer-ecosystem/account
 
 The live site does not describe a self-service email change.
 Email support@myiqchecker.com from your current address and give the new address you want to use.
 
 ## Do I need an account if an employer invited me?
-Path: /resources/ecosystem/account
+Path: /resources/customer-ecosystem/account
 
 Invited candidates take the test from a magic-link email and their result goes to the inviting organization.
 
 ## How old do I need to be?
-Path: /resources/ecosystem/account
+Path: /resources/customer-ecosystem/account
 
 Anyone under 18 needs consent from a parent or guardian.
 
 ## Can I earn money by referring people?
-Path: /resources/ecosystem/affiliates
+Path: /resources/business-ecosystem/affiliates
 
 Refer & earn gives bonus credits.
 A paid affiliate programme is planned but has no published terms.
 
 ## When do I get refer & earn credits?
-Path: /resources/ecosystem/affiliates
+Path: /resources/business-ecosystem/affiliates
 
 Once your referred friend takes their first paid test.
 
 ## Is refer & earn the same as giving a friend a test?
-Path: /resources/ecosystem/affiliates
+Path: /resources/business-ecosystem/affiliates
 
 Sending a credit from a 3-pack gives a friend a test; refer & earn rewards you when a friend buys their own.
 
 ## Is the API free?
-Path: /resources/ecosystem/api
+Path: /resources/technology-ecosystem/api
 
 API access is described as part of a "Pro tier".
 Organization pricing is not published here; ask sales@myiqchecker.com.
 
 ## Can I receive results automatically when a test is finished?
-Path: /resources/ecosystem/api
+Path: /resources/technology-ecosystem/api
 
 Yes, that is what the test-completed webhook event is for.
 
 ## Where are rate limits documented?
-Path: /resources/ecosystem/api
+Path: /resources/technology-ecosystem/api
 
 In the technical documentation provided to approved organizations.
 They are not published on this website.
 
 ## Why is my price different from $3.99?
-Path: /resources/ecosystem/billing
+Path: /resources/customer-ecosystem/billing
 
 Your local-currency price is shown at checkout.
 The live pricing page is authoritative.
 
 ## Can I get invoices from a billing portal?
-Path: /resources/ecosystem/billing
+Path: /resources/customer-ecosystem/billing
 
 A dedicated billing portal is not live.
 Email billing@myiqchecker.com for help with receipts and payment records.
 
 ## Are you hiring right now?
-Path: /resources/ecosystem/careers
+Path: /resources/corporate-ecosystem/careers
 
 This page does not list openings.
 Check /careers for current information.
 
 ## Do you accept speculative applications?
-Path: /resources/ecosystem/careers
+Path: /resources/corporate-ecosystem/careers
 
 You can write to contact@myiqchecker.com.
 We read messages but cannot reply to every one.
 
 ## Will I need to take an IQ test to apply?
-Path: /resources/ecosystem/careers
+Path: /resources/corporate-ecosystem/careers
 
 This page does not describe any hiring process.
 Ask about it if you are contacted for a role.
 
 ## Is there an RSS feed of updates?
-Path: /resources/ecosystem/changelog
+Path: /resources/technology-ecosystem/changelog
 
 The changelog itself is planned, not live.
 
 ## How do I know when the Privacy Policy changed?
-Path: /resources/ecosystem/changelog
+Path: /resources/technology-ecosystem/changelog
 
 The policy pages show a last-updated date.
 
 ## Will API changes be announced?
-Path: /resources/ecosystem/changelog
+Path: /resources/technology-ecosystem/changelog
 
 Integration-relevant details are shared with approved organizations through the technical documentation and their sales contact.
 
 ## Is there a forum I can join now?
-Path: /resources/ecosystem/community
+Path: /resources/customer-ecosystem/community
 
 The community is planned and not live.
 
 ## Will I need a separate account?
-Path: /resources/ecosystem/community
+Path: /resources/customer-ecosystem/community
 
 The intention is to reuse your MyIQChecker account, but nothing is final until launch.
 
 ## Can I get account help in the community?
-Path: /resources/ecosystem/community
+Path: /resources/customer-ecosystem/community
 
 Account and billing questions would still go to support@ and billing@, because they need access to your records.
 
 ## Is there a public developer portal?
-Path: /resources/ecosystem/developers
+Path: /resources/technology-ecosystem/developers
 
 Technical documentation is provided on request to organizations approved for API access.
 
 ## Which programming languages are supported?
-Path: /resources/ecosystem/developers
+Path: /resources/technology-ecosystem/developers
 
 The site does not list SDKs or languages.
 Ask sales@myiqchecker.com for the technical documentation.
 
 ## Can individuals use the API?
-Path: /resources/ecosystem/developers
+Path: /resources/technology-ecosystem/developers
 
 The API and webhooks are described as organization features.
 
 ## Will docs.myiqchecker.com exist as a separate site?
-Path: /resources/ecosystem/docs
+Path: /resources/technology-ecosystem/docs
 
 No separate documentation site is live today.
 The guides on this website serve that purpose.
 
 ## How do I get the API documentation?
-Path: /resources/ecosystem/docs
+Path: /resources/technology-ecosystem/docs
 
 Write to sales@myiqchecker.com.
 It is shared with organizations approved for API access.
 
 ## Are the guides kept current?
-Path: /resources/ecosystem/docs
+Path: /resources/technology-ecosystem/docs
 
 Each page carries a source note describing which live page its product facts come from.
 If something looks out of date, tell support@myiqchecker.com.
 
 ## Will I get a reply to my suggestion?
-Path: /resources/ecosystem/feedback
+Path: /resources/customer-ecosystem/feedback
 
 contact@ aims to reply within one business day.
 A reply does not guarantee the idea will be built.
 
 ## Can I vote on ideas now?
-Path: /resources/ecosystem/feedback
+Path: /resources/customer-ecosystem/feedback
 
 A public board is planned but not live.
 
 ## I found a bug. Is that feedback?
-Path: /resources/ecosystem/feedback
+Path: /resources/customer-ecosystem/feedback
 
 Send bugs to support@myiqchecker.com so they can be investigated, and security bugs to security@myiqchecker.com.
 
 ## Is there a prebuilt connector for my ATS?
-Path: /resources/ecosystem/integrations
+Path: /resources/technology-ecosystem/integrations
 
 The site does not list prebuilt connectors.
 Integrations use the REST API and webhooks.
 
 ## Can a partner build the integration for us?
-Path: /resources/ecosystem/integrations
+Path: /resources/technology-ecosystem/integrations
 
 Ask sales@myiqchecker.com about how documentation is shared with a partner working on your behalf.
 
 ## Do integrations change the report?
-Path: /resources/ecosystem/integrations
+Path: /resources/technology-ecosystem/integrations
 
 The test, scoring and report stay the same; integrations only move information into your tools.
 
 ## Is MyIQChecker publicly listed?
-Path: /resources/ecosystem/investors
+Path: /resources/corporate-ecosystem/investors
 
 This site does not describe any listing.
 Ask at contact@myiqchecker.com.
 
 ## Where can I see financial results?
-Path: /resources/ecosystem/investors
+Path: /resources/corporate-ecosystem/investors
 
 Financial figures are not published on this site.
 
 ## Who should I contact about investment?
-Path: /resources/ecosystem/investors
+Path: /resources/corporate-ecosystem/investors
 
 Write to contact@myiqchecker.com.
 
 ## Can I join Labs?
-Path: /resources/ecosystem/labs
+Path: /resources/technology-ecosystem/labs
 
 If it launches, this page will explain how to take part.
 
 ## Will Labs experiments affect my IQ score?
-Path: /resources/ecosystem/labs
+Path: /resources/technology-ecosystem/labs
 
 The official test and report are separate from any experimental feature.
 
 ## Where do I send ideas?
-Path: /resources/ecosystem/labs
+Path: /resources/technology-ecosystem/labs
 
 Write to contact@myiqchecker.com.
 
 ## Can I install integrations from a marketplace now?
-Path: /resources/ecosystem/marketplace
+Path: /resources/business-ecosystem/marketplace
 
 The marketplace is planned and has no listings.
 
 ## Who do I ask about connecting our recruiting system?
-Path: /resources/ecosystem/marketplace
+Path: /resources/business-ecosystem/marketplace
 
 Email sales@myiqchecker.com with the system and workflow you have in mind.
 
 ## Will listings cost money?
-Path: /resources/ecosystem/marketplace
+Path: /resources/business-ecosystem/marketplace
 
 Any fees would be published before launch.
 
 ## Is there a press kit?
-Path: /resources/ecosystem/media
+Path: /resources/corporate-ecosystem/media
 
 Check /media for what is currently available, or ask at contact@myiqchecker.com.
 
 ## Can you share user statistics?
-Path: /resources/ecosystem/media
+Path: /resources/corporate-ecosystem/media
 
 We only share figures we can stand behind.
 Ask, and we will tell you what is available.
 
 ## Do candidates need to go through onboarding?
-Path: /resources/ecosystem/onboarding
+Path: /resources/customer-ecosystem/onboarding
 
 Invited candidates just follow the magic link in their email.
 
 ## Can I retake if my first attempt went badly?
-Path: /resources/ecosystem/onboarding
+Path: /resources/customer-ecosystem/onboarding
 
 Each retake draws fresh randomized questions.
 
 ## Is there a partner programme I can join today?
-Path: /resources/ecosystem/partners
+Path: /resources/business-ecosystem/partners
 
 There is no published self-service programme.
 Contact sales@myiqchecker.com to discuss a partnership.
 
 ## Can I run assessments for my clients?
-Path: /resources/ecosystem/partners
+Path: /resources/business-ecosystem/partners
 
 Yes, using an organization account and credit pool.
 Larger or white-label arrangements go through sales.
 
 ## How is a partner different from a reseller?
-Path: /resources/ecosystem/partners
+Path: /resources/business-ecosystem/partners
 
 Partners work alongside MyIQChecker in their services.
 Resellers would buy and resell credits; that programme is also planned.
 
 ## Do candidates see the portal?
-Path: /resources/ecosystem/portal
+Path: /resources/customer-ecosystem/portal
 
 Candidates use the link in their invitation email to take the test.
 They do not see your organization's settings, billing or other candidates.
 
 ## Can Staff buy credits in the portal?
-Path: /resources/ecosystem/portal
+Path: /resources/customer-ecosystem/portal
 
 Billing belongs to the Owner role.
 Staff work with credits the organization already holds.
 
 ## Can I get a formal quote?
-Path: /resources/ecosystem/procurement
+Path: /resources/business-ecosystem/procurement
 
 Email sales@myiqchecker.com with your expected volume and requirements.
 
 ## Do credits expire while procurement approves the next budget?
-Path: /resources/ecosystem/procurement
+Path: /resources/business-ecosystem/procurement
 
 Organization pool credits never expire.
 
 ## Where are the terms and policies?
-Path: /resources/ecosystem/procurement
+Path: /resources/business-ecosystem/procurement
 
 They are published at /terms, /privacy and /refund on this site.
 
 ## Can I buy credits and resell them now?
-Path: /resources/ecosystem/resellers
+Path: /resources/business-ecosystem/resellers
 
 There is no published reseller programme.
 Talk to sales@myiqchecker.com about your use case before reselling.
 
 ## Can my clients have their own accounts?
-Path: /resources/ecosystem/resellers
+Path: /resources/business-ecosystem/resellers
 
 Each client can have an organization account, and credits can be transferred to it.
 
 ## Is white-label available?
-Path: /resources/ecosystem/resellers
+Path: /resources/business-ecosystem/resellers
 
 White-label is offered through sales for organizations testing more than 500 candidates.
 
 ## Can I get sandbox credentials?
-Path: /resources/ecosystem/sandbox
+Path: /resources/technology-ecosystem/sandbox
 
 No public sandbox is live.
 Ask sales@myiqchecker.com how testing is handled for your project.
 
 ## Can I use the free sample test to try things out?
-Path: /resources/ecosystem/sandbox
+Path: /resources/technology-ecosystem/sandbox
 
 The free sample test lets anyone experience the test format.
 It is not a developer testing environment.
 
 ## Will there be a launch announcement?
-Path: /resources/ecosystem/sandbox
+Path: /resources/technology-ecosystem/sandbox
 
 If the sandbox launches, it will be described on this page.
 
 ## Is status.myiqchecker.com live?
-Path: /resources/ecosystem/status
+Path: /resources/technology-ecosystem/status
 
 A public status page is planned.
 Until then, contact support@myiqchecker.com.
 
 ## What uptime does MyIQChecker guarantee?
-Path: /resources/ecosystem/status
+Path: /resources/technology-ecosystem/status
 
 This site does not publish uptime figures.
 Organizations with specific requirements should ask sales@myiqchecker.com.
 
 ## What if my test was interrupted?
-Path: /resources/ecosystem/status
+Path: /resources/technology-ecosystem/status
 
 Write to support@myiqchecker.com with the time and details.
 The team can look into what happened with your attempt.
 
 ## Is there live chat or phone support?
-Path: /resources/ecosystem/support
+Path: /resources/customer-ecosystem/support
 
 No phone number is published and the site does not mention live chat.
 Support is by email during business hours.
 
 ## I emailed at the weekend. When will I hear back?
-Path: /resources/ecosystem/support
+Path: /resources/customer-ecosystem/support
 
 Messages sent outside business hours are handled on the next business day.
 
 ## Where do I report a security problem?
-Path: /resources/ecosystem/support
+Path: /resources/customer-ecosystem/support
 
 Email security@myiqchecker.com privately with steps to reproduce.
 
 ## Is MyIQChecker carbon neutral?
-Path: /resources/ecosystem/sustainability
+Path: /resources/corporate-ecosystem/sustainability
 
 No emissions data is published on this site.
 
 ## Can I get a printed report?
-Path: /resources/ecosystem/sustainability
+Path: /resources/corporate-ecosystem/sustainability
 
 Reports are provided as PDFs.
 You can print your own copy if you need one.
 
 ## Who handles supplier questionnaires?
-Path: /resources/ecosystem/sustainability
+Path: /resources/corporate-ecosystem/sustainability
 
 Write to sales@myiqchecker.com.
 
 ## Is MyIQChecker certified to a security standard?
-Path: /resources/ecosystem/trust
+Path: /resources/corporate-ecosystem/trust
 
 This site does not claim specific certifications.
 Ask security@myiqchecker.com about available documentation.
 
 ## Can I choose where my data is stored?
-Path: /resources/ecosystem/trust
+Path: /resources/corporate-ecosystem/trust
 
 Data is stored in Frankfurt or Mumbai.
 Organizations with a preference should raise it with sales.
 
 ## How do I report a vulnerability?
-Path: /resources/ecosystem/trust
+Path: /resources/corporate-ecosystem/trust
 
 Write to security@myiqchecker.com and avoid posting details publicly.
 
 ## Can I register as a vendor online?
-Path: /resources/ecosystem/vendors
+Path: /resources/business-ecosystem/vendors
 
 The vendor portal is planned.
 Email contact@myiqchecker.com to introduce your services.
 
 ## Who do I send an invoice query to?
-Path: /resources/ecosystem/vendors
+Path: /resources/business-ecosystem/vendors
 
 billing@myiqchecker.com, with your engagement details.
 
 ## Is a vendor the same as a reseller?
-Path: /resources/ecosystem/vendors
+Path: /resources/business-ecosystem/vendors
 
 Vendors supply MyIQChecker; resellers would sell MyIQChecker to others.
 
 ## Do you publish an ESG report?
-Path: /resources/esg
+Path: /resources/corporate/esg
 
 Nothing has been published yet.
 
 ## Where can I send an ESG questionnaire?
-Path: /resources/esg
+Path: /resources/corporate/esg
 
 Email sales@myiqchecker.com.
 
 ## Are there upcoming events?
-Path: /resources/events
+Path: /resources/resource-library/events
 
 Confirmed events are listed on this page.
 If none are shown, none are currently announced.
 
 ## Can MyIQChecker run a session at our school or company?
-Path: /resources/events
+Path: /resources/resource-library/events
 
 Email contact@myiqchecker.com or sales@myiqchecker.com with details.
 
 ## Do you sponsor events?
-Path: /resources/events
+Path: /resources/resource-library/events
 
 Contact contact@myiqchecker.com and we will reply with what we can offer.
 
 ## Is there a feedback form?
-Path: /resources/feedback
+Path: /resources/feedback-and-speak-up/feedback
 
 This site has no backend forms, so feedback goes by email to contact@myiqchecker.com, or to support@myiqchecker.com if something is not working.
 
 ## Will I get a reply?
-Path: /resources/feedback
+Path: /resources/feedback-and-speak-up/feedback
 
 Messages are read during business hours.
 Questions and problems get a reply; general suggestions may not always get an individual response, but they are reviewed.
 
 ## Can feedback change my score?
-Path: /resources/feedback
+Path: /resources/feedback-and-speak-up/feedback
 
 Feedback about a question does not change a completed result.
 If you believe a result is wrong because of a technical fault, contact support@myiqchecker.com with details.
 
 ## Is there a complaint form?
-Path: /resources/feedback/complaints
+Path: /resources/feedback-and-speak-up/complaints
 
 Complaints are made by email to the address that matches the issue.
 This keeps a written record for both sides.
 
 ## Can I complain about a test result?
-Path: /resources/feedback/complaints
+Path: /resources/feedback-and-speak-up/complaints
 
 Yes, if you believe a technical fault affected it.
 Email support@myiqchecker.com with the date, device and what went wrong.
 Disagreeing with a score on its own is not usually grounds to change it.
 
 ## Can I get a refund through a complaint?
-Path: /resources/feedback/complaints
+Path: /resources/feedback-and-speak-up/complaints
 
 Refunds follow the Refund Policy.
 If your complaint concerns a charge, send it to billing@myiqchecker.com and the reply will explain what the policy allows.
 
 ## Who is on your board?
-Path: /resources/governance
+Path: /resources/corporate/governance
 
 We do not publish board details on this site.
 Contracting questions can go to legal@myiqchecker.com.
 
 ## Where are your policies?
-Path: /resources/governance
+Path: /resources/corporate/governance
 
 Each shows its last-updated date.
 
 ## Who handles complaints about data use?
-Path: /resources/governance
+Path: /resources/corporate/governance
 
 Email privacy@myiqchecker.com.
 
@@ -6729,50 +6729,50 @@ The live site does not describe accessibility features or adjustments for the te
 Because every question is visual, anyone with a visual impairment, or anyone arranging tests for candidates who need adjustments, should email support@myiqchecker.com before starting so they can get a clear answer first.
 
 ## Is MyIQChecker only for large organizations?
-Path: /resources/industries
+Path: /resources/products-and-solutions/industries
 
 Credit pools can be any size and never expire, so small teams can buy what they need.
 
 ## Does it work for candidates who speak different languages?
-Path: /resources/industries
+Path: /resources/products-and-solutions/industries
 
 Items are picture-based, so the same test works across first languages.
 
 ## Can I see a list of customers in my industry?
-Path: /resources/industries
+Path: /resources/products-and-solutions/industries
 
 We do not publish customer names.
 Contact sales@myiqchecker.com to discuss your use case.
 
 ## How are insights different from the blog?
-Path: /resources/insights
+Path: /resources/resource-library/insights
 
 Insights are longer analytical pieces on assessment and interpretation; the blog includes shorter posts and product updates.
 
 ## Do insights include research data?
-Path: /resources/insights
+Path: /resources/resource-library/insights
 
 Only when it can be stated accurately.
 MyIQChecker uses anonymized aggregates to improve the question bank and never publishes individual results.
 
 ## Can organizations request a topic?
-Path: /resources/insights
+Path: /resources/resource-library/insights
 
 Email contact@myiqchecker.com or sales@myiqchecker.com.
 
 ## Is MyIQChecker publicly traded?
-Path: /resources/investors
+Path: /resources/corporate/investors
 
 We do not publish any information about listing or shareholding on this site.
 
 ## Can I invest?
-Path: /resources/investors
+Path: /resources/corporate/investors
 
 No investment is offered through this website.
 Treat unsolicited offers as suspicious.
 
 ## Who should I contact about a partnership?
-Path: /resources/investors
+Path: /resources/corporate/investors
 
 Email sales@myiqchecker.com.
 
@@ -6807,18 +6807,18 @@ The live site does not describe consequences.
 See the full Terms at /terms or email legal@myiqchecker.com.
 
 ## Does the site conform to a formal accessibility standard?
-Path: /resources/legal/accessibility
+Path: /resources/legal-documents/accessibility
 
 No conformance claim is published, and we do not make one here.
 Ask legal@myiqchecker.com if you need documentation.
 
 ## Do I need to read a particular language?
-Path: /resources/legal/accessibility
+Path: /resources/legal-documents/accessibility
 
 The questions are picture-based and designed to be language-independent, though the surrounding site and instructions use text.
 
 ## Can I get extra time?
-Path: /resources/legal/accessibility
+Path: /resources/legal-documents/accessibility
 
 The site does not publish adjustments such as extra time.
 Ask support@myiqchecker.com before your attempt.
@@ -6880,18 +6880,18 @@ Email privacy@myiqchecker.com with the account email and explain the situation.
 The site does not publish a specific process, so the team will need to advise.
 
 ## Can I use the service with all cookies blocked?
-Path: /resources/legal/cookie-notice
+Path: /resources/legal-documents/cookie-notice
 
 Essential session cookies are needed to sign in and keep your test attached to your account, so blocking them is likely to stop the service working properly.
 
 ## Where is the full list of cookies?
-Path: /resources/legal/cookie-notice
+Path: /resources/legal-documents/cookie-notice
 
 A cookie-by-cookie list is not currently published.
 Ask privacy@myiqchecker.com and it will be supplied on request.
 
 ## How do I withdraw consent to analytics?
-Path: /resources/legal/cookie-notice
+Path: /resources/legal-documents/cookie-notice
 
 You can delete or block cookies in your browser settings at any time, and you can write to privacy@myiqchecker.com to withdraw consent, as the Privacy Policy allows.
 
@@ -6951,24 +6951,24 @@ Path: /resources/legal/data-location-and-security
 Email security@myiqchecker.com for vulnerabilities and privacy@myiqchecker.com for questions about your personal data.
 
 ## Can I download the DPA?
-Path: /resources/legal/data-processing-agreement
+Path: /resources/legal-documents/data-processing-agreement
 
 The DPA is supplied on request from legal@myiqchecker.com.
 
 ## Who are the sub-processors?
-Path: /resources/legal/data-processing-agreement
+Path: /resources/legal-documents/data-processing-agreement
 
 The Privacy Policy says sub-processors handle payments, email and error monitoring, but does not name them.
 Ask legal@myiqchecker.com or privacy@myiqchecker.com for the list.
 
 ## Can we choose the data region?
-Path: /resources/legal/data-processing-agreement
+Path: /resources/legal-documents/data-processing-agreement
 
 The Privacy Policy says data is stored in the EU (Frankfurt) or India (Mumbai) depending on where the account was created.
 Ask privacy@myiqchecker.com about your account's region before inviting candidates.
 
 ## Does the DPA change the Privacy Policy?
-Path: /resources/legal/data-processing-agreement
+Path: /resources/legal-documents/data-processing-agreement
 
 The Privacy Policy at /privacy continues to apply.
 How a signed DPA interacts with it will be set out in the agreement itself.
@@ -7008,95 +7008,95 @@ The 5-year period describes the service's retention.
 The organization that invited you receives your score and report, and how long it keeps its own copy is a matter for that organization.
 
 ## Can I use my report as a diagnosis?
-Path: /resources/legal/disclaimer
+Path: /resources/legal-documents/disclaimer
 
 Reports are informational and not a clinical or diagnostic assessment.
 
 ## Can an employer rely on my score alone?
-Path: /resources/legal/disclaimer
+Path: /resources/legal-documents/disclaimer
 
 A score is one signal, and decisions about people should not be automated by a score.
 
 ## What if I think my score is wrong?
-Path: /resources/legal/disclaimer
+Path: /resources/legal-documents/disclaimer
 
 A single attempt can be affected by fatigue, stress or interruptions.
 You can retake with new randomized questions using another credit, or contact support@myiqchecker.com if you suspect a technical problem.
 
 ## Can I post my report on social media?
-Path: /resources/legal/licenses
+Path: /resources/legal-documents/licenses
 
 Your report licence is personal and non-transferable.
 Sharing your own result is your choice, but you must never share the test questions.
 Ask legal@myiqchecker.com if you are unsure.
 
 ## Can I use MyIQChecker questions in my own course?
-Path: /resources/legal/licenses
+Path: /resources/legal-documents/licenses
 
 The items belong to MyIQChecker, and resale or sublicensing requires a written commercial agreement.
 
 ## Where are the open-source licences?
-Path: /resources/legal/licenses
+Path: /resources/legal-documents/licenses
 
 They are not currently published.
 Email legal@myiqchecker.com to request them.
 
 ## Is there a postal address for legal notices?
-Path: /resources/legal/notices
+Path: /resources/legal-documents/notices
 
 A registered address is not published on this site.
 Email legal@myiqchecker.com and the details will be supplied on request.
 
 ## How do I know if a policy has changed?
-Path: /resources/legal/notices
+Path: /resources/legal-documents/notices
 
 Changes are announced with 14 days' notice, and material Privacy Policy changes are emailed and shown in the app.
 Each policy page shows its last-updated date.
 
 ## Who handles copyright or content complaints?
-Path: /resources/legal/notices
+Path: /resources/legal-documents/notices
 
 Send them to legal@myiqchecker.com with enough detail to identify the content concerned.
 
 ## Is my card number stored?
-Path: /resources/legal/privacy-summary
+Path: /resources/legal-documents/privacy-summary
 
 Card details stay with the payment processor.
 Only the last four digits and a processor token are stored.
 
 ## How do I delete my data?
-Path: /resources/legal/privacy-summary
+Path: /resources/legal-documents/privacy-summary
 
 Email privacy@myiqchecker.com from your account email and say what you want deleted.
 You will get a reply within 30 days.
 Payment records may be kept for 7 years for tax purposes.
 
 ## Which document is binding?
-Path: /resources/legal/privacy-summary
+Path: /resources/legal-documents/privacy-summary
 
 The full Privacy Policy at /privacy.
 This page is only a summary.
 
 ## Is this summary legally binding?
-Path: /resources/legal/terms-summary
+Path: /resources/legal-documents/terms-summary
 
 Only the full Terms of Service at /terms are binding.
 If this page and the Terms ever differ, the Terms prevail.
 
 ## Can I share my report with someone else?
-Path: /resources/legal/terms-summary
+Path: /resources/legal-documents/terms-summary
 
 Your report is under a personal, non-transferable licence.
 You can view and download your own report; reselling or sublicensing access needs a written commercial agreement.
 Ask legal@myiqchecker.com if you are unsure.
 
 ## What happens to my credits if my account is suspended?
-Path: /resources/legal/terms-summary
+Path: /resources/legal-documents/terms-summary
 
 Under the Terms, unused credits are forfeited when an account is suspended for breaking the Terms.
 
 ## How will I hear about changes?
-Path: /resources/legal/terms-summary
+Path: /resources/legal-documents/terms-summary
 
 Changes to the Terms are announced with 14 days' notice.
 The binding text is always the current version at /terms.
@@ -7133,507 +7133,507 @@ Your rights depend on where you live and on the full Privacy Policy.
 This page explains how to raise a request and what the site commits to; it does not restate legal rights the live site does not spell out.
 
 ## Can I take the test to review it?
-Path: /resources/media
+Path: /resources/corporate/media
 
 The free 20-question trial is available to anyone.
 For full report access for review purposes, email contact@myiqchecker.com.
 
 ## Is the test clinically validated?
-Path: /resources/media
+Path: /resources/corporate/media
 
 Please rely only on what /science states.
 Do not describe it as a clinical instrument.
 
 ## How will I know if the Privacy Policy changes?
-Path: /resources/news
+Path: /resources/corporate/news
 
 The policy shows its last-updated date, and material changes will be summarised here.
 
 ## Is there a press release archive?
-Path: /resources/news
+Path: /resources/corporate/news
 
 Nothing has been published as a press release.
 
 ## Who handles press enquiries?
-Path: /resources/news
+Path: /resources/corporate/news
 
 Email contact@myiqchecker.com with your publication and deadline.
 
 ## Is there a fee to become a partner?
-Path: /resources/partners
+Path: /resources/partners-and-vendors/partners
 
 Partnership terms are agreed individually.
 Any commercial arrangement is discussed with sales and confirmed in writing before anything starts, so nothing is charged without a written agreement.
 
 ## Can partners deliver reports under their own branding?
-Path: /resources/partners
+Path: /resources/partners-and-vendors/partners
 
 Completed reports carry your organization's logo and colours at no extra cost.
 Full white-label options can be discussed with sales for programmes above 500 candidates.
 
 ## Do partners get API access?
-Path: /resources/partners
+Path: /resources/partners-and-vendors/partners
 
 The REST API and webhooks are available to organizations on the Pro tier.
 Technical documentation is shared once integration access is agreed with sales.
 
 ## Is there an online application form?
-Path: /resources/partners/become-a-partner
+Path: /resources/partners-and-vendors/become-a-partner
 
 This site has no backend form, so applications are made by email to sales@myiqchecker.com.
 
 ## Can individuals apply to be partners?
-Path: /resources/partners/become-a-partner
+Path: /resources/partners-and-vendors/become-a-partner
 
 The partner programme is for organizations.
 Individuals who want to share MyIQChecker with friends can use refer & earn from their account instead.
 
 ## What happens if my application is not a fit?
-Path: /resources/partners/become-a-partner
+Path: /resources/partners-and-vendors/become-a-partner
 
 We will tell you, and where possible suggest another route, such as using a standard organization account or the affiliate programme.
 
 ## Does MyIQChecker publish a list of certified partners?
-Path: /resources/partners/find-a-partner
+Path: /resources/partners-and-vendors/find-a-partner
 
 We do not publish a public partner directory.
 Contact sales@myiqchecker.com and the team will discuss options with you directly.
 
 ## Will a partner see my candidates' data?
-Path: /resources/partners/find-a-partner
+Path: /resources/partners-and-vendors/find-a-partner
 
 That depends on how you set things up.
 You can add a partner as staff on your account, give them viewer access to a cohort, or have them run their own account.
 Agree this in writing with the partner.
 
 ## Is the test suitable for candidates who speak different languages?
-Path: /resources/partners/find-a-partner
+Path: /resources/partners-and-vendors/find-a-partner
 
 The questions are picture-based and language-independent, so they do not depend on vocabulary or subject knowledge.
 
 ## What happens if a test fails?
-Path: /resources/products
+Path: /resources/products-and-solutions/products
 
 If a test fails because of a platform issue, the credit is restored automatically.
 
 ## Can I get a refund on unused credits?
-Path: /resources/products
+Path: /resources/products-and-solutions/products
 
 Unused individual credits are refundable within 30 days.
 
 ## Where is my own test report?
-Path: /resources/reports
+Path: /resources/resource-library/reports
 
 You have lifetime access to reports you have unlocked.
 The sample report shows what one contains.
 
 ## Are any individual results in research reports?
-Path: /resources/reports
+Path: /resources/resource-library/reports
 
 Only anonymized aggregate data is used.
 
 ## When will the next report be published?
-Path: /resources/reports
+Path: /resources/resource-library/reports
 
 Reports are published as they become available; we do not announce dates in advance.
 
 ## Do you offer custom consulting or interpretation sessions?
-Path: /resources/services
+Path: /resources/products-and-solutions/services
 
 We do not advertise custom consulting on this site.
 For organizational needs, contact sales@myiqchecker.com to discuss what is available.
 
 ## Is branded reporting extra?
-Path: /resources/services
+Path: /resources/products-and-solutions/services
 
 Organization reports carry your logo and colours at no extra cost.
 
 ## Can I use MyIQChecker for hiring decisions?
-Path: /resources/solutions
+Path: /resources/products-and-solutions/solutions
 
 Treat scores alongside interviews, work samples and human judgment, never as the sole basis.
 
 ## Is it suitable for students?
-Path: /resources/solutions
+Path: /resources/products-and-solutions/solutions
 
 Educators use cohorts, bulk invites and external viewers to assess groups consistently.
 Reports are informational, not clinical.
 
 ## Which solution should I start with?
-Path: /resources/solutions
+Path: /resources/products-and-solutions/solutions
 
 Individuals can start with the free trial.
 Organizations can contact sales@myiqchecker.com or start with a small credit pool.
 
 ## Is there a hotline?
-Path: /resources/speak-up
+Path: /resources/feedback-and-speak-up/speak-up
 
 MyIQChecker does not run a phone hotline or third-party reporting platform.
 Concerns are raised by email to legal@myiqchecker.com.
 
 ## Do I need evidence?
-Path: /resources/speak-up
+Path: /resources/feedback-and-speak-up/speak-up
 
 An honest, reasonable belief is enough.
 Share whatever details you have.
 
 ## Can I report anonymously?
-Path: /resources/speak-up
+Path: /resources/feedback-and-speak-up/speak-up
 
 Email reveals a sender address, but you can use a separate account.
 See /speak-up/anonymous-report for the options and limits.
 
 ## Can MyIQChecker trace a separate email account?
-Path: /resources/speak-up/anonymous-report
+Path: /resources/feedback-and-speak-up/anonymous-report
 
 We will not try to identify anonymous reporters.
 Email providers keep their own logs, which is outside our control, so anonymity cannot be absolutely guaranteed.
 
 ## Will I get updates on an anonymous report?
-Path: /resources/speak-up/anonymous-report
+Path: /resources/feedback-and-speak-up/anonymous-report
 
 Only if you give us a way to reply, such as a separate email account that you check.
 What we can share may be limited by confidentiality.
 
 ## Is there a phone line instead?
-Path: /resources/speak-up/anonymous-report
+Path: /resources/feedback-and-speak-up/anonymous-report
 
 MyIQChecker does not operate a reporting hotline.
 Email to legal@myiqchecker.com is the route.
 
 ## Can I report how an employer used my result?
-Path: /resources/speak-up/ethics
+Path: /resources/feedback-and-speak-up/ethics
 
 If you believe a customer is using MyIQChecker results unfairly, email legal@myiqchecker.com with what you know.
 
 ## Will the person I report be told?
-Path: /resources/speak-up/ethics
+Path: /resources/feedback-and-speak-up/ethics
 
 They may need to be told about the substance of a concern to respond to it, but your identity is shared only where necessary.
 
 ## What if the concern is about my own data?
-Path: /resources/speak-up/ethics
+Path: /resources/feedback-and-speak-up/ethics
 
 Email privacy@myiqchecker.com, which says it replies within 30 days.
 
 ## What is the difference between whistleblowing and a complaint?
-Path: /resources/speak-up/whistleblower
+Path: /resources/feedback-and-speak-up/whistleblower
 
 A complaint is usually about something that affected you as a customer.
 Whistleblowing is about serious wrongdoing that affects others or the public interest.
 
 ## Can I go to a regulator instead?
-Path: /resources/speak-up/whistleblower
+Path: /resources/feedback-and-speak-up/whistleblower
 
 This policy does not stop you from contacting a regulator or authority where you have the right to do so.
 
 ## Do I need proof?
-Path: /resources/speak-up/whistleblower
+Path: /resources/feedback-and-speak-up/whistleblower
 
 A reasonable, honest belief is enough.
 Share what you know and let the investigation establish the facts.
 
 ## Is there an external hotline?
-Path: /resources/speak-up/whistleblower
+Path: /resources/feedback-and-speak-up/whistleblower
 
 Reports are made by email to legal@myiqchecker.com.
 
 ## Can contractors raise workplace concerns?
-Path: /resources/speak-up/workplace
+Path: /resources/feedback-and-speak-up/workplace
 
 Anyone working with MyIQChecker, including contractors and partner staff, can use this process.
 
 ## Will my manager find out?
-Path: /resources/speak-up/workplace
+Path: /resources/feedback-and-speak-up/workplace
 
 Only if they need to be involved in handling the matter.
 Information is shared on a need-to-know basis.
 
 ## Is there an HR hotline?
-Path: /resources/speak-up/workplace
+Path: /resources/feedback-and-speak-up/workplace
 
 Workplace concerns are raised by email to legal@myiqchecker.com.
 
 ## Do I have to share my score?
-Path: /resources/success-stories
+Path: /resources/customers/success-stories
 
 You decide whether any number appears in your story.
 
 ## Can my story be anonymous?
-Path: /resources/success-stories
+Path: /resources/customers/success-stories
 
 We can publish it with a first name only or no name at all.
 
 ## Where are the stories?
-Path: /resources/success-stories
+Path: /resources/customers/success-stories
 
 They are published here as people agree to share them.
 Meanwhile, the guides and learn sections help you get the most from your own result.
 
 ## When is support available?
-Path: /resources/support
+Path: /resources/support-and-contact/support
 
 Monday to Friday, 9:00 to 18:00 IST.
 The help centre is available any time.
 
 ## Where do billing questions go?
-Path: /resources/support
+Path: /resources/support-and-contact/support
 
 To billing@myiqchecker.com.
 See /help/billing-questions for common answers first.
 
 ## Do I need an account to contact support?
-Path: /resources/support/contact-support
+Path: /resources/support-and-contact/contact-support
 
 If your issue is about an account, include its email address.
 
 ## Will support ask for my password?
-Path: /resources/support/contact-support
+Path: /resources/support-and-contact/contact-support
 
 Do not send it in any message.
 
 ## Where is the help centre?
-Path: /resources/support/help-centre
+Path: /resources/support-and-contact/help-centre
 
 It is organised into topics for individuals and organizations.
 
 ## Is the help centre available outside business hours?
-Path: /resources/support/help-centre
+Path: /resources/support-and-contact/help-centre
 
 Articles are available any time; only email replies follow business hours.
 
 ## What if an article is wrong?
-Path: /resources/support/help-centre
+Path: /resources/support-and-contact/help-centre
 
 Email support@myiqchecker.com with the article link and what you saw, so it can be checked and corrected.
 
 ## How do I contact support?
-Path: /resources/support/support-faq
+Path: /resources/support-and-contact/support-faq
 
 Email support@myiqchecker.com.
 
 ## What are support hours?
-Path: /resources/support/support-faq
+Path: /resources/support-and-contact/support-faq
 
 Monday to Friday, 9:00 to 18:00 IST.
 
 ## My report did not arrive. What should I do?
-Path: /resources/support/support-faq
+Path: /resources/support-and-contact/support-faq
 
 Check your spam folder, then email support@myiqchecker.com with your account email and test date.
 
 ## What is your carbon footprint?
-Path: /resources/sustainability
+Path: /resources/corporate/sustainability
 
 It has not been measured or published.
 We will post figures and method here if we do.
 
 ## Are your data centres renewable-powered?
-Path: /resources/sustainability
+Path: /resources/corporate/sustainability
 
 We have not published that information.
 
 ## Can you complete our supplier sustainability questionnaire?
-Path: /resources/sustainability
+Path: /resources/corporate/sustainability
 
 Send it to sales@myiqchecker.com and we will answer accurately.
 
 ## Do you pay for reviews?
-Path: /resources/testimonials
+Path: /resources/customers/testimonials
 
 We do not pay for or reward positive testimonials.
 
 ## Can I remove a testimonial I gave?
-Path: /resources/testimonials
+Path: /resources/customers/testimonials
 
 Email contact@myiqchecker.com and we will take it down.
 
 ## How can I judge the test without reviews?
-Path: /resources/testimonials
+Path: /resources/customers/testimonials
 
 Read the published scoring method on the science page, view the sample report and take the free 20-question trial.
 
 ## Is my data encrypted?
-Path: /resources/trust
+Path: /resources/trust-and-security/trust
 
 AES-256 at rest and TLS 1.3 in transit.
 
 ## Are you SOC 2 or ISO 27001 certified?
-Path: /resources/trust
+Path: /resources/trust-and-security/trust
 
 See /trust/certifications.
 
 ## Are you ISO 27001 certified?
-Path: /resources/trust/certifications
+Path: /resources/trust-and-security/certifications
 
 We do not claim ISO 27001.
 
 ## Can I see an audit report?
-Path: /resources/trust/certifications
+Path: /resources/trust-and-security/certifications
 
 No third-party audit reports are published.
 
 ## Do you sign data processing agreements?
-Path: /resources/trust/compliance
+Path: /resources/trust-and-security/compliance
 
 Ask legal@myiqchecker.com about contractual terms for your organization.
 
 ## Are you GDPR compliant?
-Path: /resources/trust/compliance
+Path: /resources/trust-and-security/compliance
 
 Data can be stored in the EU and rights are handled via privacy@myiqchecker.com.
 For specific legal questions, ask legal@myiqchecker.com.
 
 ## Who is responsible for how we use candidate scores?
-Path: /resources/trust/compliance
+Path: /resources/trust-and-security/compliance
 
 Your organization is responsible for how it uses results in its decisions.
 
 ## Can I delete my results?
-Path: /resources/trust/privacy
+Path: /resources/trust-and-security/privacy
 
 Email privacy@myiqchecker.com from your account email saying what you want deleted.
 
 ## Does my employer see my score?
-Path: /resources/trust/privacy
+Path: /resources/trust-and-security/privacy
 
 If an organization invited you, it receives your score and report.
 
 ## Do you sell my data?
-Path: /resources/trust/privacy
+Path: /resources/trust-and-security/privacy
 
 Read /privacy for the authoritative answer on how data is used and shared.
 
 ## Do you pay rewards?
-Path: /resources/trust/responsible-disclosure
+Path: /resources/trust-and-security/responsible-disclosure
 
 No bug bounty or rewards are published.
 
 ## How quickly will you respond?
-Path: /resources/trust/responsible-disclosure
+Path: /resources/trust-and-security/responsible-disclosure
 
 No response time is published.
 Please allow time for investigation before following up.
 
 ## Can I publish my findings?
-Path: /resources/trust/responsible-disclosure
+Path: /resources/trust-and-security/responsible-disclosure
 
 Please keep details private while we investigate and fix the issue.
 
 ## Is TLS 1.3 secure?
-Path: /resources/trust/security
+Path: /resources/trust-and-security/security
 
 It is the current version of TLS and is widely regarded as the strongest standard for protecting data in transit.
 
 ## Do you have two-factor authentication?
-Path: /resources/trust/security
+Path: /resources/trust-and-security/security
 
 The live site does not describe it.
 Ask support@myiqchecker.com.
 
 ## Do you run a bug bounty?
-Path: /resources/trust/security
+Path: /resources/trust-and-security/security
 
 No bug bounty is published.
 Report issues to security@myiqchecker.com.
 
 ## Do you accept unsolicited sales calls?
-Path: /resources/vendors
+Path: /resources/partners-and-vendors/vendors
 
 We prefer a short email to contact@myiqchecker.com.
 It lets us review your offer properly and reply when there is a genuine fit.
 
 ## How long does vendor review take?
-Path: /resources/vendors
+Path: /resources/partners-and-vendors/vendors
 
 It depends on what you supply.
 Services that handle personal data need a more thorough review than, for example, a one-off design project.
 
 ## Will you sign our standard contract?
-Path: /resources/vendors
+Path: /resources/partners-and-vendors/vendors
 
 We review every agreement.
 Terms that affect data protection, confidentiality or liability may need changes before we can sign.
 
 ## Is there a supplier registration portal?
-Path: /resources/vendors/become-a-vendor
+Path: /resources/partners-and-vendors/become-a-vendor
 
 This site has no backend form, so introductions are made by email to contact@myiqchecker.com.
 
 ## Do you require a confidentiality agreement?
-Path: /resources/vendors/become-a-vendor
+Path: /resources/partners-and-vendors/become-a-vendor
 
 Where we need to share non-public information, we will ask for one before doing so.
 
 ## Can I report a security issue through this process?
-Path: /resources/vendors/become-a-vendor
+Path: /resources/partners-and-vendors/become-a-vendor
 
 Email security@myiqchecker.com directly so the report reaches the right people quickly.
 
 ## What if my contract conflicts with this page?
-Path: /resources/vendors/vendor-policies
+Path: /resources/partners-and-vendors/vendor-policies
 
 The written agreement takes precedence.
 This page describes our general expectations.
 
 ## Where do I send invoices?
-Path: /resources/vendors/vendor-policies
+Path: /resources/partners-and-vendors/vendor-policies
 
 To billing@myiqchecker.com, following the schedule and format set out in your agreement.
 
 ## Can I mention MyIQChecker on my website?
-Path: /resources/vendors/vendor-policies
+Path: /resources/partners-and-vendors/vendor-policies
 
 Only with our written permission.
 Email contact@myiqchecker.com to ask.
 
 ## Do all vendors need to meet every requirement?
-Path: /resources/vendors/vendor-requirements
+Path: /resources/partners-and-vendors/vendor-requirements
 
 Requirements scale with risk.
 A supplier that never touches personal data has far fewer obligations than one that processes it.
 
 ## Do you require a particular certification?
-Path: /resources/vendors/vendor-requirements
+Path: /resources/partners-and-vendors/vendor-requirements
 
 We do not require a specific certification for every vendor.
 We assess actual practices, and may ask for evidence of independent assessments where they exist.
 
 ## Where are the binding terms?
-Path: /resources/vendors/vendor-requirements
+Path: /resources/partners-and-vendors/vendor-requirements
 
 Binding obligations are set out in each vendor's written agreement.
 This page summarizes the kinds of conditions we apply.
 
 ## Are webinars free?
-Path: /resources/webinars
+Path: /resources/resource-library/webinars
 
 Educational sessions listed here are intended to be free to attend.
 
 ## Is anything scheduled right now?
-Path: /resources/webinars
+Path: /resources/resource-library/webinars
 
 Sessions are listed on this page when scheduled.
 If none are shown, none are currently announced.
 
 ## Can I get a private demo?
-Path: /resources/webinars
+Path: /resources/resource-library/webinars
 
 Email sales@myiqchecker.com.
 
 ## Do I need to give my email to download a whitepaper?
-Path: /resources/whitepapers
+Path: /resources/resource-library/whitepapers
 
 Whitepapers are intended to be freely readable.
 
 ## Are whitepapers peer reviewed?
-Path: /resources/whitepapers
+Path: /resources/resource-library/whitepapers
 
 No, unless a document says otherwise.
 They explain our method and cite sources where relevant.
 
 ## Can I get security documentation?
-Path: /resources/whitepapers
+Path: /resources/resource-library/whitepapers
 
 Email security@myiqchecker.com with your request.
 
@@ -7650,7 +7650,7 @@ Path: /contact-us
 MyIQChecker supports customers by email only.
 
 ## Which currencies do you support?
-Path: /resources/about/myiqchecker-overview
+Path: /resources/about-us/myiqchecker-overview
 
 Supported currencies include INR, USD, GBP, EUR, AED, SGD and more.
 
@@ -7690,7 +7690,7 @@ Fallback reply: Please [contact us](/contact-us) and our team will help you with
 # 12. Suggested starter questions
 
 ### Getting started
-- What is MyIQChecker? | /resources/about-us
+- What is MyIQChecker? | /about
 - How does it work? | /individuals/for-individuals/how-it-works
 
 ### Features and functionality
@@ -7707,7 +7707,7 @@ Fallback reply: Please [contact us](/contact-us) and our team will help you with
 
 ### Security and privacy
 - Where is my data stored? | /resources/legal/data-location-and-security
-- How is my data protected? | /resources/trust/security
+- How is my data protected? | /resources/trust-and-security/security
 
 ### Support and demo booking
 - How do I contact support? | /contact-us
@@ -7735,7 +7735,7 @@ Awards & Recognition
 See the awards, reviews and standards we are measured against, and where MyIQChecker stands on each, in plain view.
 Only owner verified recognition is shown as awarded
 0 verified · 7 platforms tracked
-[Explore All Recognition](/resources/about/recognition)
+[Explore All Recognition](/resources/about-us/recognition)
 
 TrackedG2
 Peer review marketplace
@@ -7743,7 +7743,7 @@ Peer review marketplace
 #### G2
 Software Reviews
 Not yet awardedA peer review marketplace where verified users rate B2B software.
-[View Recognition](/resources/about/recognition)
+[View Recognition](/resources/about-us/recognition)
 
 TrackedCa
 CapterraSoftware ReviewsNot yet awarded
@@ -30901,7 +30901,7 @@ Review the member list, the current credit pool, your branding settings and rece
 Path: /organizations/sales
 
 - [Home](/)
-- [Support](/resources/support)
+- [Support](/resources/support-and-contact/support)
 - Sales
 Contact
 
@@ -30986,8 +30986,8 @@ Yes. The free trial lets you see the question format before committing.
 [Take free test](/start)
 
 ### Related reading
-[Partnerships MyIQChecker is open to working with organizations that serve test-takers, employers and educators. If you have a partnership idea, this page explains how to propose it. Read more →](/resources/contact/partnerships)
-[Support Support covers everything from starting your first test to managing candidate invites for an organization. Start with the help centre for quick answers, or email the team if you need a person. Read more →](/resources/support)
+[Partnerships MyIQChecker is open to working with organizations that serve test-takers, employers and educators. If you have a partnership idea, this page explains how to propose it. Read more →](/resources/support-and-contact/partnerships)
+[Support Support covers everything from starting your first test to managing candidate invites for an organization. Start with the help centre for quick answers, or email the team if you need a person. Read more →](/resources/support-and-contact/support)
 
 ### Assess candidates with one consistent, language-neutral test
 
@@ -31679,7 +31679,7 @@ British Virgin Islands | VGB | Not reported | Reviewed Individually
 Gibraltar | GIB | Not reported | Reviewed Individually
 Korea, Dem. People's Rep. | PRK | Not reported | Reviewed Individually
 
-[How the guarantee works](/resources/about/fair-price-guarantee)
+[How the guarantee works](/pricing/fair-price-guarantee)
 [Request verification](/contact-us)
 
 Deals & Offers
@@ -31857,7 +31857,7 @@ If you are about to take a test, start with the guides. If you want background, 
 ### Curious how a picture-based test feels?
 
 ## About
-Path: /resources/about-us
+Path: /about
 
 - [Home](/)
 - About
@@ -31946,10 +31946,10 @@ Individuals buy single tests or a 3-pack. Organization credits never expire, and
 [Take free test](/start)
 
 ## Awards & Recognition
-Path: /resources/about/awards-and-recognition
+Path: /resources/about-us/awards-and-recognition
 
 - [Home](/)
-- [About Us](/resources/about-us)
+- [About](/about)
 - Awards & Recognition
 Company
 
@@ -32028,12 +32028,12 @@ Read the published formula on the Science page and try the free 20-question tria
 [Take free test](/start)
 
 ### Related reading
-[Values Principles only matter if they show up in the product. These are the four values that shape how MyIQChecker builds questions, scores answers, handles data and charges for tests. Read more →](/resources/about/values)
+[Values Principles only matter if they show up in the product. These are the four values that shape how MyIQChecker builds questions, scores answers, handles data and charges for tests. Read more →](/resources/about-us/values)
 
 ### Curious how a picture-based test feels?
 
 ## Fair Price Guarantee
-Path: /resources/about/fair-price-guarantee
+Path: /pricing/fair-price-guarantee
 
 [Home](/)/[Pricing](/pricing)/Fair Price GuaranteePricing Policy
 
@@ -32386,10 +32386,10 @@ Tell us where you are based and we will confirm your tier.
 [Talk To Our Team](/contact-us)
 
 ## Leadership
-Path: /resources/about/leadership
+Path: /resources/about-us/leadership
 
 - [Home](/)
-- [About Us](/resources/about-us)
+- [About](/about)
 - Leadership
 Company
 
@@ -32468,16 +32468,16 @@ On the Science, Privacy, Terms and Pricing pages, which change when the underlyi
 [Take free test](/start)
 
 ### Related reading
-[Team Building a fair reasoning assessment takes several kinds of work: designing picture-based items, calibrating scores, running a secure platform and helping the people who use it. This page explains how that work is organized and how to reach the team. Read more →](/resources/about/team)
-[Values Principles only matter if they show up in the product. These are the four values that shape how MyIQChecker builds questions, scores answers, handles data and charges for tests. Read more →](/resources/about/values)
+[Team Building a fair reasoning assessment takes several kinds of work: designing picture-based items, calibrating scores, running a secure platform and helping the people who use it. This page explains how that work is organized and how to reach the team. Read more →](/resources/about-us/team)
+[Values Principles only matter if they show up in the product. These are the four values that shape how MyIQChecker builds questions, scores answers, handles data and charges for tests. Read more →](/resources/about-us/values)
 
 ### Curious how a picture-based test feels?
 
 ## Locations
-Path: /resources/about/locations
+Path: /resources/about-us/locations
 
 - [Home](/)
-- [About Us](/resources/about-us)
+- [About](/about)
 - Locations
 Company
 
@@ -32560,10 +32560,10 @@ Office addresses are not published at present. Please reach us by email or the c
 [Take free test](/start)
 
 ## Mission & Vision
-Path: /resources/about/mission-and-vision
+Path: /resources/about-us/mission-and-vision
 
 - [Home](/)
-- [About Us](/resources/about-us)
+- [About](/about)
 - Mission & Vision
 About
 
@@ -32641,13 +32641,13 @@ The full formula and the quality targets are published on the Science page.
 [Take free test](/start)
 
 ### Related reading
-[Our Story MyIQChecker began with a simple frustration: most online IQ tests either flatter people with inflated numbers or hide their method behind marketing. We set out to build an image-based assessment that is fair across languages, quick to take and backed by a report worth reading. Read more →](/resources/about/our-story)
-[Values Principles only matter if they show up in the product. These are the four values that shape how MyIQChecker builds questions, scores answers, handles data and charges for tests. Read more →](/resources/about/values)
+[Our Story MyIQChecker began with a simple frustration: most online IQ tests either flatter people with inflated numbers or hide their method behind marketing. We set out to build an image-based assessment that is fair across languages, quick to take and backed by a report worth reading. Read more →](/resources/about-us/our-story)
+[Values Principles only matter if they show up in the product. These are the four values that shape how MyIQChecker builds questions, scores answers, handles data and charges for tests. Read more →](/resources/about-us/values)
 
 ### Curious how a picture-based test feels?
 
 ## Know Your Real IQ In 20 Minutes.
-Path: /resources/about/myiqchecker-overview
+Path: /resources/about-us/myiqchecker-overview
 
 MyIQChecker · Image-Based IQ Assessment
 
@@ -32899,7 +32899,7 @@ Credit pools
 Bulk pricing in your currency. Credits never expire. Above 500 candidates: bespoke pricing, SSO and white-label.
 [Contact Sales](/contact-us?topic=org)
 
-See [full pricing](/pricing) and the [Fair Price Guarantee](/resources/about/fair-price-guarantee).
+See [full pricing](/pricing) and the [Fair Price Guarantee](/pricing/fair-price-guarantee).
 
 FAQ
 
@@ -32953,9 +32953,9 @@ MyIQCheckerImage-based, language-independent IQ assessment for individuals and t
 
 #### Company
 
-- [About Us](/resources/about-us)
+- [About](/about)
 - [Contact Us](/contact-us)
-- [Awards & Recognition](/resources/about/recognition)
+- [Awards & Recognition](/resources/about-us/recognition)
 
 #### Resources
 
@@ -32969,11 +32969,11 @@ MyIQCheckerImage-based, language-independent IQ assessment for individuals and t
 - [Privacy Policy](/resources/legal/privacy-policy)
 - [Terms & Conditions](/resources/legal/terms-of-service)
 - [Refund Policy](/resources/legal/refund-policy)
-- [Fair Price Guarantee](/resources/about/fair-price-guarantee)
+- [Fair Price Guarantee](/pricing/fair-price-guarantee)
 
 [Main Website](/)
 [App Integrations](/organizations/integrations)
-[All Pages](/resources/about/site-map)Back To Top ↑
+[All Pages](/resources/about-us/site-map)Back To Top ↑
 
 © 2026 MyIQChecker. All Rights Reserved.Made with mengo.si
 
@@ -32981,10 +32981,10 @@ Try the free 20-question testPricing
 [Start Free](/start)
 
 ## Our Story
-Path: /resources/about/our-story
+Path: /resources/about-us/our-story
 
 - [Home](/)
-- [About Us](/resources/about-us)
+- [About](/about)
 - Our Story
 About
 
@@ -33059,13 +33059,13 @@ General questions go to contact@myiqchecker.com. Press, partnership and organiza
 [Take free test](/start)
 
 ### Related reading
-[Mission & Vision Our mission is to give individuals and organizations a fair, transparent measure of visual reasoning that anyone can take regardless of language. Our vision is an assessment people can understand, trust and use responsibly. Read more →](/resources/about/mission-and-vision)
-[Values Principles only matter if they show up in the product. These are the four values that shape how MyIQChecker builds questions, scores answers, handles data and charges for tests. Read more →](/resources/about/values)
+[Mission & Vision Our mission is to give individuals and organizations a fair, transparent measure of visual reasoning that anyone can take regardless of language. Our vision is an assessment people can understand, trust and use responsibly. Read more →](/resources/about-us/mission-and-vision)
+[Values Principles only matter if they show up in the product. These are the four values that shape how MyIQChecker builds questions, scores answers, handles data and charges for tests. Read more →](/resources/about-us/values)
 
 ### Curious how a picture-based test feels?
 
 ## Recognised For Excellence
-Path: /resources/about/recognition
+Path: /resources/about-us/recognition
 
 Awards & Recognition
 
@@ -33200,7 +33200,7 @@ Honest feedback helps us improve. Tell us how MyIQChecker works for you or your 
 [Share Your Feedback](/contact-us)
 
 ## Site Map
-Path: /resources/about/site-map
+Path: /resources/about-us/site-map
 
 - [Home](/)
 - Site Map
@@ -33254,7 +33254,7 @@ Deals & Offers20
 - [Science](/learn/platform/science)
 - [How It Works](/individuals/for-individuals/how-it-works)
 - [FAQ](/resources/help/faq)
-- [About Us](/resources/about-us)
+- [About](/about)
 - [Contact Us](/contact-us)
 - [Book a Demo](/organizations/book-a-demo)
 - [Privacy Policy](/resources/legal/privacy-policy)
@@ -33262,11 +33262,11 @@ Deals & Offers20
 - [Refund Policy](/resources/legal/refund-policy)
 - [Free Sample Test](/individuals/for-individuals/free-sample-test)
 - [Ask Me Anything](/resources/ask-me-anything)
-- [Site Map](/resources/about/site-map)
-- [Our Other Products](/resources/about/our-other-products)
-- [Awards & Recognition](/resources/about/recognition)
-- [Fair Price Guarantee](/resources/about/fair-price-guarantee)
-- [MyIQChecker Overview](/resources/about/myiqchecker-overview)
+- [Site Map](/resources/about-us/site-map)
+- [Our Other Products](/resources/about-us/our-other-products)
+- [Awards & Recognition](/resources/about-us/recognition)
+- [Fair Price Guarantee](/pricing/fair-price-guarantee)
+- [MyIQChecker Overview](/resources/about-us/myiqchecker-overview)
 - [Integrations](/organizations/integrations)
 
 ### Platform
@@ -33610,167 +33610,167 @@ Deals & Offers20
 
 7 Pages
 
-- [Our Story](/resources/about/our-story)
-- [Mission & Vision](/resources/about/mission-and-vision)
-- [Values](/resources/about/values)
-- [Leadership](/resources/about/leadership)
-- [Team](/resources/about/team)
-- [Locations](/resources/about/locations)
-- [Awards & Recognition](/resources/about/awards-and-recognition)
+- [Our Story](/resources/about-us/our-story)
+- [Mission & Vision](/resources/about-us/mission-and-vision)
+- [Values](/resources/about-us/values)
+- [Leadership](/resources/about-us/leadership)
+- [Team](/resources/about-us/team)
+- [Locations](/resources/about-us/locations)
+- [Awards & Recognition](/resources/about-us/awards-and-recognition)
 
 ### Products & Solutions
 
 4 Pages
 
-- [Products](/resources/products)
-- [Services](/resources/services)
-- [Solutions](/resources/solutions)
-- [Industries](/resources/industries)
+- [Products](/resources/products-and-solutions/products)
+- [Services](/resources/products-and-solutions/services)
+- [Solutions](/resources/products-and-solutions/solutions)
+- [Industries](/resources/products-and-solutions/industries)
 
 ### Customers
 
 4 Pages
 
 - [Customers](/resources/customers)
-- [Case Studies](/resources/case-studies)
-- [Testimonials](/resources/testimonials)
-- [Success Stories](/resources/success-stories)
+- [Case Studies](/resources/customers/case-studies)
+- [Testimonials](/resources/customers/testimonials)
+- [Success Stories](/resources/customers/success-stories)
 
 ### Resource Library
 
 7 Pages
 
 - [Resources](/resources)
-- [Blog](/resources/blog)
-- [Insights](/resources/insights)
-- [Reports](/resources/reports)
-- [Whitepapers](/resources/whitepapers)
-- [Webinars](/resources/webinars)
-- [Events](/resources/events)
+- [Blog](/resources/resource-library/blog)
+- [Insights](/resources/resource-library/insights)
+- [Reports](/resources/resource-library/reports)
+- [Whitepapers](/resources/resource-library/whitepapers)
+- [Webinars](/resources/resource-library/webinars)
+- [Events](/resources/resource-library/events)
 
 ### Partners & Vendors
 
 10 Pages
 
-- [Partners](/resources/partners)
-- [Become a Partner](/resources/partners/become-a-partner)
-- [Find a Partner](/resources/partners/find-a-partner)
-- [Vendors](/resources/vendors)
-- [Become a Vendor](/resources/vendors/become-a-vendor)
-- [Vendor Requirements](/resources/vendors/vendor-requirements)
-- [Vendor Policies](/resources/vendors/vendor-policies)
-- [Affiliates](/resources/affiliates)
-- [Join Affiliates](/resources/affiliates/join-affiliates)
-- [Affiliate Terms](/resources/affiliates/affiliate-terms)
+- [Partners](/resources/partners-and-vendors/partners)
+- [Become a Partner](/resources/partners-and-vendors/become-a-partner)
+- [Find a Partner](/resources/partners-and-vendors/find-a-partner)
+- [Vendors](/resources/partners-and-vendors/vendors)
+- [Become a Vendor](/resources/partners-and-vendors/become-a-vendor)
+- [Vendor Requirements](/resources/partners-and-vendors/vendor-requirements)
+- [Vendor Policies](/resources/partners-and-vendors/vendor-policies)
+- [Affiliates](/resources/partners-and-vendors/affiliates)
+- [Join Affiliates](/resources/partners-and-vendors/join-affiliates)
+- [Affiliate Terms](/resources/partners-and-vendors/affiliate-terms)
 
 ### Corporate
 
 8 Pages
 
-- [Careers](/resources/careers)
-- [News](/resources/news)
-- [Media](/resources/media)
-- [Investors](/resources/investors)
-- [Sustainability](/resources/sustainability)
-- [ESG](/resources/esg)
-- [CSR](/resources/csr)
-- [Governance](/resources/governance)
+- [Careers](/resources/corporate/careers)
+- [News](/resources/corporate/news)
+- [Media](/resources/corporate/media)
+- [Investors](/resources/corporate/investors)
+- [Sustainability](/resources/corporate/sustainability)
+- [ESG](/resources/corporate/esg)
+- [CSR](/resources/corporate/csr)
+- [Governance](/resources/corporate/governance)
 
 ### Trust & Security
 
 6 Pages
 
-- [Trust](/resources/trust)
-- [Security](/resources/trust/security)
-- [Privacy](/resources/trust/privacy)
-- [Compliance](/resources/trust/compliance)
-- [Certifications](/resources/trust/certifications)
-- [Responsible Disclosure](/resources/trust/responsible-disclosure)
+- [Trust](/resources/trust-and-security/trust)
+- [Security](/resources/trust-and-security/security)
+- [Privacy](/resources/trust-and-security/privacy)
+- [Compliance](/resources/trust-and-security/compliance)
+- [Certifications](/resources/trust-and-security/certifications)
+- [Responsible Disclosure](/resources/trust-and-security/responsible-disclosure)
 
 ### Feedback & Speak Up
 
 7 Pages
 
-- [Feedback](/resources/feedback)
-- [Complaints](/resources/feedback/complaints)
-- [Speak Up](/resources/speak-up)
-- [Anonymous Report](/resources/speak-up/anonymous-report)
-- [Ethics](/resources/speak-up/ethics)
-- [Workplace](/resources/speak-up/workplace)
-- [Whistleblower](/resources/speak-up/whistleblower)
+- [Feedback](/resources/feedback-and-speak-up/feedback)
+- [Complaints](/resources/feedback-and-speak-up/complaints)
+- [Speak Up](/resources/feedback-and-speak-up/speak-up)
+- [Anonymous Report](/resources/feedback-and-speak-up/anonymous-report)
+- [Ethics](/resources/feedback-and-speak-up/ethics)
+- [Workplace](/resources/feedback-and-speak-up/workplace)
+- [Whistleblower](/resources/feedback-and-speak-up/whistleblower)
 
 ### Support & Contact
 
 8 Pages
 
-- [Support](/resources/support)
-- [Help Centre](/resources/support/help-centre)
-- [Support FAQ](/resources/support/support-faq)
-- [Contact Support](/resources/support/contact-support)
+- [Support](/resources/support-and-contact/support)
+- [Help Centre](/resources/support-and-contact/help-centre)
+- [Support FAQ](/resources/support-and-contact/support-faq)
+- [Contact Support](/resources/support-and-contact/contact-support)
 - [Sales](/organizations/sales)
-- [Media](/resources/contact/media)
-- [Partnerships](/resources/contact/partnerships)
-- [Locations](/resources/contact/locations)
+- [Media](/resources/support-and-contact/media)
+- [Partnerships](/resources/support-and-contact/partnerships)
+- [Locations](/resources/support-and-contact/locations)
 
 ### Legal Documents
 
 8 Pages
 
-- [Terms Summary](/resources/legal/terms-summary)
-- [Privacy Summary](/resources/legal/privacy-summary)
-- [Cookie Notice](/resources/legal/cookie-notice)
-- [Accessibility](/resources/legal/accessibility)
-- [Notices](/resources/legal/notices)
-- [Disclaimer](/resources/legal/disclaimer)
-- [Licenses](/resources/legal/licenses)
-- [Data Processing Agreement](/resources/legal/data-processing-agreement)
+- [Terms Summary](/resources/legal-documents/terms-summary)
+- [Privacy Summary](/resources/legal-documents/privacy-summary)
+- [Cookie Notice](/resources/legal-documents/cookie-notice)
+- [Accessibility](/resources/legal-documents/accessibility)
+- [Notices](/resources/legal-documents/notices)
+- [Disclaimer](/resources/legal-documents/disclaimer)
+- [Licenses](/resources/legal-documents/licenses)
+- [Data Processing Agreement](/resources/legal-documents/data-processing-agreement)
 
 ### Customer Ecosystem
 
 8 Pages
 
-- [Account](/resources/ecosystem/account)
-- [Portal](/resources/ecosystem/portal)
-- [Support](/resources/ecosystem/support)
-- [Community](/resources/ecosystem/community)
-- [Academy](/resources/ecosystem/academy)
-- [Billing](/resources/ecosystem/billing)
-- [Onboarding](/resources/ecosystem/onboarding)
-- [Feedback](/resources/ecosystem/feedback)
+- [Account](/resources/customer-ecosystem/account)
+- [Portal](/resources/customer-ecosystem/portal)
+- [Support](/resources/customer-ecosystem/support)
+- [Community](/resources/customer-ecosystem/community)
+- [Academy](/resources/customer-ecosystem/academy)
+- [Billing](/resources/customer-ecosystem/billing)
+- [Onboarding](/resources/customer-ecosystem/onboarding)
+- [Feedback](/resources/customer-ecosystem/feedback)
 
 ### Business Ecosystem
 
 6 Pages
 
-- [Partners](/resources/ecosystem/partners)
-- [Vendors](/resources/ecosystem/vendors)
-- [Affiliates](/resources/ecosystem/affiliates)
-- [Resellers](/resources/ecosystem/resellers)
-- [Marketplace](/resources/ecosystem/marketplace)
-- [Procurement](/resources/ecosystem/procurement)
+- [Partners](/resources/business-ecosystem/partners)
+- [Vendors](/resources/business-ecosystem/vendors)
+- [Affiliates](/resources/business-ecosystem/affiliates)
+- [Resellers](/resources/business-ecosystem/resellers)
+- [Marketplace](/resources/business-ecosystem/marketplace)
+- [Procurement](/resources/business-ecosystem/procurement)
 
 ### Technology Ecosystem
 
 8 Pages
 
-- [Developers](/resources/ecosystem/developers)
-- [Docs](/resources/ecosystem/docs)
-- [API](/resources/ecosystem/api)
-- [Status](/resources/ecosystem/status)
-- [Integrations](/resources/ecosystem/integrations)
-- [Sandbox](/resources/ecosystem/sandbox)
-- [Labs](/resources/ecosystem/labs)
-- [Changelog](/resources/ecosystem/changelog)
+- [Developers](/resources/technology-ecosystem/developers)
+- [Docs](/resources/technology-ecosystem/docs)
+- [API](/resources/technology-ecosystem/api)
+- [Status](/resources/technology-ecosystem/status)
+- [Integrations](/resources/technology-ecosystem/integrations)
+- [Sandbox](/resources/technology-ecosystem/sandbox)
+- [Labs](/resources/technology-ecosystem/labs)
+- [Changelog](/resources/technology-ecosystem/changelog)
 
 ### Corporate Ecosystem
 
 5 Pages
 
-- [Careers](/resources/ecosystem/careers)
-- [Trust](/resources/ecosystem/trust)
-- [Media](/resources/ecosystem/media)
-- [Investors](/resources/ecosystem/investors)
-- [Sustainability](/resources/ecosystem/sustainability)
+- [Careers](/resources/corporate-ecosystem/careers)
+- [Trust](/resources/corporate-ecosystem/trust)
+- [Media](/resources/corporate-ecosystem/media)
+- [Investors](/resources/corporate-ecosystem/investors)
+- [Sustainability](/resources/corporate-ecosystem/sustainability)
 
 ### Deals & Offers
 
@@ -33784,10 +33784,10 @@ Deals & Offers20
 - [Valentine's Day](/pricing/deals_and_offers/valentines_day_offer)
 
 ## Team
-Path: /resources/about/team
+Path: /resources/about-us/team
 
 - [Home](/)
-- [About Us](/resources/about-us)
+- [About](/about)
 - Team
 Company
 
@@ -33859,17 +33859,17 @@ Openings are posted when available. You can send an introduction to contact@myiq
 [Take free test](/start)
 
 ### Related reading
-[Leadership This page describes how MyIQChecker is led and what leadership is accountable for. Individual leadership profiles are published here as they become available. Read more →](/resources/about/leadership)
-[Our Story MyIQChecker began with a simple frustration: most online IQ tests either flatter people with inflated numbers or hide their method behind marketing. We set out to build an image-based assessment that is fair across languages, quick to take and backed by a report worth reading. Read more →](/resources/about/our-story)
+[Leadership This page describes how MyIQChecker is led and what leadership is accountable for. Individual leadership profiles are published here as they become available. Read more →](/resources/about-us/leadership)
+[Our Story MyIQChecker began with a simple frustration: most online IQ tests either flatter people with inflated numbers or hide their method behind marketing. We set out to build an image-based assessment that is fair across languages, quick to take and backed by a report worth reading. Read more →](/resources/about-us/our-story)
 [Help Answers to common questions about tests, accounts, credits, reports and billing. Read more →](/resources/help)
 
 ### Curious how a picture-based test feels?
 
 ## Values
-Path: /resources/about/values
+Path: /resources/about-us/values
 
 - [Home](/)
-- [About Us](/resources/about-us)
+- [About](/about)
 - Values
 About
 
@@ -33944,16 +33944,16 @@ You do. If an organization invited you, that organization also sees your score a
 [Take free test](/start)
 
 ### Related reading
-[Mission & Vision Our mission is to give individuals and organizations a fair, transparent measure of visual reasoning that anyone can take regardless of language. Our vision is an assessment people can understand, trust and use responsibly. Read more →](/resources/about/mission-and-vision)
+[Mission & Vision Our mission is to give individuals and organizations a fair, transparent measure of visual reasoning that anyone can take regardless of language. Our vision is an assessment people can understand, trust and use responsibly. Read more →](/resources/about-us/mission-and-vision)
 
 ### Ready to see where you stand?
 [Take free test](/start)
 
 ## Affiliates
-Path: /resources/affiliates
+Path: /resources/partners-and-vendors/affiliates
 
 - [Home](/)
-- [Partners](/resources/partners)
+- [Partners](/resources/partners-and-vendors/partners)
 - Affiliates
 Affiliates
 
@@ -34033,18 +34033,18 @@ No. The test is informational and not a clinical assessment, and affiliates must
 [Take free test](/start)
 
 ### Related reading
-[Join Affiliates Joining the affiliate programme takes a short email and a review. We look at your audience and how you plan to describe MyIQChecker, and if it is a fit, we confirm the rewards and conditions in writing. Read more →](/resources/affiliates/join-affiliates)
-[Affiliate Terms This page summarizes the kinds of conditions that apply to MyIQChecker affiliates. The binding terms, including the exact rewards, are confirmed in writing when your application is accepted. Read more →](/resources/affiliates/affiliate-terms)
+[Join Affiliates Joining the affiliate programme takes a short email and a review. We look at your audience and how you plan to describe MyIQChecker, and if it is a fit, we confirm the rewards and conditions in writing. Read more →](/resources/partners-and-vendors/join-affiliates)
+[Affiliate Terms This page summarizes the kinds of conditions that apply to MyIQChecker affiliates. The binding terms, including the exact rewards, are confirmed in writing when your application is accepted. Read more →](/resources/partners-and-vendors/affiliate-terms)
 [Refer And Earn If you think a friend would enjoy the test, you can refer them. When a referred friend takes their first paid test, you earn bonus credits. Read more →](/individuals/refer-and-earn)
 
 ### Ready to see where you stand?
 [Take free test](/start)
 
 ## Affiliate Terms
-Path: /resources/affiliates/affiliate-terms
+Path: /resources/partners-and-vendors/affiliate-terms
 
 - [Home](/)
-- [Partners](/resources/partners)
+- [Partners](/resources/partners-and-vendors/partners)
 - Affiliate Terms
 Affiliates
 
@@ -34133,16 +34133,16 @@ Email contact@myiqchecker.com, or legal@myiqchecker.com for questions about the 
 [Take free test](/start)
 
 ### Related reading
-[Affiliates The affiliate programme is for publishers, creators and communities that want to recommend MyIQChecker to their audience. It is separate from refer & earn, which lets any account holder invite friends and earn bonus credits. Read more →](/resources/affiliates)
-[Join Affiliates Joining the affiliate programme takes a short email and a review. We look at your audience and how you plan to describe MyIQChecker, and if it is a fit, we confirm the rewards and conditions in writing. Read more →](/resources/affiliates/join-affiliates)
+[Affiliates The affiliate programme is for publishers, creators and communities that want to recommend MyIQChecker to their audience. It is separate from refer & earn, which lets any account holder invite friends and earn bonus credits. Read more →](/resources/partners-and-vendors/affiliates)
+[Join Affiliates Joining the affiliate programme takes a short email and a review. We look at your audience and how you plan to describe MyIQChecker, and if it is a fit, we confirm the rewards and conditions in writing. Read more →](/resources/partners-and-vendors/join-affiliates)
 
 ### Curious how a picture-based test feels?
 
 ## Join Affiliates
-Path: /resources/affiliates/join-affiliates
+Path: /resources/partners-and-vendors/join-affiliates
 
 - [Home](/)
-- [Partners](/resources/partners)
+- [Partners](/resources/partners-and-vendors/partners)
 - Join Affiliates
 Affiliates
 
@@ -34251,8 +34251,8 @@ Specific rewards and conditions are confirmed in writing if your application is 
 [Take free test](/start)
 
 ### Related reading
-[Affiliates The affiliate programme is for publishers, creators and communities that want to recommend MyIQChecker to their audience. It is separate from refer & earn, which lets any account holder invite friends and earn bonus credits. Read more →](/resources/affiliates)
-[Affiliate Terms This page summarizes the kinds of conditions that apply to MyIQChecker affiliates. The binding terms, including the exact rewards, are confirmed in writing when your application is accepted. Read more →](/resources/affiliates/affiliate-terms)
+[Affiliates The affiliate programme is for publishers, creators and communities that want to recommend MyIQChecker to their audience. It is separate from refer & earn, which lets any account holder invite friends and earn bonus credits. Read more →](/resources/partners-and-vendors/affiliates)
+[Affiliate Terms This page summarizes the kinds of conditions that apply to MyIQChecker affiliates. The binding terms, including the exact rewards, are confirmed in writing when your application is accepted. Read more →](/resources/partners-and-vendors/affiliate-terms)
 [Refer And Earn If you think a friend would enjoy the test, you can refer them. When a referred friend takes their first paid test, you earn bonus credits. Read more →](/individuals/refer-and-earn)
 
 ### Ready to see where you stand?
@@ -34295,7 +34295,7 @@ Submit question
 Every answer below was reviewed and published personally.
 
 ## Blog
-Path: /resources/blog
+Path: /resources/resource-library/blog
 
 - [Home](/)
 - [Resources](/resources)
@@ -34380,13 +34380,13 @@ In the learn, guides and cognitive skills sections.
 ### Related reading
 [Learn Plain-language explainers on how intelligence is measured, what scores mean and where the limits are. Read more →](/learn)
 [Guides Preparing for a test, reading results responsibly, and running fair assessments in hiring and education. Read more →](/individuals/guides)
-[Insights Insights are longer, thoughtful pieces on assessment itself: what makes a reasoning test fair, how standardized scores should be read and how organizations can use them responsibly. New pieces are published as they are ready, and our existing articles cover much of the ground today. Read more →](/resources/insights)
+[Insights Insights are longer, thoughtful pieces on assessment itself: what makes a reasoning test fair, how standardized scores should be read and how organizations can use them responsibly. New pieces are published as they are ready, and our existing articles cover much of the ground today. Read more →](/resources/resource-library/insights)
 [Pattern Recognition Pattern recognition is the ability to notice regularities, such as repeated shapes, shifting positions or changing quantities, and to use them to predict what comes next. It is one of the four sub-skills MyIQChecker scores. Read more →](/learn/cognitive-skills/pattern-recognition)
 
 ### Curious how a picture-based test feels?
 
 ## Careers
-Path: /resources/careers
+Path: /resources/corporate/careers
 
 - [Home](/)
 - Careers
@@ -34471,13 +34471,13 @@ No. We never charge candidates. Forward the message to security@myiqchecker.com.
 [Take free test](/start)
 
 ### Related reading
-[Governance Good governance for an assessment platform means clear policies, accountable contacts and careful handling of changes to the test and to personal data. This page describes that approach; we do not publish board or leadership names here. Read more →](/resources/governance)
-[Trust People share sensitive results with us, and organizations trust us with candidate data. This trust center brings together what we do to protect that data and states clearly what we do not claim. Read more →](/resources/trust)
+[Governance Good governance for an assessment platform means clear policies, accountable contacts and careful handling of changes to the test and to personal data. This page describes that approach; we do not publish board or leadership names here. Read more →](/resources/corporate/governance)
+[Trust People share sensitive results with us, and organizations trust us with candidate data. This trust center brings together what we do to protect that data and states clearly what we do not claim. Read more →](/resources/trust-and-security/trust)
 
 ### Curious how a picture-based test feels?
 
 ## Case Studies
-Path: /resources/case-studies
+Path: /resources/customers/case-studies
 
 - [Home](/)
 - [Customers](/resources/customers)
@@ -34562,15 +34562,15 @@ Yes, if the customer prefers. We will describe the sector and size in general te
 
 ### Related reading
 [Customers MyIQChecker serves two kinds of customer: individuals who want an honest, standardized read on their reasoning, and organizations that need to give the same fair assessment to many people. Both use the same picture-based test, the same published scoring formula and the same 10-page report. Read more →](/resources/customers)
-[Success Stories A success story here is not about a high number. It is about someone using an honest, standardized result well: to understand their strengths, to prepare sensibly, or to run a fairer assessment process. Stories are published with permission as they become available. Read more →](/resources/success-stories)
+[Success Stories A success story here is not about a high number. It is about someone using an honest, standardized result well: to understand their strengths, to prepare sensibly, or to run a fairer assessment process. Stories are published with permission as they become available. Read more →](/resources/customers/success-stories)
 
 ### Assess candidates with one consistent, language-neutral test
 
 ## Locations
-Path: /resources/contact/locations
+Path: /resources/support-and-contact/locations
 
 - [Home](/)
-- [Support](/resources/support)
+- [Support](/resources/support-and-contact/support)
 - Locations
 Contact
 
@@ -34630,17 +34630,17 @@ IST (UTC+5:30), Monday to Friday, 9:00 to 18:00.
 [Take free test](/start)
 
 ### Related reading
-[Contact Support Support is handled by email. Choosing the right address and including the right details means your message reaches the right person and needs fewer back-and-forth replies. Read more →](/resources/support/contact-support)
+[Contact Support Support is handled by email. Choosing the right address and including the right details means your message reaches the right person and needs fewer back-and-forth replies. Read more →](/resources/support-and-contact/contact-support)
 [Sales If you are considering MyIQChecker for hiring, education or team development, the sales team can help you work out whether it fits and how to set it up. Here is how to get in touch and what to send. Read more →](/organizations/sales)
 
 ### Ready to see where you stand?
 [Take free test](/start)
 
 ## Media
-Path: /resources/contact/media
+Path: /resources/support-and-contact/media
 
 - [Home](/)
-- [Support](/resources/support)
+- [Support](/resources/support-and-contact/support)
 - Media
 Contact
 
@@ -34720,15 +34720,15 @@ Ask by email. We do not share individual results, and any aggregate figures woul
 [Take free test](/start)
 
 ### Related reading
-[Partnerships MyIQChecker is open to working with organizations that serve test-takers, employers and educators. If you have a partnership idea, this page explains how to propose it. Read more →](/resources/contact/partnerships)
+[Partnerships MyIQChecker is open to working with organizations that serve test-takers, employers and educators. If you have a partnership idea, this page explains how to propose it. Read more →](/resources/support-and-contact/partnerships)
 
 ### Curious how a picture-based test feels?
 
 ## Partnerships
-Path: /resources/contact/partnerships
+Path: /resources/support-and-contact/partnerships
 
 - [Home](/)
-- [Support](/resources/support)
+- [Support](/resources/support-and-contact/support)
 - Partnerships
 Contact
 
@@ -34810,16 +34810,16 @@ The site does not publish one. Ask sales@myiqchecker.com about your integration 
 
 ### Related reading
 [Sales If you are considering MyIQChecker for hiring, education or team development, the sales team can help you work out whether it fits and how to set it up. Here is how to get in touch and what to send. Read more →](/organizations/sales)
-[Media Journalists, bloggers and researchers writing about cognitive testing can contact MyIQChecker for information and comment. This page explains how to make a media enquiry. Read more →](/resources/contact/media)
-[Ethics Cognitive assessment carries real responsibility. This page sets out the ethical standards MyIQChecker aims to hold, the kinds of concerns we want to hear about, and the procedure for raising and handling them. Read more →](/resources/speak-up/ethics)
+[Media Journalists, bloggers and researchers writing about cognitive testing can contact MyIQChecker for information and comment. This page explains how to make a media enquiry. Read more →](/resources/support-and-contact/media)
+[Ethics Cognitive assessment carries real responsibility. This page sets out the ethical standards MyIQChecker aims to hold, the kinds of concerns we want to hear about, and the procedure for raising and handling them. Read more →](/resources/feedback-and-speak-up/ethics)
 
 ### Assess candidates with one consistent, language-neutral test
 
 ## CSR
-Path: /resources/csr
+Path: /resources/corporate/csr
 
 - [Home](/)
-- [Careers](/resources/careers)
+- [Careers](/resources/corporate/careers)
 - CSR
 Responsibility
 
@@ -34893,9 +34893,9 @@ Users must be 13 or older, and under-18s need parental consent.
 [Take free test](/start)
 
 ### Related reading
-[ESG This page summarises how MyIQChecker approaches environmental, social and governance questions. We describe what we do and say clearly where nothing has been measured or published. Read more →](/resources/esg)
+[ESG This page summarises how MyIQChecker approaches environmental, social and governance questions. We describe what we do and say clearly where nothing has been measured or published. Read more →](/resources/corporate/esg)
 [Fairness Review A fair test should measure the same thing for everyone who takes it. MyIQChecker reviews its items for differential item functioning, or DIF, across regions and languages, and retires items that get flagged. Read more →](/learn/platform/fairness-review)
-[Sustainability MyIQChecker is a fully online service, so its footprint comes mainly from computing, storage and data transfer. We have not measured or published carbon figures, and we will not estimate them here. Read more →](/resources/sustainability)
+[Sustainability MyIQChecker is a fully online service, so its footprint comes mainly from computing, storage and data transfer. We have not measured or published carbon figures, and we will not estimate them here. Read more →](/resources/corporate/sustainability)
 
 ### Curious how a picture-based test feels?
 
@@ -34982,7 +34982,7 @@ Email sales@myiqchecker.com or use the contact page. The team is available Mon-F
 
 ### Related reading
 [For Individuals Read more →](/individuals/for-individuals)
-[Case Studies Case studies show how an organization set up and ran a picture-based assessment with MyIQChecker, what worked and what they would change. We publish them only with the customer's permission and only with facts they have confirmed, so studies are added as they become available. Read more →](/resources/case-studies)
+[Case Studies Case studies show how an organization set up and ran a picture-based assessment with MyIQChecker, what worked and what they would change. We publish them only with the customer's permission and only with facts they have confirmed, so studies are added as they become available. Read more →](/resources/customers/case-studies)
 
 ### Assess candidates with one consistent, language-neutral test
 
@@ -35201,42 +35201,42 @@ Every area of the MyIQChecker platform in one place: accounts and billing, partn
 Events to your tools
 
 ### Customer Ecosystem
-[Account Larger platforms often run sign-in and profile management on a subdomain such as account.myiqchecker.com. At MyIQChecker the account area is part of the live app today, reached through the sign-up page at https://myiqchecker.com/signup and the login page at https://myiqchecker.com/login. This page explains what your account holds and how it connects to tests, credits and reports. Read more →](/resources/ecosystem/account)
-[Portal A large SaaS would usually put its customer dashboard on a subdomain such as portal.myiqchecker.com. For MyIQChecker the organization dashboard is part of the live app, reached by signing in at https://myiqchecker.com/login with an organization account. It is where teams invite candidates, organize cohorts, manage credits and read reports. Read more →](/resources/ecosystem/portal)
-[Support Many SaaS companies run a ticketing desk on a subdomain like support.myiqchecker.com. MyIQChecker support today is a help centre on this site plus email support, Monday to Friday, 9:00 to 18:00 IST. This page explains where to look first and who to write to. Read more →](/resources/ecosystem/support)
-[Community community.myiqchecker.com is the planned home for discussion between test takers, educators and teams who use MyIQChecker. It is not live yet. This page describes what it is intended to cover and how to register interest. Read more →](/resources/ecosystem/community)
-[Academy academy.myiqchecker.com is the planned learning hub for people who want to understand cognitive assessment in more depth. It is not live yet. Today, the guides and learning articles on this site cover much of the same ground. Read more →](/resources/ecosystem/academy)
-[Billing Larger platforms often run invoices and payment settings on a subdomain such as billing.myiqchecker.com. At MyIQChecker billing is part of the live app checkout, and questions go to billing@myiqchecker.com. This page explains how payments, credits and refunds fit together. Read more →](/resources/ecosystem/billing)
-[Onboarding A dedicated onboarding subdomain such as onboarding.myiqchecker.com is how larger platforms guide new users. MyIQChecker's onboarding happens in the live app today, starting at https://myiqchecker.com/start. These steps walk you through the first session for individuals and organizations. Read more →](/resources/ecosystem/onboarding)
-[Feedback Many products run a public idea board on a subdomain like feedback.myiqchecker.com. MyIQChecker does not have a public board yet; feedback is collected by email today. This page explains how to send useful feedback and what a future board would add. Read more →](/resources/ecosystem/feedback)
+[Account Larger platforms often run sign-in and profile management on a subdomain such as account.myiqchecker.com. At MyIQChecker the account area is part of the live app today, reached through the sign-up page at https://myiqchecker.com/signup and the login page at https://myiqchecker.com/login. This page explains what your account holds and how it connects to tests, credits and reports. Read more →](/resources/customer-ecosystem/account)
+[Portal A large SaaS would usually put its customer dashboard on a subdomain such as portal.myiqchecker.com. For MyIQChecker the organization dashboard is part of the live app, reached by signing in at https://myiqchecker.com/login with an organization account. It is where teams invite candidates, organize cohorts, manage credits and read reports. Read more →](/resources/customer-ecosystem/portal)
+[Support Many SaaS companies run a ticketing desk on a subdomain like support.myiqchecker.com. MyIQChecker support today is a help centre on this site plus email support, Monday to Friday, 9:00 to 18:00 IST. This page explains where to look first and who to write to. Read more →](/resources/customer-ecosystem/support)
+[Community community.myiqchecker.com is the planned home for discussion between test takers, educators and teams who use MyIQChecker. It is not live yet. This page describes what it is intended to cover and how to register interest. Read more →](/resources/customer-ecosystem/community)
+[Academy academy.myiqchecker.com is the planned learning hub for people who want to understand cognitive assessment in more depth. It is not live yet. Today, the guides and learning articles on this site cover much of the same ground. Read more →](/resources/customer-ecosystem/academy)
+[Billing Larger platforms often run invoices and payment settings on a subdomain such as billing.myiqchecker.com. At MyIQChecker billing is part of the live app checkout, and questions go to billing@myiqchecker.com. This page explains how payments, credits and refunds fit together. Read more →](/resources/customer-ecosystem/billing)
+[Onboarding A dedicated onboarding subdomain such as onboarding.myiqchecker.com is how larger platforms guide new users. MyIQChecker's onboarding happens in the live app today, starting at https://myiqchecker.com/start. These steps walk you through the first session for individuals and organizations. Read more →](/resources/customer-ecosystem/onboarding)
+[Feedback Many products run a public idea board on a subdomain like feedback.myiqchecker.com. MyIQChecker does not have a public board yet; feedback is collected by email today. This page explains how to send useful feedback and what a future board would add. Read more →](/resources/customer-ecosystem/feedback)
 
 ### Business Ecosystem
-[Partners partners.myiqchecker.com is the planned portal for organizations that work alongside MyIQChecker, such as consultancies, training providers and platforms. It is not live yet. Partnership conversations happen by email with the sales team today. Read more →](/resources/ecosystem/partners)
-[Vendors vendors.myiqchecker.com is the planned area for companies and freelancers who supply services to MyIQChecker, rather than customers who buy tests. It is not live yet. Vendor contact happens by email today. Read more →](/resources/ecosystem/vendors)
-[Affiliates affiliates.myiqchecker.com is the planned dashboard for creators, publishers and websites that recommend MyIQChecker. It is not live yet. Individuals can already use refer & earn inside the app to earn bonus credits. Read more →](/resources/ecosystem/affiliates)
-[Resellers resellers.myiqchecker.com is the planned home for organizations that would buy MyIQChecker assessments and resell them to their own customers. It is not live yet. Larger and white-label arrangements are discussed with the sales team today. Read more →](/resources/ecosystem/resellers)
-[Marketplace marketplace.myiqchecker.com is the planned directory of integrations, add-ons and partner services that work with MyIQChecker. It is not live yet, and no listings exist. This page describes what it would hold and how to register interest. Read more →](/resources/ecosystem/marketplace)
-[Procurement procurement.myiqchecker.com is the planned self-service area for purchasing teams that need documents, quotes and supplier details before buying. It is not live yet. Organizations can work through procurement by email today. Read more →](/resources/ecosystem/procurement)
+[Partners partners.myiqchecker.com is the planned portal for organizations that work alongside MyIQChecker, such as consultancies, training providers and platforms. It is not live yet. Partnership conversations happen by email with the sales team today. Read more →](/resources/business-ecosystem/partners)
+[Vendors vendors.myiqchecker.com is the planned area for companies and freelancers who supply services to MyIQChecker, rather than customers who buy tests. It is not live yet. Vendor contact happens by email today. Read more →](/resources/business-ecosystem/vendors)
+[Affiliates affiliates.myiqchecker.com is the planned dashboard for creators, publishers and websites that recommend MyIQChecker. It is not live yet. Individuals can already use refer & earn inside the app to earn bonus credits. Read more →](/resources/business-ecosystem/affiliates)
+[Resellers resellers.myiqchecker.com is the planned home for organizations that would buy MyIQChecker assessments and resell them to their own customers. It is not live yet. Larger and white-label arrangements are discussed with the sales team today. Read more →](/resources/business-ecosystem/resellers)
+[Marketplace marketplace.myiqchecker.com is the planned directory of integrations, add-ons and partner services that work with MyIQChecker. It is not live yet, and no listings exist. This page describes what it would hold and how to register interest. Read more →](/resources/business-ecosystem/marketplace)
+[Procurement procurement.myiqchecker.com is the planned self-service area for purchasing teams that need documents, quotes and supplier details before buying. It is not live yet. Organizations can work through procurement by email today. Read more →](/resources/business-ecosystem/procurement)
 
 ### Technology Ecosystem
-[Developers Large platforms often run a developer hub at an address like developers.myiqchecker.com. On this site, that hub lives here, and it points you to everything developers need to know about connecting MyIQChecker to their own systems. Today that means the organization REST API, webhooks, and technical documentation that is provided on request. Read more →](/resources/ecosystem/developers)
-[Docs Many SaaS companies publish documentation at an address such as docs.myiqchecker.com. MyIQChecker's documentation is split between the guides on this website, which anyone can read, and technical API documentation, which is provided on request to approved organizations. This page explains where each kind of information lives. Read more →](/resources/ecosystem/docs)
-[API On a large platform, the API is often referenced by an address like api.myiqchecker.com. This page is the plain-language home for the MyIQChecker REST API and webhooks, which let organizations move results and account events into their own systems. Access and technical documentation are arranged through sales. Read more →](/resources/ecosystem/api)
-[Status Many online services publish a status page at an address like status.myiqchecker.com. MyIQChecker does not run a public status page yet; it is planned. Until it exists, this page explains how to check whether a problem is on your side and how to reach the team. Read more →](/resources/ecosystem/status)
-[Integrations SaaS companies often list connectors in a directory such as integrations.myiqchecker.com. MyIQChecker does not offer a marketplace of prebuilt connectors; organizations integrate through the REST API and webhooks. This page explains which kinds of tools are typically connected and how to plan the work. Read more →](/resources/ecosystem/integrations)
-[Sandbox Developer platforms often provide a test environment at an address like sandbox.myiqchecker.com. MyIQChecker does not offer a public sandbox today; one is planned. This page explains what it would be for and how organizations can test an integration safely in the meantime. Read more →](/resources/ecosystem/sandbox)
-[Labs Some companies show early experiments at an address like labs.myiqchecker.com. MyIQChecker Labs is planned rather than live. This page describes what it is meant for and how you can share ideas in the meantime. Read more →](/resources/ecosystem/labs)
-[Changelog Software companies often keep a running record of updates at an address like changelog.myiqchecker.com. MyIQChecker does not publish a changelog yet; one is planned. Until then, this page explains where changes are reflected today. Read more →](/resources/ecosystem/changelog)
+[Developers Large platforms often run a developer hub at an address like developers.myiqchecker.com. On this site, that hub lives here, and it points you to everything developers need to know about connecting MyIQChecker to their own systems. Today that means the organization REST API, webhooks, and technical documentation that is provided on request. Read more →](/resources/technology-ecosystem/developers)
+[Docs Many SaaS companies publish documentation at an address such as docs.myiqchecker.com. MyIQChecker's documentation is split between the guides on this website, which anyone can read, and technical API documentation, which is provided on request to approved organizations. This page explains where each kind of information lives. Read more →](/resources/technology-ecosystem/docs)
+[API On a large platform, the API is often referenced by an address like api.myiqchecker.com. This page is the plain-language home for the MyIQChecker REST API and webhooks, which let organizations move results and account events into their own systems. Access and technical documentation are arranged through sales. Read more →](/resources/technology-ecosystem/api)
+[Status Many online services publish a status page at an address like status.myiqchecker.com. MyIQChecker does not run a public status page yet; it is planned. Until it exists, this page explains how to check whether a problem is on your side and how to reach the team. Read more →](/resources/technology-ecosystem/status)
+[Integrations SaaS companies often list connectors in a directory such as integrations.myiqchecker.com. MyIQChecker does not offer a marketplace of prebuilt connectors; organizations integrate through the REST API and webhooks. This page explains which kinds of tools are typically connected and how to plan the work. Read more →](/resources/technology-ecosystem/integrations)
+[Sandbox Developer platforms often provide a test environment at an address like sandbox.myiqchecker.com. MyIQChecker does not offer a public sandbox today; one is planned. This page explains what it would be for and how organizations can test an integration safely in the meantime. Read more →](/resources/technology-ecosystem/sandbox)
+[Labs Some companies show early experiments at an address like labs.myiqchecker.com. MyIQChecker Labs is planned rather than live. This page describes what it is meant for and how you can share ideas in the meantime. Read more →](/resources/technology-ecosystem/labs)
+[Changelog Software companies often keep a running record of updates at an address like changelog.myiqchecker.com. MyIQChecker does not publish a changelog yet; one is planned. Until then, this page explains where changes are reflected today. Read more →](/resources/technology-ecosystem/changelog)
 
 ### Corporate Ecosystem
-[Careers Larger companies often run a jobs site at an address like careers.myiqchecker.com. On this site, careers information is gathered at /careers, and this page explains how it fits into the wider ecosystem. No specific job openings are listed here. Read more →](/resources/ecosystem/careers)
-[Trust Many SaaS companies run a trust center at an address such as trust.myiqchecker.com. MyIQChecker's trust information lives at /trust and in the Privacy Policy, and this page summarizes how it fits together. It covers where data is stored, how it is protected and who to contact. Read more →](/resources/ecosystem/trust)
-[Media Companies often keep a press room at an address like media.myiqchecker.com. MyIQChecker's media information is gathered at /media, and this page explains how journalists and researchers can find accurate facts. It also explains how to describe the test fairly. Read more →](/resources/ecosystem/media)
-[Investors Public and growth-stage companies often run an investor site at an address like investors.myiqchecker.com. MyIQChecker's investor information is gathered at /investors, and this page explains how it relates to the rest of the site. It does not publish financial figures. Read more →](/resources/ecosystem/investors)
-[Sustainability Some companies publish environmental and social commitments at an address like sustainability.myiqchecker.com. MyIQChecker's sustainability information lives at /sustainability, and this page explains how it fits the wider ecosystem. It makes no claims about emissions figures or certifications. Read more →](/resources/ecosystem/sustainability)
+[Careers Larger companies often run a jobs site at an address like careers.myiqchecker.com. On this site, careers information is gathered at /careers, and this page explains how it fits into the wider ecosystem. No specific job openings are listed here. Read more →](/resources/corporate-ecosystem/careers)
+[Trust Many SaaS companies run a trust center at an address such as trust.myiqchecker.com. MyIQChecker's trust information lives at /trust and in the Privacy Policy, and this page summarizes how it fits together. It covers where data is stored, how it is protected and who to contact. Read more →](/resources/corporate-ecosystem/trust)
+[Media Companies often keep a press room at an address like media.myiqchecker.com. MyIQChecker's media information is gathered at /media, and this page explains how journalists and researchers can find accurate facts. It also explains how to describe the test fairly. Read more →](/resources/corporate-ecosystem/media)
+[Investors Public and growth-stage companies often run an investor site at an address like investors.myiqchecker.com. MyIQChecker's investor information is gathered at /investors, and this page explains how it relates to the rest of the site. It does not publish financial figures. Read more →](/resources/corporate-ecosystem/investors)
+[Sustainability Some companies publish environmental and social commitments at an address like sustainability.myiqchecker.com. MyIQChecker's sustainability information lives at /sustainability, and this page explains how it fits the wider ecosystem. It makes no claims about emissions figures or certifications. Read more →](/resources/corporate-ecosystem/sustainability)
 
 ## Academy
-Path: /resources/ecosystem/academy
+Path: /resources/customer-ecosystem/academy
 
 - [Home](/)
 - Academy
@@ -35303,13 +35303,13 @@ It would explain what the test measures and how to approach it calmly. It would 
 [Take free test](/start)
 
 ### Related reading
-[Community community.myiqchecker.com is the planned home for discussion between test takers, educators and teams who use MyIQChecker. It is not live yet. This page describes what it is intended to cover and how to register interest. Read more →](/resources/ecosystem/community)
-[Onboarding A dedicated onboarding subdomain such as onboarding.myiqchecker.com is how larger platforms guide new users. MyIQChecker's onboarding happens in the live app today, starting at https://myiqchecker.com/start. These steps walk you through the first session for individuals and organizations. Read more →](/resources/ecosystem/onboarding)
+[Community community.myiqchecker.com is the planned home for discussion between test takers, educators and teams who use MyIQChecker. It is not live yet. This page describes what it is intended to cover and how to register interest. Read more →](/resources/customer-ecosystem/community)
+[Onboarding A dedicated onboarding subdomain such as onboarding.myiqchecker.com is how larger platforms guide new users. MyIQChecker's onboarding happens in the live app today, starting at https://myiqchecker.com/start. These steps walk you through the first session for individuals and organizations. Read more →](/resources/customer-ecosystem/onboarding)
 
 ### Curious how a picture-based test feels?
 
 ## Account
-Path: /resources/ecosystem/account
+Path: /resources/customer-ecosystem/account
 
 - [Home](/)
 - Account
@@ -35386,14 +35386,14 @@ The minimum age is 13. Anyone under 18 needs consent from a parent or guardian.
 ### Related reading
 [Creating An Account Signing up asks for your name, email, phone number and a password. Your country is detected automatically so prices show in a suitable currency. Read more →](/resources/help/creating-an-account)
 [Signing In And Password Reset You sign in from the Sign in link in the site header, which opens the login page at /login. If you have forgotten your password, start the reset from there. Read more →](/resources/help/signing-in-and-password-reset)
-[Billing Larger platforms often run invoices and payment settings on a subdomain such as billing.myiqchecker.com. At MyIQChecker billing is part of the live app checkout, and questions go to billing@myiqchecker.com. This page explains how payments, credits and refunds fit together. Read more →](/resources/ecosystem/billing)
-[Portal A large SaaS would usually put its customer dashboard on a subdomain such as portal.myiqchecker.com. For MyIQChecker the organization dashboard is part of the live app, reached by signing in at https://myiqchecker.com/login with an organization account. It is where teams invite candidates, organize cohorts, manage credits and read reports. Read more →](/resources/ecosystem/portal)
+[Billing Larger platforms often run invoices and payment settings on a subdomain such as billing.myiqchecker.com. At MyIQChecker billing is part of the live app checkout, and questions go to billing@myiqchecker.com. This page explains how payments, credits and refunds fit together. Read more →](/resources/customer-ecosystem/billing)
+[Portal A large SaaS would usually put its customer dashboard on a subdomain such as portal.myiqchecker.com. For MyIQChecker the organization dashboard is part of the live app, reached by signing in at https://myiqchecker.com/login with an organization account. It is where teams invite candidates, organize cohorts, manage credits and read reports. Read more →](/resources/customer-ecosystem/portal)
 
 ### Ready to see where you stand?
 [Take free test](/start)
 
 ## Affiliates
-Path: /resources/ecosystem/affiliates
+Path: /resources/business-ecosystem/affiliates
 
 - [Home](/)
 - Affiliates
@@ -35475,16 +35475,16 @@ No. Sending a credit from a 3-pack gives a friend a test; refer & earn rewards y
 [Take free test](/start)
 
 ### Related reading
-[Affiliates The affiliate programme is for publishers, creators and communities that want to recommend MyIQChecker to their audience. It is separate from refer & earn, which lets any account holder invite friends and earn bonus credits. Read more →](/resources/affiliates)
+[Affiliates The affiliate programme is for publishers, creators and communities that want to recommend MyIQChecker to their audience. It is separate from refer & earn, which lets any account holder invite friends and earn bonus credits. Read more →](/resources/partners-and-vendors/affiliates)
 [Credits One test attempt uses one credit. Here is how credits are bought, shared, transferred, reserved and returned. Read more →](/organizations/credits)
-[Partners partners.myiqchecker.com is the planned portal for organizations that work alongside MyIQChecker, such as consultancies, training providers and platforms. It is not live yet. Partnership conversations happen by email with the sales team today. Read more →](/resources/ecosystem/partners)
-[Resellers resellers.myiqchecker.com is the planned home for organizations that would buy MyIQChecker assessments and resell them to their own customers. It is not live yet. Larger and white-label arrangements are discussed with the sales team today. Read more →](/resources/ecosystem/resellers)
+[Partners partners.myiqchecker.com is the planned portal for organizations that work alongside MyIQChecker, such as consultancies, training providers and platforms. It is not live yet. Partnership conversations happen by email with the sales team today. Read more →](/resources/business-ecosystem/partners)
+[Resellers resellers.myiqchecker.com is the planned home for organizations that would buy MyIQChecker assessments and resell them to their own customers. It is not live yet. Larger and white-label arrangements are discussed with the sales team today. Read more →](/resources/business-ecosystem/resellers)
 
 ### Ready to see where you stand?
 [Take free test](/start)
 
 ## API
-Path: /resources/ecosystem/api
+Path: /resources/technology-ecosystem/api
 
 - [Home](/)
 - API
@@ -35573,12 +35573,12 @@ In the technical documentation provided to approved organizations. They are not 
 [API Integrations What MyIQChecker's REST API and webhooks are for, what events exist, and how to request technical access. Read more →](/organizations/api-integrations)
 [Webhooks Overview A webhook is a notification that MyIQChecker sends to a system you control when a specific event occurs. Instead of checking the dashboard repeatedly, your tools hear about changes as they happen. Read more →](/organizations/api-integrations/webhooks-overview)
 [API Access (Pro Tier) The live site lists the REST API and webhooks under a "Pro tier". Access is arranged through the sales team rather than switched on from the dashboard, and pricing for it is not published. Read more →](/organizations/api-integrations/api-access-pro-tier)
-[Developers Large platforms often run a developer hub at an address like developers.myiqchecker.com. On this site, that hub lives here, and it points you to everything developers need to know about connecting MyIQChecker to their own systems. Today that means the organization REST API, webhooks, and technical documentation that is provided on request. Read more →](/resources/ecosystem/developers)
+[Developers Large platforms often run a developer hub at an address like developers.myiqchecker.com. On this site, that hub lives here, and it points you to everything developers need to know about connecting MyIQChecker to their own systems. Today that means the organization REST API, webhooks, and technical documentation that is provided on request. Read more →](/resources/technology-ecosystem/developers)
 
 ### Assess candidates with one consistent, language-neutral test
 
 ## Billing
-Path: /resources/ecosystem/billing
+Path: /resources/customer-ecosystem/billing
 
 - [Home](/)
 - Billing
@@ -35657,7 +35657,7 @@ A dedicated billing portal is not live. Email billing@myiqchecker.com for help w
 [Take free test](/start)
 
 ## Careers
-Path: /resources/ecosystem/careers
+Path: /resources/corporate-ecosystem/careers
 
 - [Home](/)
 - Careers
@@ -35738,12 +35738,12 @@ This page does not describe any hiring process. Ask about it if you are contacte
 [Take free test](/start)
 
 ### Related reading
-[Careers MyIQChecker builds a picture-based, language-independent IQ assessment used by individuals and organizations. This page explains how we approach hiring and the kind of work involved. We do not list open roles here unless they exist, and none are published at the moment. Read more →](/resources/careers)
+[Careers MyIQChecker builds a picture-based, language-independent IQ assessment used by individuals and organizations. This page explains how we approach hiring and the kind of work involved. We do not list open roles here unless they exist, and none are published at the moment. Read more →](/resources/corporate/careers)
 
 ### Curious how a picture-based test feels?
 
 ## Changelog
-Path: /resources/ecosystem/changelog
+Path: /resources/technology-ecosystem/changelog
 
 - [Home](/)
 - Changelog
@@ -35822,13 +35822,13 @@ Integration-relevant details are shared with approved organizations through the 
 [Take free test](/start)
 
 ### Related reading
-[Status Many online services publish a status page at an address like status.myiqchecker.com. MyIQChecker does not run a public status page yet; it is planned. Until it exists, this page explains how to check whether a problem is on your side and how to reach the team. Read more →](/resources/ecosystem/status)
+[Status Many online services publish a status page at an address like status.myiqchecker.com. MyIQChecker does not run a public status page yet; it is planned. Until it exists, this page explains how to check whether a problem is on your side and how to reach the team. Read more →](/resources/technology-ecosystem/status)
 [API Integrations What MyIQChecker's REST API and webhooks are for, what events exist, and how to request technical access. Read more →](/organizations/api-integrations)
 
 ### Curious how a picture-based test feels?
 
 ## Community
-Path: /resources/ecosystem/community
+Path: /resources/customer-ecosystem/community
 
 - [Home](/)
 - Community
@@ -35895,14 +35895,14 @@ Account and billing questions would still go to support@ and billing@, because t
 [Take free test](/start)
 
 ### Related reading
-[Feedback Many products run a public idea board on a subdomain like feedback.myiqchecker.com. MyIQChecker does not have a public board yet; feedback is collected by email today. This page explains how to send useful feedback and what a future board would add. Read more →](/resources/ecosystem/feedback)
-[Academy academy.myiqchecker.com is the planned learning hub for people who want to understand cognitive assessment in more depth. It is not live yet. Today, the guides and learning articles on this site cover much of the same ground. Read more →](/resources/ecosystem/academy)
-[Support Many SaaS companies run a ticketing desk on a subdomain like support.myiqchecker.com. MyIQChecker support today is a help centre on this site plus email support, Monday to Friday, 9:00 to 18:00 IST. This page explains where to look first and who to write to. Read more →](/resources/ecosystem/support)
+[Feedback Many products run a public idea board on a subdomain like feedback.myiqchecker.com. MyIQChecker does not have a public board yet; feedback is collected by email today. This page explains how to send useful feedback and what a future board would add. Read more →](/resources/customer-ecosystem/feedback)
+[Academy academy.myiqchecker.com is the planned learning hub for people who want to understand cognitive assessment in more depth. It is not live yet. Today, the guides and learning articles on this site cover much of the same ground. Read more →](/resources/customer-ecosystem/academy)
+[Support Many SaaS companies run a ticketing desk on a subdomain like support.myiqchecker.com. MyIQChecker support today is a help centre on this site plus email support, Monday to Friday, 9:00 to 18:00 IST. This page explains where to look first and who to write to. Read more →](/resources/customer-ecosystem/support)
 
 ### Curious how a picture-based test feels?
 
 ## Developers
-Path: /resources/ecosystem/developers
+Path: /resources/technology-ecosystem/developers
 
 - [Home](/)
 - Developers
@@ -35983,12 +35983,12 @@ No. The API and webhooks are described as organization features.
 ### Related reading
 [API Integrations What MyIQChecker's REST API and webhooks are for, what events exist, and how to request technical access. Read more →](/organizations/api-integrations)
 [Webhooks Overview A webhook is a notification that MyIQChecker sends to a system you control when a specific event occurs. Instead of checking the dashboard repeatedly, your tools hear about changes as they happen. Read more →](/organizations/api-integrations/webhooks-overview)
-[Docs Many SaaS companies publish documentation at an address such as docs.myiqchecker.com. MyIQChecker's documentation is split between the guides on this website, which anyone can read, and technical API documentation, which is provided on request to approved organizations. This page explains where each kind of information lives. Read more →](/resources/ecosystem/docs)
+[Docs Many SaaS companies publish documentation at an address such as docs.myiqchecker.com. MyIQChecker's documentation is split between the guides on this website, which anyone can read, and technical API documentation, which is provided on request to approved organizations. This page explains where each kind of information lives. Read more →](/resources/technology-ecosystem/docs)
 
 ### Assess candidates with one consistent, language-neutral test
 
 ## Docs
-Path: /resources/ecosystem/docs
+Path: /resources/technology-ecosystem/docs
 
 - [Home](/)
 - Docs
@@ -36075,7 +36075,7 @@ Each page carries a source note describing which live page its product facts com
 ### Curious how a picture-based test feels?
 
 ## Feedback
-Path: /resources/ecosystem/feedback
+Path: /resources/customer-ecosystem/feedback
 
 - [Home](/)
 - Feedback
@@ -36142,14 +36142,14 @@ Send bugs to support@myiqchecker.com so they can be investigated, and security b
 [Take free test](/start)
 
 ### Related reading
-[Community community.myiqchecker.com is the planned home for discussion between test takers, educators and teams who use MyIQChecker. It is not live yet. This page describes what it is intended to cover and how to register interest. Read more →](/resources/ecosystem/community)
-[Support Many SaaS companies run a ticketing desk on a subdomain like support.myiqchecker.com. MyIQChecker support today is a help centre on this site plus email support, Monday to Friday, 9:00 to 18:00 IST. This page explains where to look first and who to write to. Read more →](/resources/ecosystem/support)
+[Community community.myiqchecker.com is the planned home for discussion between test takers, educators and teams who use MyIQChecker. It is not live yet. This page describes what it is intended to cover and how to register interest. Read more →](/resources/customer-ecosystem/community)
+[Support Many SaaS companies run a ticketing desk on a subdomain like support.myiqchecker.com. MyIQChecker support today is a help centre on this site plus email support, Monday to Friday, 9:00 to 18:00 IST. This page explains where to look first and who to write to. Read more →](/resources/customer-ecosystem/support)
 [Reporting A Security Issue If you believe you have found a security vulnerability, email security@myiqchecker.com. Please report it privately rather than posting it publicly. Read more →](/resources/help/reporting-a-security-issue)
 
 ### Curious how a picture-based test feels?
 
 ## Integrations
-Path: /resources/ecosystem/integrations
+Path: /resources/technology-ecosystem/integrations
 
 - [Home](/)
 - Integrations
@@ -36229,12 +36229,12 @@ No. The test, scoring and report stay the same; integrations only move informati
 ### Related reading
 [Sending Results To Your Tools The site describes the API as a way to push results into an ATS, LMS or BI tool. This page explains what each of those destinations is typically used for and what to think about before connecting them. We do not name or endorse specific vendors. Read more →](/organizations/api-integrations/sending-results-to-your-tools)
 [API Integrations What MyIQChecker's REST API and webhooks are for, what events exist, and how to request technical access. Read more →](/organizations/api-integrations)
-[API On a large platform, the API is often referenced by an address like api.myiqchecker.com. This page is the plain-language home for the MyIQChecker REST API and webhooks, which let organizations move results and account events into their own systems. Access and technical documentation are arranged through sales. Read more →](/resources/ecosystem/api)
+[API On a large platform, the API is often referenced by an address like api.myiqchecker.com. This page is the plain-language home for the MyIQChecker REST API and webhooks, which let organizations move results and account events into their own systems. Access and technical documentation are arranged through sales. Read more →](/resources/technology-ecosystem/api)
 
 ### Assess candidates with one consistent, language-neutral test
 
 ## Investors
-Path: /resources/ecosystem/investors
+Path: /resources/corporate-ecosystem/investors
 
 - [Home](/)
 - Investors
@@ -36315,13 +36315,13 @@ Write to contact@myiqchecker.com.
 [Take free test](/start)
 
 ### Related reading
-[Investors MyIQChecker does not publish financial results, funding details or investor reports on this site. This page explains what that means and where to send genuine enquiries. Read more →](/resources/investors)
-[Trust Many SaaS companies run a trust center at an address such as trust.myiqchecker.com. MyIQChecker's trust information lives at /trust and in the Privacy Policy, and this page summarizes how it fits together. It covers where data is stored, how it is protected and who to contact. Read more →](/resources/ecosystem/trust)
+[Investors MyIQChecker does not publish financial results, funding details or investor reports on this site. This page explains what that means and where to send genuine enquiries. Read more →](/resources/corporate/investors)
+[Trust Many SaaS companies run a trust center at an address such as trust.myiqchecker.com. MyIQChecker's trust information lives at /trust and in the Privacy Policy, and this page summarizes how it fits together. It covers where data is stored, how it is protected and who to contact. Read more →](/resources/corporate-ecosystem/trust)
 
 ### Curious how a picture-based test feels?
 
 ## Labs
-Path: /resources/ecosystem/labs
+Path: /resources/technology-ecosystem/labs
 
 - [Home](/)
 - Labs
@@ -36401,12 +36401,12 @@ Write to contact@myiqchecker.com.
 
 ### Related reading
 [Platform How the assessment is built: picture-based questions, standardized scoring, the 10-page report and the privacy rules behind it. Read more →](/learn/platform)
-[Changelog Software companies often keep a running record of updates at an address like changelog.myiqchecker.com. MyIQChecker does not publish a changelog yet; one is planned. Until then, this page explains where changes are reflected today. Read more →](/resources/ecosystem/changelog)
+[Changelog Software companies often keep a running record of updates at an address like changelog.myiqchecker.com. MyIQChecker does not publish a changelog yet; one is planned. Until then, this page explains where changes are reflected today. Read more →](/resources/technology-ecosystem/changelog)
 
 ### Curious how a picture-based test feels?
 
 ## Marketplace
-Path: /resources/ecosystem/marketplace
+Path: /resources/business-ecosystem/marketplace
 
 - [Home](/)
 - Marketplace
@@ -36487,15 +36487,15 @@ No terms have been set. Any fees would be published before launch.
 [Take free test](/start)
 
 ### Related reading
-[Partners partners.myiqchecker.com is the planned portal for organizations that work alongside MyIQChecker, such as consultancies, training providers and platforms. It is not live yet. Partnership conversations happen by email with the sales team today. Read more →](/resources/ecosystem/partners)
-[Resellers resellers.myiqchecker.com is the planned home for organizations that would buy MyIQChecker assessments and resell them to their own customers. It is not live yet. Larger and white-label arrangements are discussed with the sales team today. Read more →](/resources/ecosystem/resellers)
-[Vendors vendors.myiqchecker.com is the planned area for companies and freelancers who supply services to MyIQChecker, rather than customers who buy tests. It is not live yet. Vendor contact happens by email today. Read more →](/resources/ecosystem/vendors)
+[Partners partners.myiqchecker.com is the planned portal for organizations that work alongside MyIQChecker, such as consultancies, training providers and platforms. It is not live yet. Partnership conversations happen by email with the sales team today. Read more →](/resources/business-ecosystem/partners)
+[Resellers resellers.myiqchecker.com is the planned home for organizations that would buy MyIQChecker assessments and resell them to their own customers. It is not live yet. Larger and white-label arrangements are discussed with the sales team today. Read more →](/resources/business-ecosystem/resellers)
+[Vendors vendors.myiqchecker.com is the planned area for companies and freelancers who supply services to MyIQChecker, rather than customers who buy tests. It is not live yet. Vendor contact happens by email today. Read more →](/resources/business-ecosystem/vendors)
 [Organizations Credit pools, bulk invites, branded reports, team roles and an audit trail for HR teams, recruiters and educators. Read more →](/organizations)
 
 ### Assess candidates with one consistent, language-neutral test
 
 ## Media
-Path: /resources/ecosystem/media
+Path: /resources/corporate-ecosystem/media
 
 - [Home](/)
 - Media
@@ -36576,12 +36576,12 @@ Anyone can try the free sample test. For a full review, contact contact@myiqchec
 [Take free test](/start)
 
 ### Related reading
-[Media If you are writing about MyIQChecker, this page gives you the facts we stand behind and the claims we do not make. Press enquiries go to contact@myiqchecker.com. Read more →](/resources/media)
+[Media If you are writing about MyIQChecker, this page gives you the facts we stand behind and the claims we do not make. Press enquiries go to contact@myiqchecker.com. Read more →](/resources/corporate/media)
 
 ### Curious how a picture-based test feels?
 
 ## Onboarding
-Path: /resources/ecosystem/onboarding
+Path: /resources/customer-ecosystem/onboarding
 
 - [Home](/)
 - Onboarding
@@ -36673,14 +36673,14 @@ Yes, with another credit. Each retake draws fresh randomized questions.
 ### Related reading
 [Creating An Account Signing up asks for your name, email, phone number and a password. Your country is detected automatically so prices show in a suitable currency. Read more →](/resources/help/creating-an-account)
 [Is The Trial Free? Yes. The trial costs nothing and you do not need to enter a card. It gives you 20 picture-based questions in 20 minutes and ends with a locked preview of your overall score. Read more →](/resources/help/is-the-trial-free)
-[Account Larger platforms often run sign-in and profile management on a subdomain such as account.myiqchecker.com. At MyIQChecker the account area is part of the live app today, reached through the sign-up page at https://myiqchecker.com/signup and the login page at https://myiqchecker.com/login. This page explains what your account holds and how it connects to tests, credits and reports. Read more →](/resources/ecosystem/account)
-[Portal A large SaaS would usually put its customer dashboard on a subdomain such as portal.myiqchecker.com. For MyIQChecker the organization dashboard is part of the live app, reached by signing in at https://myiqchecker.com/login with an organization account. It is where teams invite candidates, organize cohorts, manage credits and read reports. Read more →](/resources/ecosystem/portal)
+[Account Larger platforms often run sign-in and profile management on a subdomain such as account.myiqchecker.com. At MyIQChecker the account area is part of the live app today, reached through the sign-up page at https://myiqchecker.com/signup and the login page at https://myiqchecker.com/login. This page explains what your account holds and how it connects to tests, credits and reports. Read more →](/resources/customer-ecosystem/account)
+[Portal A large SaaS would usually put its customer dashboard on a subdomain such as portal.myiqchecker.com. For MyIQChecker the organization dashboard is part of the live app, reached by signing in at https://myiqchecker.com/login with an organization account. It is where teams invite candidates, organize cohorts, manage credits and read reports. Read more →](/resources/customer-ecosystem/portal)
 
 ### Ready to see where you stand?
 [Take free test](/start)
 
 ## Partners
-Path: /resources/ecosystem/partners
+Path: /resources/business-ecosystem/partners
 
 - [Home](/)
 - Partners
@@ -36762,15 +36762,15 @@ Partners work alongside MyIQChecker in their services. Resellers would buy and r
 [Take free test](/start)
 
 ### Related reading
-[Partners MyIQChecker works with organizations that want to bring a picture-based, language-independent reasoning assessment to the people they serve. This page explains who the partner programme is for, what a partnership can look like and how to start a conversation with our team. Read more →](/resources/partners)
-[Resellers resellers.myiqchecker.com is the planned home for organizations that would buy MyIQChecker assessments and resell them to their own customers. It is not live yet. Larger and white-label arrangements are discussed with the sales team today. Read more →](/resources/ecosystem/resellers)
-[Affiliates affiliates.myiqchecker.com is the planned dashboard for creators, publishers and websites that recommend MyIQChecker. It is not live yet. Individuals can already use refer & earn inside the app to earn bonus credits. Read more →](/resources/ecosystem/affiliates)
+[Partners MyIQChecker works with organizations that want to bring a picture-based, language-independent reasoning assessment to the people they serve. This page explains who the partner programme is for, what a partnership can look like and how to start a conversation with our team. Read more →](/resources/partners-and-vendors/partners)
+[Resellers resellers.myiqchecker.com is the planned home for organizations that would buy MyIQChecker assessments and resell them to their own customers. It is not live yet. Larger and white-label arrangements are discussed with the sales team today. Read more →](/resources/business-ecosystem/resellers)
+[Affiliates affiliates.myiqchecker.com is the planned dashboard for creators, publishers and websites that recommend MyIQChecker. It is not live yet. Individuals can already use refer & earn inside the app to earn bonus credits. Read more →](/resources/business-ecosystem/affiliates)
 [Organizations Credit pools, bulk invites, branded reports, team roles and an audit trail for HR teams, recruiters and educators. Read more →](/organizations)
 
 ### Assess candidates with one consistent, language-neutral test
 
 ## Portal
-Path: /resources/ecosystem/portal
+Path: /resources/customer-ecosystem/portal
 
 - [Home](/)
 - Portal
@@ -36849,7 +36849,7 @@ No. Organization pool credits never expire.
 ### Assess candidates with one consistent, language-neutral test
 
 ## Procurement
-Path: /resources/ecosystem/procurement
+Path: /resources/business-ecosystem/procurement
 
 - [Home](/)
 - Procurement
@@ -36933,14 +36933,14 @@ billing@myiqchecker.com.
 [Take free test](/start)
 
 ### Related reading
-[Billing Larger platforms often run invoices and payment settings on a subdomain such as billing.myiqchecker.com. At MyIQChecker billing is part of the live app checkout, and questions go to billing@myiqchecker.com. This page explains how payments, credits and refunds fit together. Read more →](/resources/ecosystem/billing)
-[Vendors vendors.myiqchecker.com is the planned area for companies and freelancers who supply services to MyIQChecker, rather than customers who buy tests. It is not live yet. Vendor contact happens by email today. Read more →](/resources/ecosystem/vendors)
+[Billing Larger platforms often run invoices and payment settings on a subdomain such as billing.myiqchecker.com. At MyIQChecker billing is part of the live app checkout, and questions go to billing@myiqchecker.com. This page explains how payments, credits and refunds fit together. Read more →](/resources/customer-ecosystem/billing)
+[Vendors vendors.myiqchecker.com is the planned area for companies and freelancers who supply services to MyIQChecker, rather than customers who buy tests. It is not live yet. Vendor contact happens by email today. Read more →](/resources/business-ecosystem/vendors)
 [Organizations Credit pools, bulk invites, branded reports, team roles and an audit trail for HR teams, recruiters and educators. Read more →](/organizations)
 
 ### Assess candidates with one consistent, language-neutral test
 
 ## Resellers
-Path: /resources/ecosystem/resellers
+Path: /resources/business-ecosystem/resellers
 
 - [Home](/)
 - Resellers
@@ -37022,15 +37022,15 @@ White-label is offered through sales for organizations testing more than 500 can
 [Take free test](/start)
 
 ### Related reading
-[Partners partners.myiqchecker.com is the planned portal for organizations that work alongside MyIQChecker, such as consultancies, training providers and platforms. It is not live yet. Partnership conversations happen by email with the sales team today. Read more →](/resources/ecosystem/partners)
-[Marketplace marketplace.myiqchecker.com is the planned directory of integrations, add-ons and partner services that work with MyIQChecker. It is not live yet, and no listings exist. This page describes what it would hold and how to register interest. Read more →](/resources/ecosystem/marketplace)
+[Partners partners.myiqchecker.com is the planned portal for organizations that work alongside MyIQChecker, such as consultancies, training providers and platforms. It is not live yet. Partnership conversations happen by email with the sales team today. Read more →](/resources/business-ecosystem/partners)
+[Marketplace marketplace.myiqchecker.com is the planned directory of integrations, add-ons and partner services that work with MyIQChecker. It is not live yet, and no listings exist. This page describes what it would hold and how to register interest. Read more →](/resources/business-ecosystem/marketplace)
 [Sending Credits To Another Organization Yes. An organization can transfer credits to another organization by entering the receiving owner's email. Transfers use a token and there is no fee. Read more →](/resources/help/sending-credits-to-another-organization)
 [Organizations Credit pools, bulk invites, branded reports, team roles and an audit trail for HR teams, recruiters and educators. Read more →](/organizations)
 
 ### Assess candidates with one consistent, language-neutral test
 
 ## Sandbox
-Path: /resources/ecosystem/sandbox
+Path: /resources/technology-ecosystem/sandbox
 
 - [Home](/)
 - Sandbox
@@ -37108,14 +37108,14 @@ If the sandbox launches, it will be described on this page. We are not giving a 
 [Take free test](/start)
 
 ### Related reading
-[Developers Large platforms often run a developer hub at an address like developers.myiqchecker.com. On this site, that hub lives here, and it points you to everything developers need to know about connecting MyIQChecker to their own systems. Today that means the organization REST API, webhooks, and technical documentation that is provided on request. Read more →](/resources/ecosystem/developers)
+[Developers Large platforms often run a developer hub at an address like developers.myiqchecker.com. On this site, that hub lives here, and it points you to everything developers need to know about connecting MyIQChecker to their own systems. Today that means the organization REST API, webhooks, and technical documentation that is provided on request. Read more →](/resources/technology-ecosystem/developers)
 [API Integrations What MyIQChecker's REST API and webhooks are for, what events exist, and how to request technical access. Read more →](/organizations/api-integrations)
-[API On a large platform, the API is often referenced by an address like api.myiqchecker.com. This page is the plain-language home for the MyIQChecker REST API and webhooks, which let organizations move results and account events into their own systems. Access and technical documentation are arranged through sales. Read more →](/resources/ecosystem/api)
+[API On a large platform, the API is often referenced by an address like api.myiqchecker.com. This page is the plain-language home for the MyIQChecker REST API and webhooks, which let organizations move results and account events into their own systems. Access and technical documentation are arranged through sales. Read more →](/resources/technology-ecosystem/api)
 
 ### Assess candidates with one consistent, language-neutral test
 
 ## Status
-Path: /resources/ecosystem/status
+Path: /resources/technology-ecosystem/status
 
 - [Home](/)
 - Status
@@ -37195,13 +37195,13 @@ Write to support@myiqchecker.com with the time and details. The team can look in
 
 ### Related reading
 [FAQ Read more →](/resources/help/faq)
-[Trust People share sensitive results with us, and organizations trust us with candidate data. This trust center brings together what we do to protect that data and states clearly what we do not claim. Read more →](/resources/trust)
-[Changelog Software companies often keep a running record of updates at an address like changelog.myiqchecker.com. MyIQChecker does not publish a changelog yet; one is planned. Until then, this page explains where changes are reflected today. Read more →](/resources/ecosystem/changelog)
+[Trust People share sensitive results with us, and organizations trust us with candidate data. This trust center brings together what we do to protect that data and states clearly what we do not claim. Read more →](/resources/trust-and-security/trust)
+[Changelog Software companies often keep a running record of updates at an address like changelog.myiqchecker.com. MyIQChecker does not publish a changelog yet; one is planned. Until then, this page explains where changes are reflected today. Read more →](/resources/technology-ecosystem/changelog)
 
 ### Curious how a picture-based test feels?
 
 ## Support
-Path: /resources/ecosystem/support
+Path: /resources/customer-ecosystem/support
 
 - [Home](/)
 - Support
@@ -37282,7 +37282,7 @@ Email security@myiqchecker.com privately with steps to reproduce. Do not post it
 ### Curious how a picture-based test feels?
 
 ## Sustainability
-Path: /resources/ecosystem/sustainability
+Path: /resources/corporate-ecosystem/sustainability
 
 - [Home](/)
 - Sustainability
@@ -37362,14 +37362,14 @@ Write to sales@myiqchecker.com.
 [Take free test](/start)
 
 ### Related reading
-[Sustainability MyIQChecker is a fully online service, so its footprint comes mainly from computing, storage and data transfer. We have not measured or published carbon figures, and we will not estimate them here. Read more →](/resources/sustainability)
-[Trust Many SaaS companies run a trust center at an address such as trust.myiqchecker.com. MyIQChecker's trust information lives at /trust and in the Privacy Policy, and this page summarizes how it fits together. It covers where data is stored, how it is protected and who to contact. Read more →](/resources/ecosystem/trust)
+[Sustainability MyIQChecker is a fully online service, so its footprint comes mainly from computing, storage and data transfer. We have not measured or published carbon figures, and we will not estimate them here. Read more →](/resources/corporate/sustainability)
+[Trust Many SaaS companies run a trust center at an address such as trust.myiqchecker.com. MyIQChecker's trust information lives at /trust and in the Privacy Policy, and this page summarizes how it fits together. It covers where data is stored, how it is protected and who to contact. Read more →](/resources/corporate-ecosystem/trust)
 [Platform How the assessment is built: picture-based questions, standardized scoring, the 10-page report and the privacy rules behind it. Read more →](/learn/platform)
 
 ### Curious how a picture-based test feels?
 
 ## Trust
-Path: /resources/ecosystem/trust
+Path: /resources/corporate-ecosystem/trust
 
 - [Home](/)
 - Trust
@@ -37456,13 +37456,13 @@ Write to security@myiqchecker.com and avoid posting details publicly.
 [Take free test](/start)
 
 ### Related reading
-[Trust People share sensitive results with us, and organizations trust us with candidate data. This trust center brings together what we do to protect that data and states clearly what we do not claim. Read more →](/resources/trust)
+[Trust People share sensitive results with us, and organizations trust us with candidate data. This trust center brings together what we do to protect that data and states clearly what we do not claim. Read more →](/resources/trust-and-security/trust)
 [API Integrations What MyIQChecker's REST API and webhooks are for, what events exist, and how to request technical access. Read more →](/organizations/api-integrations)
 
 ### Assess candidates with one consistent, language-neutral test
 
 ## Vendors
-Path: /resources/ecosystem/vendors
+Path: /resources/business-ecosystem/vendors
 
 - [Home](/)
 - Vendors
@@ -37544,17 +37544,17 @@ No. Vendors supply MyIQChecker; resellers would sell MyIQChecker to others.
 [Take free test](/start)
 
 ### Related reading
-[Vendors MyIQChecker relies on suppliers for parts of how the service is built, run and supported. This page explains the kinds of vendors we work with, what we expect from them and how to get in touch if you would like to supply us. Read more →](/resources/vendors)
-[Procurement procurement.myiqchecker.com is the planned self-service area for purchasing teams that need documents, quotes and supplier details before buying. It is not live yet. Organizations can work through procurement by email today. Read more →](/resources/ecosystem/procurement)
-[Partners partners.myiqchecker.com is the planned portal for organizations that work alongside MyIQChecker, such as consultancies, training providers and platforms. It is not live yet. Partnership conversations happen by email with the sales team today. Read more →](/resources/ecosystem/partners)
+[Vendors MyIQChecker relies on suppliers for parts of how the service is built, run and supported. This page explains the kinds of vendors we work with, what we expect from them and how to get in touch if you would like to supply us. Read more →](/resources/partners-and-vendors/vendors)
+[Procurement procurement.myiqchecker.com is the planned self-service area for purchasing teams that need documents, quotes and supplier details before buying. It is not live yet. Organizations can work through procurement by email today. Read more →](/resources/business-ecosystem/procurement)
+[Partners partners.myiqchecker.com is the planned portal for organizations that work alongside MyIQChecker, such as consultancies, training providers and platforms. It is not live yet. Partnership conversations happen by email with the sales team today. Read more →](/resources/business-ecosystem/partners)
 
 ### Curious how a picture-based test feels?
 
 ## ESG
-Path: /resources/esg
+Path: /resources/corporate/esg
 
 - [Home](/)
-- [Careers](/resources/careers)
+- [Careers](/resources/corporate/careers)
 - ESG
 Responsibility
 
@@ -37629,15 +37629,15 @@ Email sales@myiqchecker.com.
 [Take free test](/start)
 
 ### Related reading
-[Sustainability MyIQChecker is a fully online service, so its footprint comes mainly from computing, storage and data transfer. We have not measured or published carbon figures, and we will not estimate them here. Read more →](/resources/sustainability)
-[CSR For an assessment company, social responsibility starts with the product: how fair the test is and how results are used. We do not publish charitable donations or community programmes, and we do not claim any. Read more →](/resources/csr)
-[Governance Good governance for an assessment platform means clear policies, accountable contacts and careful handling of changes to the test and to personal data. This page describes that approach; we do not publish board or leadership names here. Read more →](/resources/governance)
+[Sustainability MyIQChecker is a fully online service, so its footprint comes mainly from computing, storage and data transfer. We have not measured or published carbon figures, and we will not estimate them here. Read more →](/resources/corporate/sustainability)
+[CSR For an assessment company, social responsibility starts with the product: how fair the test is and how results are used. We do not publish charitable donations or community programmes, and we do not claim any. Read more →](/resources/corporate/csr)
+[Governance Good governance for an assessment platform means clear policies, accountable contacts and careful handling of changes to the test and to personal data. This page describes that approach; we do not publish board or leadership names here. Read more →](/resources/corporate/governance)
 [Fairness Review A fair test should measure the same thing for everyone who takes it. MyIQChecker reviews its items for differential item functioning, or DIF, across regions and languages, and retires items that get flagged. Read more →](/learn/platform/fairness-review)
 
 ### Curious how a picture-based test feels?
 
 ## Events
-Path: /resources/events
+Path: /resources/resource-library/events
 
 - [Home](/)
 - [Resources](/resources)
@@ -37717,13 +37717,13 @@ Contact contact@myiqchecker.com and we will reply with what we can offer.
 [Take free test](/start)
 
 ### Related reading
-[Webinars Webinars are live or recorded walkthroughs of MyIQChecker for teams and curious individuals. Sessions are announced here as they are scheduled, and recordings are added when available. In the meantime, our guides and how-it-works page cover the same ground. Read more →](/resources/webinars)
+[Webinars Webinars are live or recorded walkthroughs of MyIQChecker for teams and curious individuals. Sessions are announced here as they are scheduled, and recordings are added when available. In the meantime, our guides and how-it-works page cover the same ground. Read more →](/resources/resource-library/webinars)
 [Resources Everything we publish to help people understand IQ testing and get the most from MyIQChecker, in one place. Start with the guides if you are about to take a test, the learn articles if you want background, and the help centre if something is not working. Read more →](/resources)
 
 ### Curious how a picture-based test feels?
 
 ## Feedback
-Path: /resources/feedback
+Path: /resources/feedback-and-speak-up/feedback
 
 - [Home](/)
 - Feedback
@@ -37791,17 +37791,17 @@ No. Feedback about a question does not change a completed result. If you believe
 [Take free test](/start)
 
 ### Related reading
-[Complaints If something went wrong and you want it formally looked into, this page explains how to make a complaint by email. A clear, complete first message is the fastest route to a resolution. Read more →](/resources/feedback/complaints)
-[Support Support covers everything from starting your first test to managing candidate invites for an organization. Start with the help centre for quick answers, or email the team if you need a person. Read more →](/resources/support)
+[Complaints If something went wrong and you want it formally looked into, this page explains how to make a complaint by email. A clear, complete first message is the fastest route to a resolution. Read more →](/resources/feedback-and-speak-up/complaints)
+[Support Support covers everything from starting your first test to managing candidate invites for an organization. Start with the help centre for quick answers, or email the team if you need a person. Read more →](/resources/support-and-contact/support)
 [Contacting Support Support is handled by email during business hours, Monday to Friday, 9:00 to 18:00 India Standard Time. There is no published phone number or postal address. Read more →](/resources/help/contacting-support)
 
 ### Curious how a picture-based test feels?
 
 ## Complaints
-Path: /resources/feedback/complaints
+Path: /resources/feedback-and-speak-up/complaints
 
 - [Home](/)
-- [Feedback](/resources/feedback)
+- [Feedback](/resources/feedback-and-speak-up/feedback)
 - Complaints
 Feedback
 
@@ -37896,17 +37896,17 @@ Refunds follow the Refund Policy. If your complaint concerns a charge, send it t
 [Take free test](/start)
 
 ### Related reading
-[Feedback Feedback from test-takers, HR teams and educators shapes how MyIQChecker improves. This page explains what kinds of feedback help most, where to send it, and what happens after you do. Read more →](/resources/feedback)
+[Feedback Feedback from test-takers, HR teams and educators shapes how MyIQChecker improves. This page explains what kinds of feedback help most, where to send it, and what happens after you do. Read more →](/resources/feedback-and-speak-up/feedback)
 [Contacting Support Support is handled by email during business hours, Monday to Friday, 9:00 to 18:00 India Standard Time. There is no published phone number or postal address. Read more →](/resources/help/contacting-support)
 [Billing Questions For anything about payments, charges or refunds, email billing@myiqchecker.com. The site says refunds are processed within 7 business days. Read more →](/resources/help/billing-questions)
 
 ### Curious how a picture-based test feels?
 
 ## Governance
-Path: /resources/governance
+Path: /resources/corporate/governance
 
 - [Home](/)
-- [Careers](/resources/careers)
+- [Careers](/resources/corporate/careers)
 - Governance
 Company
 
@@ -37983,8 +37983,8 @@ Email privacy@myiqchecker.com.
 [Take free test](/start)
 
 ### Related reading
-[Trust People share sensitive results with us, and organizations trust us with candidate data. This trust center brings together what we do to protect that data and states clearly what we do not claim. Read more →](/resources/trust)
-[Compliance Compliance for us means following our published policies, honouring data rights and giving organizations accurate answers for their own obligations. We do not claim certifications or audits we do not hold. Read more →](/resources/trust/compliance)
+[Trust People share sensitive results with us, and organizations trust us with candidate data. This trust center brings together what we do to protect that data and states clearly what we do not claim. Read more →](/resources/trust-and-security/trust)
+[Compliance Compliance for us means following our published policies, honouring data rights and giving organizations accurate answers for their own obligations. We do not claim certifications or audits we do not hold. Read more →](/resources/trust-and-security/compliance)
 
 ### Curious how a picture-based test feels?
 
@@ -40448,10 +40448,10 @@ The live site does not describe accessibility features or adjustments for the te
 ### Curious how a picture-based test feels?
 
 ## Industries
-Path: /resources/industries
+Path: /resources/products-and-solutions/industries
 
 - [Home](/)
-- [Products](/resources/products)
+- [Products](/resources/products-and-solutions/products)
 - Industries
 Industries
 
@@ -40526,14 +40526,14 @@ We do not publish customer names. Contact sales@myiqchecker.com to discuss your 
 [Take free test](/start)
 
 ### Related reading
-[Solutions The same picture-based assessment can serve quite different goals. This page maps common needs to the parts of MyIQChecker that address them, along with the limits worth keeping in mind. Read more →](/resources/solutions)
-[Products MyIQChecker offers one core assessment packaged for two audiences. Individuals can try it free and pay per test, while organizations buy pooled credits and manage many test-takers in one workspace. Read more →](/resources/products)
+[Solutions The same picture-based assessment can serve quite different goals. This page maps common needs to the parts of MyIQChecker that address them, along with the limits worth keeping in mind. Read more →](/resources/products-and-solutions/solutions)
+[Products MyIQChecker offers one core assessment packaged for two audiences. Individuals can try it free and pay per test, while organizations buy pooled credits and manage many test-takers in one workspace. Read more →](/resources/products-and-solutions/products)
 [API Integrations What MyIQChecker's REST API and webhooks are for, what events exist, and how to request technical access. Read more →](/organizations/api-integrations)
 
 ### Assess candidates with one consistent, language-neutral test
 
 ## Insights
-Path: /resources/insights
+Path: /resources/resource-library/insights
 
 - [Home](/)
 - [Resources](/resources)
@@ -40614,16 +40614,16 @@ Yes. Email contact@myiqchecker.com or sales@myiqchecker.com.
 [Take free test](/start)
 
 ### Related reading
-[Blog The blog is where we write about intelligence testing, picture-based reasoning and how MyIQChecker works, in plain language. New posts are published as they are ready, and our in-depth learn, guides and cognitive skills articles are available now. Read more →](/resources/blog)
+[Blog The blog is where we write about intelligence testing, picture-based reasoning and how MyIQChecker works, in plain language. New posts are published as they are ready, and our in-depth learn, guides and cognitive skills articles are available now. Read more →](/resources/resource-library/blog)
 [What IQ Tests Measure IQ tests measure performance on carefully designed cognitive tasks. Knowing which tasks are included, and which qualities are left out, helps you interpret any result with appropriate confidence. Read more →](/learn/what-iq-tests-measure)
 
 ### Curious how a picture-based test feels?
 
 ## Investors
-Path: /resources/investors
+Path: /resources/corporate/investors
 
 - [Home](/)
-- [Careers](/resources/careers)
+- [Careers](/resources/corporate/careers)
 - Investors
 Company
 
@@ -40696,8 +40696,8 @@ Email sales@myiqchecker.com.
 [Take free test](/start)
 
 ### Related reading
-[Governance Good governance for an assessment platform means clear policies, accountable contacts and careful handling of changes to the test and to personal data. This page describes that approach; we do not publish board or leadership names here. Read more →](/resources/governance)
-[Trust People share sensitive results with us, and organizations trust us with candidate data. This trust center brings together what we do to protect that data and states clearly what we do not claim. Read more →](/resources/trust)
+[Governance Good governance for an assessment platform means clear policies, accountable contacts and careful handling of changes to the test and to personal data. This page describes that approach; we do not publish board or leadership names here. Read more →](/resources/corporate/governance)
+[Trust People share sensitive results with us, and organizations trust us with candidate data. This trust center brings together what we do to protect that data and states clearly what we do not claim. Read more →](/resources/trust-and-security/trust)
 
 ### Curious how a picture-based test feels?
 
@@ -40825,7 +40825,7 @@ The live site does not describe consequences. See the full Terms at /terms or em
 ### Curious how a picture-based test feels?
 
 ## Accessibility
-Path: /resources/legal/accessibility
+Path: /resources/legal-documents/accessibility
 
 - [Home](/)
 - Accessibility
@@ -40886,8 +40886,8 @@ The site does not publish adjustments such as extra time. Ask support@myiqchecke
 [Take free test](/start)
 
 ### Related reading
-[Disclaimer MyIQChecker reports are informational. They are not a clinical or diagnostic assessment, and the service is provided as is. This page is a plain-language summary. The full Terms of Service at /terms are the binding document and prevail over anything written here. Read more →](/resources/legal/disclaimer)
-[Terms Summary The Terms of Service set the rules for using MyIQChecker, whether you test as an individual or through an organization. By using the service you accept them. This page is a plain-language summary. The full Terms of Service at /terms are the binding document and prevail over anything written here. Read more →](/resources/legal/terms-summary)
+[Disclaimer MyIQChecker reports are informational. They are not a clinical or diagnostic assessment, and the service is provided as is. This page is a plain-language summary. The full Terms of Service at /terms are the binding document and prevail over anything written here. Read more →](/resources/legal-documents/disclaimer)
+[Terms Summary The Terms of Service set the rules for using MyIQChecker, whether you test as an individual or through an organization. By using the service you accept them. This page is a plain-language summary. The full Terms of Service at /terms are the binding document and prevail over anything written here. Read more →](/resources/legal-documents/terms-summary)
 [Legal Readable summaries of MyIQChecker's policies. The full Privacy Policy, Terms and Refund Policy always take precedence. Read more →](/resources/legal)
 
 ### Ready to see where you stand?
@@ -41037,7 +41037,7 @@ Email privacy@myiqchecker.com with the account email and explain the situation. 
 ### Curious how a picture-based test feels?
 
 ## Cookie Notice
-Path: /resources/legal/cookie-notice
+Path: /resources/legal-documents/cookie-notice
 
 - [Home](/)
 - Cookie Notice
@@ -41100,7 +41100,7 @@ You can delete or block cookies in your browser settings at any time, and you ca
 [Take free test](/start)
 
 ### Related reading
-[Privacy Summary This summary explains what personal data MyIQChecker collects, how it is used and what you can ask for. This page is a plain-language summary. The full Privacy Policy at /privacy is the binding document and prevails over anything written here. Read more →](/resources/legal/privacy-summary)
+[Privacy Summary This summary explains what personal data MyIQChecker collects, how it is used and what you can ask for. This page is a plain-language summary. The full Privacy Policy at /privacy is the binding document and prevails over anything written here. Read more →](/resources/legal-documents/privacy-summary)
 [Your Data Rights You can ask what personal data is held about you and raise concerns about it. This page is a plain-language summary. The full Privacy Policy at /privacy is the binding document and prevails over anything written here. Read more →](/resources/legal/your-data-rights)
 [Legal Readable summaries of MyIQChecker's policies. The full Privacy Policy, Terms and Refund Policy always take precedence. Read more →](/resources/legal)
 
@@ -41261,7 +41261,7 @@ Email security@myiqchecker.com for vulnerabilities and privacy@myiqchecker.com f
 ### Curious how a picture-based test feels?
 
 ## Data Processing Agreement
-Path: /resources/legal/data-processing-agreement
+Path: /resources/legal-documents/data-processing-agreement
 
 - [Home](/)
 - Data Processing Agreement
@@ -41329,7 +41329,7 @@ The Privacy Policy at /privacy continues to apply. How a signed DPA interacts wi
 [Take free test](/start)
 
 ### Related reading
-[Privacy Summary This summary explains what personal data MyIQChecker collects, how it is used and what you can ask for. This page is a plain-language summary. The full Privacy Policy at /privacy is the binding document and prevails over anything written here. Read more →](/resources/legal/privacy-summary)
+[Privacy Summary This summary explains what personal data MyIQChecker collects, how it is used and what you can ask for. This page is a plain-language summary. The full Privacy Policy at /privacy is the binding document and prevails over anything written here. Read more →](/resources/legal-documents/privacy-summary)
 [Data Retention Different kinds of data are kept for different periods. This summary explains them in plain language. This page is a plain-language summary. The full Privacy Policy at /privacy is the binding document and prevails over anything written here. Read more →](/resources/legal/data-retention)
 [Your Data Rights You can ask what personal data is held about you and raise concerns about it. This page is a plain-language summary. The full Privacy Policy at /privacy is the binding document and prevails over anything written here. Read more →](/resources/legal/your-data-rights)
 
@@ -41411,7 +41411,7 @@ The 5-year period describes the service's retention. The organization that invit
 ### Curious how a picture-based test feels?
 
 ## Disclaimer
-Path: /resources/legal/disclaimer
+Path: /resources/legal-documents/disclaimer
 
 - [Home](/)
 - Disclaimer
@@ -41469,15 +41469,15 @@ A single attempt can be affected by fatigue, stress or interruptions. You can re
 [Take free test](/start)
 
 ### Related reading
-[Terms Summary The Terms of Service set the rules for using MyIQChecker, whether you test as an individual or through an organization. By using the service you accept them. This page is a plain-language summary. The full Terms of Service at /terms are the binding document and prevail over anything written here. Read more →](/resources/legal/terms-summary)
-[Accessibility MyIQChecker is a picture-based, language-independent assessment, and we want as many people as possible to be able to use it. This statement explains our approach and how to report a barrier. It does not claim conformance with any formal accessibility standard. Read more →](/resources/legal/accessibility)
+[Terms Summary The Terms of Service set the rules for using MyIQChecker, whether you test as an individual or through an organization. By using the service you accept them. This page is a plain-language summary. The full Terms of Service at /terms are the binding document and prevail over anything written here. Read more →](/resources/legal-documents/terms-summary)
+[Accessibility MyIQChecker is a picture-based, language-independent assessment, and we want as many people as possible to be able to use it. This statement explains our approach and how to report a barrier. It does not claim conformance with any formal accessibility standard. Read more →](/resources/legal-documents/accessibility)
 [Legal Readable summaries of MyIQChecker's policies. The full Privacy Policy, Terms and Refund Policy always take precedence. Read more →](/resources/legal)
 
 ### Ready to see where you stand?
 [Take free test](/start)
 
 ## Licenses
-Path: /resources/legal/licenses
+Path: /resources/legal-documents/licenses
 
 - [Home](/)
 - Licenses
@@ -41539,15 +41539,15 @@ They are not currently published. Email legal@myiqchecker.com to request them.
 [Take free test](/start)
 
 ### Related reading
-[Terms Summary The Terms of Service set the rules for using MyIQChecker, whether you test as an individual or through an organization. By using the service you accept them. This page is a plain-language summary. The full Terms of Service at /terms are the binding document and prevail over anything written here. Read more →](/resources/legal/terms-summary)
-[Notices This page brings together the addresses for formal notices and explains how changes to the binding documents are announced. The Terms at /terms, Privacy Policy at /privacy and Refund Policy at /refund are the documents that govern the service. Read more →](/resources/legal/notices)
+[Terms Summary The Terms of Service set the rules for using MyIQChecker, whether you test as an individual or through an organization. By using the service you accept them. This page is a plain-language summary. The full Terms of Service at /terms are the binding document and prevail over anything written here. Read more →](/resources/legal-documents/terms-summary)
+[Notices This page brings together the addresses for formal notices and explains how changes to the binding documents are announced. The Terms at /terms, Privacy Policy at /privacy and Refund Policy at /refund are the documents that govern the service. Read more →](/resources/legal-documents/notices)
 [Legal Readable summaries of MyIQChecker's policies. The full Privacy Policy, Terms and Refund Policy always take precedence. Read more →](/resources/legal)
 
 ### Ready to see where you stand?
 [Take free test](/start)
 
 ## Notices
-Path: /resources/legal/notices
+Path: /resources/legal-documents/notices
 
 - [Home](/)
 - Notices
@@ -41610,7 +41610,7 @@ Send them to legal@myiqchecker.com with enough detail to identify the content co
 [Take free test](/start)
 
 ### Related reading
-[Terms Summary The Terms of Service set the rules for using MyIQChecker, whether you test as an individual or through an organization. By using the service you accept them. This page is a plain-language summary. The full Terms of Service at /terms are the binding document and prevail over anything written here. Read more →](/resources/legal/terms-summary)
+[Terms Summary The Terms of Service set the rules for using MyIQChecker, whether you test as an individual or through an organization. By using the service you accept them. This page is a plain-language summary. The full Terms of Service at /terms are the binding document and prevail over anything written here. Read more →](/resources/legal-documents/terms-summary)
 
 ### Ready to see where you stand?
 [Take free test](/start)
@@ -41697,7 +41697,7 @@ You can ask to access, export, correct or delete your data, or withdraw consent,
 Questions about this policy? Contact legal@myiqchecker.com.
 
 ## Privacy Summary
-Path: /resources/legal/privacy-summary
+Path: /resources/legal-documents/privacy-summary
 
 - [Home](/)
 - Privacy Summary
@@ -41769,7 +41769,7 @@ The full Privacy Policy at /privacy. This page is only a summary.
 [Take free test](/start)
 
 ### Related reading
-[Cookie Notice MyIQChecker uses essential session cookies to run the service, and analytics cookies only if you consent. This page is a plain-language summary. The full Privacy Policy at /privacy is the binding document and prevails over anything written here. Read more →](/resources/legal/cookie-notice)
+[Cookie Notice MyIQChecker uses essential session cookies to run the service, and analytics cookies only if you consent. This page is a plain-language summary. The full Privacy Policy at /privacy is the binding document and prevails over anything written here. Read more →](/resources/legal-documents/cookie-notice)
 [Your Data Rights You can ask what personal data is held about you and raise concerns about it. This page is a plain-language summary. The full Privacy Policy at /privacy is the binding document and prevails over anything written here. Read more →](/resources/legal/your-data-rights)
 [Data Retention Different kinds of data are kept for different periods. This summary explains them in plain language. This page is a plain-language summary. The full Privacy Policy at /privacy is the binding document and prevails over anything written here. Read more →](/resources/legal/data-retention)
 
@@ -41920,7 +41920,7 @@ The service is provided as is. Liability is capped at what you paid in the previ
 Questions about this policy? Contact legal@myiqchecker.com.
 
 ## Terms Summary
-Path: /resources/legal/terms-summary
+Path: /resources/legal-documents/terms-summary
 
 - [Home](/)
 - Terms Summary
@@ -41988,8 +41988,8 @@ Changes to the Terms are announced with 14 days' notice. The binding text is alw
 [Take free test](/start)
 
 ### Related reading
-[Privacy Summary This summary explains what personal data MyIQChecker collects, how it is used and what you can ask for. This page is a plain-language summary. The full Privacy Policy at /privacy is the binding document and prevails over anything written here. Read more →](/resources/legal/privacy-summary)
-[Disclaimer MyIQChecker reports are informational. They are not a clinical or diagnostic assessment, and the service is provided as is. This page is a plain-language summary. The full Terms of Service at /terms are the binding document and prevail over anything written here. Read more →](/resources/legal/disclaimer)
+[Privacy Summary This summary explains what personal data MyIQChecker collects, how it is used and what you can ask for. This page is a plain-language summary. The full Privacy Policy at /privacy is the binding document and prevails over anything written here. Read more →](/resources/legal-documents/privacy-summary)
+[Disclaimer MyIQChecker reports are informational. They are not a clinical or diagnostic assessment, and the service is provided as is. This page is a plain-language summary. The full Terms of Service at /terms are the binding document and prevail over anything written here. Read more →](/resources/legal-documents/disclaimer)
 
 ### Ready to see where you stand?
 [Take free test](/start)
@@ -42074,10 +42074,10 @@ No. Your rights depend on where you live and on the full Privacy Policy. This pa
 ### Curious how a picture-based test feels?
 
 ## Media
-Path: /resources/media
+Path: /resources/corporate/media
 
 - [Home](/)
-- [Careers](/resources/careers)
+- [Careers](/resources/corporate/careers)
 - Media
 Company
 
@@ -42156,16 +42156,16 @@ Please rely only on what /science states. Do not describe it as a clinical instr
 [Take free test](/start)
 
 ### Related reading
-[News This is where MyIQChecker publishes announcements about the product, its policies and the service. We only post genuine updates, so this page stays short until there is something worth saying. Read more →](/resources/news)
-[Trust People share sensitive results with us, and organizations trust us with candidate data. This trust center brings together what we do to protect that data and states clearly what we do not claim. Read more →](/resources/trust)
+[News This is where MyIQChecker publishes announcements about the product, its policies and the service. We only post genuine updates, so this page stays short until there is something worth saying. Read more →](/resources/corporate/news)
+[Trust People share sensitive results with us, and organizations trust us with candidate data. This trust center brings together what we do to protect that data and states clearly what we do not claim. Read more →](/resources/trust-and-security/trust)
 
 ### Curious how a picture-based test feels?
 
 ## News
-Path: /resources/news
+Path: /resources/corporate/news
 
 - [Home](/)
-- [Careers](/resources/careers)
+- [Careers](/resources/corporate/careers)
 - News
 Company
 
@@ -42244,12 +42244,12 @@ Email contact@myiqchecker.com with your publication and deadline.
 [Take free test](/start)
 
 ### Related reading
-[Media If you are writing about MyIQChecker, this page gives you the facts we stand behind and the claims we do not make. Press enquiries go to contact@myiqchecker.com. Read more →](/resources/media)
+[Media If you are writing about MyIQChecker, this page gives you the facts we stand behind and the claims we do not make. Press enquiries go to contact@myiqchecker.com. Read more →](/resources/corporate/media)
 
 ### Curious how a picture-based test feels?
 
 ## Partners
-Path: /resources/partners
+Path: /resources/partners-and-vendors/partners
 
 - [Home](/)
 - Partners
@@ -42337,17 +42337,17 @@ The REST API and webhooks are available to organizations on the Pro tier. Techni
 [Take free test](/start)
 
 ### Related reading
-[Become a Partner Applying to become a partner is a conversation, not a form. You email our sales team with a short description of your organization and plans, we review it and talk it through with you, and any agreed terms are confirmed in writing. Read more →](/resources/partners/become-a-partner)
-[Find a Partner Some organizations prefer to have a consultant or agency run assessments on their behalf. We do not publish a public partner directory, but our sales team can talk through your needs and point you to the right kind of support. Read more →](/resources/partners/find-a-partner)
+[Become a Partner Applying to become a partner is a conversation, not a form. You email our sales team with a short description of your organization and plans, we review it and talk it through with you, and any agreed terms are confirmed in writing. Read more →](/resources/partners-and-vendors/become-a-partner)
+[Find a Partner Some organizations prefer to have a consultant or agency run assessments on their behalf. We do not publish a public partner directory, but our sales team can talk through your needs and point you to the right kind of support. Read more →](/resources/partners-and-vendors/find-a-partner)
 [API Integrations What MyIQChecker's REST API and webhooks are for, what events exist, and how to request technical access. Read more →](/organizations/api-integrations)
 
 ### Assess candidates with one consistent, language-neutral test
 
 ## Become a Partner
-Path: /resources/partners/become-a-partner
+Path: /resources/partners-and-vendors/become-a-partner
 
 - [Home](/)
-- [Partners](/resources/partners)
+- [Partners](/resources/partners-and-vendors/partners)
 - Become a Partner
 Partners
 
@@ -42457,17 +42457,17 @@ We will tell you, and where possible suggest another route, such as using a stan
 [Take free test](/start)
 
 ### Related reading
-[Partners MyIQChecker works with organizations that want to bring a picture-based, language-independent reasoning assessment to the people they serve. This page explains who the partner programme is for, what a partnership can look like and how to start a conversation with our team. Read more →](/resources/partners)
-[Find a Partner Some organizations prefer to have a consultant or agency run assessments on their behalf. We do not publish a public partner directory, but our sales team can talk through your needs and point you to the right kind of support. Read more →](/resources/partners/find-a-partner)
-[Affiliates The affiliate programme is for publishers, creators and communities that want to recommend MyIQChecker to their audience. It is separate from refer & earn, which lets any account holder invite friends and earn bonus credits. Read more →](/resources/affiliates)
+[Partners MyIQChecker works with organizations that want to bring a picture-based, language-independent reasoning assessment to the people they serve. This page explains who the partner programme is for, what a partnership can look like and how to start a conversation with our team. Read more →](/resources/partners-and-vendors/partners)
+[Find a Partner Some organizations prefer to have a consultant or agency run assessments on their behalf. We do not publish a public partner directory, but our sales team can talk through your needs and point you to the right kind of support. Read more →](/resources/partners-and-vendors/find-a-partner)
+[Affiliates The affiliate programme is for publishers, creators and communities that want to recommend MyIQChecker to their audience. It is separate from refer & earn, which lets any account holder invite friends and earn bonus credits. Read more →](/resources/partners-and-vendors/affiliates)
 
 ### Assess candidates with one consistent, language-neutral test
 
 ## Find a Partner
-Path: /resources/partners/find-a-partner
+Path: /resources/partners-and-vendors/find-a-partner
 
 - [Home](/)
-- [Partners](/resources/partners)
+- [Partners](/resources/partners-and-vendors/partners)
 - Find a Partner
 Partners
 
@@ -42552,14 +42552,14 @@ The questions are picture-based and language-independent, so they do not depend 
 [Take free test](/start)
 
 ### Related reading
-[Partners MyIQChecker works with organizations that want to bring a picture-based, language-independent reasoning assessment to the people they serve. This page explains who the partner programme is for, what a partnership can look like and how to start a conversation with our team. Read more →](/resources/partners)
-[Become a Partner Applying to become a partner is a conversation, not a form. You email our sales team with a short description of your organization and plans, we review it and talk it through with you, and any agreed terms are confirmed in writing. Read more →](/resources/partners/become-a-partner)
+[Partners MyIQChecker works with organizations that want to bring a picture-based, language-independent reasoning assessment to the people they serve. This page explains who the partner programme is for, what a partnership can look like and how to start a conversation with our team. Read more →](/resources/partners-and-vendors/partners)
+[Become a Partner Applying to become a partner is a conversation, not a form. You email our sales team with a short description of your organization and plans, we review it and talk it through with you, and any agreed terms are confirmed in writing. Read more →](/resources/partners-and-vendors/become-a-partner)
 [Organizations Credit pools, bulk invites, branded reports, team roles and an audit trail for HR teams, recruiters and educators. Read more →](/organizations)
 
 ### Assess candidates with one consistent, language-neutral test
 
 ## Products
-Path: /resources/products
+Path: /resources/products-and-solutions/products
 
 - [Home](/)
 - Products
@@ -42640,13 +42640,13 @@ Unused individual credits are refundable within 30 days.
 [Take free test](/start)
 
 ### Related reading
-[Services Beyond the test itself, MyIQChecker provides the services that make an assessment usable: secure delivery, standardized scoring, clear reporting and help when you need it. Here is what is included and how to get it. Read more →](/resources/services)
+[Services Beyond the test itself, MyIQChecker provides the services that make an assessment usable: secure delivery, standardized scoring, clear reporting and help when you need it. Here is what is included and how to get it. Read more →](/resources/products-and-solutions/services)
 
 ### Ready to see where you stand?
 [Take free test](/start)
 
 ## Reports
-Path: /resources/reports
+Path: /resources/resource-library/reports
 
 - [Home](/)
 - [Resources](/resources)
@@ -42727,15 +42727,15 @@ Reports are published as they become available; we do not announce dates in adva
 [Take free test](/start)
 
 ### Related reading
-[Whitepapers Whitepapers are in-depth documents for decision-makers who want to understand picture-based cognitive assessment before adopting it. They are published as they become available; until then, the science page and organization overview cover the essentials. Read more →](/resources/whitepapers)
+[Whitepapers Whitepapers are in-depth documents for decision-makers who want to understand picture-based cognitive assessment before adopting it. They are published as they become available; until then, the science page and organization overview cover the essentials. Read more →](/resources/resource-library/whitepapers)
 
 ### Curious how a picture-based test feels?
 
 ## Services
-Path: /resources/services
+Path: /resources/products-and-solutions/services
 
 - [Home](/)
-- [Products](/resources/products)
+- [Products](/resources/products-and-solutions/products)
 - Services
 Services
 
@@ -42814,18 +42814,18 @@ No. Organization reports carry your logo and colours at no extra cost.
 [Take free test](/start)
 
 ### Related reading
-[Products MyIQChecker offers one core assessment packaged for two audiences. Individuals can try it free and pay per test, while organizations buy pooled credits and manage many test-takers in one workspace. Read more →](/resources/products)
-[Solutions The same picture-based assessment can serve quite different goals. This page maps common needs to the parts of MyIQChecker that address them, along with the limits worth keeping in mind. Read more →](/resources/solutions)
+[Products MyIQChecker offers one core assessment packaged for two audiences. Individuals can try it free and pay per test, while organizations buy pooled credits and manage many test-takers in one workspace. Read more →](/resources/products-and-solutions/products)
+[Solutions The same picture-based assessment can serve quite different goals. This page maps common needs to the parts of MyIQChecker that address them, along with the limits worth keeping in mind. Read more →](/resources/products-and-solutions/solutions)
 [API Integrations What MyIQChecker's REST API and webhooks are for, what events exist, and how to request technical access. Read more →](/organizations/api-integrations)
 [Help Answers to common questions about tests, accounts, credits, reports and billing. Read more →](/resources/help)
 
 ### Assess candidates with one consistent, language-neutral test
 
 ## Solutions
-Path: /resources/solutions
+Path: /resources/products-and-solutions/solutions
 
 - [Home](/)
-- [Products](/resources/products)
+- [Products](/resources/products-and-solutions/products)
 - Solutions
 Solutions
 
@@ -42900,16 +42900,16 @@ Individuals can start with the free trial. Organizations can contact sales@myiqc
 [Take free test](/start)
 
 ### Related reading
-[Industries MyIQChecker's organization offering is built for HR, recruiters and educators. This page describes how the assessment fits each setting and the responsible-use questions each should consider. Read more →](/resources/industries)
-[Products MyIQChecker offers one core assessment packaged for two audiences. Individuals can try it free and pay per test, while organizations buy pooled credits and manage many test-takers in one workspace. Read more →](/resources/products)
+[Industries MyIQChecker's organization offering is built for HR, recruiters and educators. This page describes how the assessment fits each setting and the responsible-use questions each should consider. Read more →](/resources/products-and-solutions/industries)
+[Products MyIQChecker offers one core assessment packaged for two audiences. Individuals can try it free and pay per test, while organizations buy pooled credits and manage many test-takers in one workspace. Read more →](/resources/products-and-solutions/products)
 
 ### Assess candidates with one consistent, language-neutral test
 
 ## Speak Up
-Path: /resources/speak-up
+Path: /resources/feedback-and-speak-up/speak-up
 
 - [Home](/)
-- [Feedback](/resources/feedback)
+- [Feedback](/resources/feedback-and-speak-up/feedback)
 - Speak Up
 Speak Up
 
@@ -42974,18 +42974,18 @@ To a degree. Email reveals a sender address, but you can use a separate account.
 [Take free test](/start)
 
 ### Related reading
-[Anonymous Report You can raise a concern without giving your name. Because reports come in by email, staying anonymous takes a few deliberate steps, and it is important to understand what anonymity can and cannot protect. Read more →](/resources/speak-up/anonymous-report)
-[Ethics Cognitive assessment carries real responsibility. This page sets out the ethical standards MyIQChecker aims to hold, the kinds of concerns we want to hear about, and the procedure for raising and handling them. Read more →](/resources/speak-up/ethics)
-[Whistleblower This policy explains how to report serious wrongdoing connected to MyIQChecker, such as fraud, illegal activity or data breaches, and how those reports are received, investigated and protected. Read more →](/resources/speak-up/whistleblower)
-[Workplace Everyone who works with MyIQChecker deserves a respectful, fair and safe working environment. This page explains how to raise a workplace concern and what to expect when you do. Read more →](/resources/speak-up/workplace)
+[Anonymous Report You can raise a concern without giving your name. Because reports come in by email, staying anonymous takes a few deliberate steps, and it is important to understand what anonymity can and cannot protect. Read more →](/resources/feedback-and-speak-up/anonymous-report)
+[Ethics Cognitive assessment carries real responsibility. This page sets out the ethical standards MyIQChecker aims to hold, the kinds of concerns we want to hear about, and the procedure for raising and handling them. Read more →](/resources/feedback-and-speak-up/ethics)
+[Whistleblower This policy explains how to report serious wrongdoing connected to MyIQChecker, such as fraud, illegal activity or data breaches, and how those reports are received, investigated and protected. Read more →](/resources/feedback-and-speak-up/whistleblower)
+[Workplace Everyone who works with MyIQChecker deserves a respectful, fair and safe working environment. This page explains how to raise a workplace concern and what to expect when you do. Read more →](/resources/feedback-and-speak-up/workplace)
 
 ### Curious how a picture-based test feels?
 
 ## Anonymous Report
-Path: /resources/speak-up/anonymous-report
+Path: /resources/feedback-and-speak-up/anonymous-report
 
 - [Home](/)
-- [Feedback](/resources/feedback)
+- [Feedback](/resources/feedback-and-speak-up/feedback)
 - Anonymous Report
 Speak Up
 
@@ -43077,17 +43077,17 @@ No. MyIQChecker does not operate a reporting hotline. Email to legal@myiqchecker
 [Take free test](/start)
 
 ### Related reading
-[Speak Up Speak Up is how anyone can raise a concern about wrongdoing connected to MyIQChecker, whether they are a test-taker, customer, partner or team member. It explains the routes available, including how to report with less identification and what the limits of that are. Read more →](/resources/speak-up)
-[Whistleblower This policy explains how to report serious wrongdoing connected to MyIQChecker, such as fraud, illegal activity or data breaches, and how those reports are received, investigated and protected. Read more →](/resources/speak-up/whistleblower)
-[Ethics Cognitive assessment carries real responsibility. This page sets out the ethical standards MyIQChecker aims to hold, the kinds of concerns we want to hear about, and the procedure for raising and handling them. Read more →](/resources/speak-up/ethics)
+[Speak Up Speak Up is how anyone can raise a concern about wrongdoing connected to MyIQChecker, whether they are a test-taker, customer, partner or team member. It explains the routes available, including how to report with less identification and what the limits of that are. Read more →](/resources/feedback-and-speak-up/speak-up)
+[Whistleblower This policy explains how to report serious wrongdoing connected to MyIQChecker, such as fraud, illegal activity or data breaches, and how those reports are received, investigated and protected. Read more →](/resources/feedback-and-speak-up/whistleblower)
+[Ethics Cognitive assessment carries real responsibility. This page sets out the ethical standards MyIQChecker aims to hold, the kinds of concerns we want to hear about, and the procedure for raising and handling them. Read more →](/resources/feedback-and-speak-up/ethics)
 
 ### Curious how a picture-based test feels?
 
 ## Ethics
-Path: /resources/speak-up/ethics
+Path: /resources/feedback-and-speak-up/ethics
 
 - [Home](/)
-- [Feedback](/resources/feedback)
+- [Feedback](/resources/feedback-and-speak-up/feedback)
 - Ethics
 Speak Up
 
@@ -43155,17 +43155,17 @@ Email privacy@myiqchecker.com, which says it replies within 30 days.
 [Take free test](/start)
 
 ### Related reading
-[Speak Up Speak Up is how anyone can raise a concern about wrongdoing connected to MyIQChecker, whether they are a test-taker, customer, partner or team member. It explains the routes available, including how to report with less identification and what the limits of that are. Read more →](/resources/speak-up)
-[Whistleblower This policy explains how to report serious wrongdoing connected to MyIQChecker, such as fraud, illegal activity or data breaches, and how those reports are received, investigated and protected. Read more →](/resources/speak-up/whistleblower)
-[Anonymous Report You can raise a concern without giving your name. Because reports come in by email, staying anonymous takes a few deliberate steps, and it is important to understand what anonymity can and cannot protect. Read more →](/resources/speak-up/anonymous-report)
+[Speak Up Speak Up is how anyone can raise a concern about wrongdoing connected to MyIQChecker, whether they are a test-taker, customer, partner or team member. It explains the routes available, including how to report with less identification and what the limits of that are. Read more →](/resources/feedback-and-speak-up/speak-up)
+[Whistleblower This policy explains how to report serious wrongdoing connected to MyIQChecker, such as fraud, illegal activity or data breaches, and how those reports are received, investigated and protected. Read more →](/resources/feedback-and-speak-up/whistleblower)
+[Anonymous Report You can raise a concern without giving your name. Because reports come in by email, staying anonymous takes a few deliberate steps, and it is important to understand what anonymity can and cannot protect. Read more →](/resources/feedback-and-speak-up/anonymous-report)
 
 ### Curious how a picture-based test feels?
 
 ## Whistleblower
-Path: /resources/speak-up/whistleblower
+Path: /resources/feedback-and-speak-up/whistleblower
 
 - [Home](/)
-- [Feedback](/resources/feedback)
+- [Feedback](/resources/feedback-and-speak-up/feedback)
 - Whistleblower
 Speak Up
 
@@ -43239,17 +43239,17 @@ No. Reports are made by email to legal@myiqchecker.com.
 [Take free test](/start)
 
 ### Related reading
-[Speak Up Speak Up is how anyone can raise a concern about wrongdoing connected to MyIQChecker, whether they are a test-taker, customer, partner or team member. It explains the routes available, including how to report with less identification and what the limits of that are. Read more →](/resources/speak-up)
-[Anonymous Report You can raise a concern without giving your name. Because reports come in by email, staying anonymous takes a few deliberate steps, and it is important to understand what anonymity can and cannot protect. Read more →](/resources/speak-up/anonymous-report)
-[Ethics Cognitive assessment carries real responsibility. This page sets out the ethical standards MyIQChecker aims to hold, the kinds of concerns we want to hear about, and the procedure for raising and handling them. Read more →](/resources/speak-up/ethics)
+[Speak Up Speak Up is how anyone can raise a concern about wrongdoing connected to MyIQChecker, whether they are a test-taker, customer, partner or team member. It explains the routes available, including how to report with less identification and what the limits of that are. Read more →](/resources/feedback-and-speak-up/speak-up)
+[Anonymous Report You can raise a concern without giving your name. Because reports come in by email, staying anonymous takes a few deliberate steps, and it is important to understand what anonymity can and cannot protect. Read more →](/resources/feedback-and-speak-up/anonymous-report)
+[Ethics Cognitive assessment carries real responsibility. This page sets out the ethical standards MyIQChecker aims to hold, the kinds of concerns we want to hear about, and the procedure for raising and handling them. Read more →](/resources/feedback-and-speak-up/ethics)
 
 ### Curious how a picture-based test feels?
 
 ## Workplace
-Path: /resources/speak-up/workplace
+Path: /resources/feedback-and-speak-up/workplace
 
 - [Home](/)
-- [Feedback](/resources/feedback)
+- [Feedback](/resources/feedback-and-speak-up/feedback)
 - Workplace
 Speak Up
 
@@ -43337,14 +43337,14 @@ No. Workplace concerns are raised by email to legal@myiqchecker.com.
 [Take free test](/start)
 
 ### Related reading
-[Speak Up Speak Up is how anyone can raise a concern about wrongdoing connected to MyIQChecker, whether they are a test-taker, customer, partner or team member. It explains the routes available, including how to report with less identification and what the limits of that are. Read more →](/resources/speak-up)
-[Anonymous Report You can raise a concern without giving your name. Because reports come in by email, staying anonymous takes a few deliberate steps, and it is important to understand what anonymity can and cannot protect. Read more →](/resources/speak-up/anonymous-report)
-[Ethics Cognitive assessment carries real responsibility. This page sets out the ethical standards MyIQChecker aims to hold, the kinds of concerns we want to hear about, and the procedure for raising and handling them. Read more →](/resources/speak-up/ethics)
+[Speak Up Speak Up is how anyone can raise a concern about wrongdoing connected to MyIQChecker, whether they are a test-taker, customer, partner or team member. It explains the routes available, including how to report with less identification and what the limits of that are. Read more →](/resources/feedback-and-speak-up/speak-up)
+[Anonymous Report You can raise a concern without giving your name. Because reports come in by email, staying anonymous takes a few deliberate steps, and it is important to understand what anonymity can and cannot protect. Read more →](/resources/feedback-and-speak-up/anonymous-report)
+[Ethics Cognitive assessment carries real responsibility. This page sets out the ethical standards MyIQChecker aims to hold, the kinds of concerns we want to hear about, and the procedure for raising and handling them. Read more →](/resources/feedback-and-speak-up/ethics)
 
 ### Curious how a picture-based test feels?
 
 ## Success Stories
-Path: /resources/success-stories
+Path: /resources/customers/success-stories
 
 - [Home](/)
 - [Customers](/resources/customers)
@@ -43423,15 +43423,15 @@ They are published here as people agree to share them. Meanwhile, the guides and
 [Take free test](/start)
 
 ### Related reading
-[Case Studies Case studies show how an organization set up and ran a picture-based assessment with MyIQChecker, what worked and what they would change. We publish them only with the customer's permission and only with facts they have confirmed, so studies are added as they become available. Read more →](/resources/case-studies)
-[Testimonials This page is where we publish feedback from people and organizations who have used MyIQChecker. We only show testimonials that are real, attributable with permission and unedited in meaning, so quotes are added as they become available. Read more →](/resources/testimonials)
+[Case Studies Case studies show how an organization set up and ran a picture-based assessment with MyIQChecker, what worked and what they would change. We publish them only with the customer's permission and only with facts they have confirmed, so studies are added as they become available. Read more →](/resources/customers/case-studies)
+[Testimonials This page is where we publish feedback from people and organizations who have used MyIQChecker. We only show testimonials that are real, attributable with permission and unedited in meaning, so quotes are added as they become available. Read more →](/resources/customers/testimonials)
 [Guides Preparing for a test, reading results responsibly, and running fair assessments in hiring and education. Read more →](/individuals/guides)
 
 ### Ready to see where you stand?
 [Take free test](/start)
 
 ## Support
-Path: /resources/support
+Path: /resources/support-and-contact/support
 
 - [Home](/)
 - Support
@@ -43496,19 +43496,19 @@ To billing@myiqchecker.com. See /help/billing-questions for common answers first
 [Take free test](/start)
 
 ### Related reading
-[Help Centre The help centre collects practical guides for test-takers and organizations. This page shows what is covered and how to find the right article quickly. Read more →](/resources/support/help-centre)
-[Support FAQ These are the questions people most often ask about getting support from MyIQChecker. For broader product questions, see the main FAQ. Read more →](/resources/support/support-faq)
-[Contact Support Support is handled by email. Choosing the right address and including the right details means your message reaches the right person and needs fewer back-and-forth replies. Read more →](/resources/support/contact-support)
+[Help Centre The help centre collects practical guides for test-takers and organizations. This page shows what is covered and how to find the right article quickly. Read more →](/resources/support-and-contact/help-centre)
+[Support FAQ These are the questions people most often ask about getting support from MyIQChecker. For broader product questions, see the main FAQ. Read more →](/resources/support-and-contact/support-faq)
+[Contact Support Support is handled by email. Choosing the right address and including the right details means your message reaches the right person and needs fewer back-and-forth replies. Read more →](/resources/support-and-contact/contact-support)
 [Help Answers to common questions about tests, accounts, credits, reports and billing. Read more →](/resources/help)
 
 ### Ready to see where you stand?
 [Take free test](/start)
 
 ## Contact Support
-Path: /resources/support/contact-support
+Path: /resources/support-and-contact/contact-support
 
 - [Home](/)
-- [Support](/resources/support)
+- [Support](/resources/support-and-contact/support)
 - Contact Support
 Support
 
@@ -43596,16 +43596,16 @@ Never. Do not send it in any message.
 
 ### Related reading
 [Contacting Support Support is handled by email during business hours, Monday to Friday, 9:00 to 18:00 India Standard Time. There is no published phone number or postal address. Read more →](/resources/help/contacting-support)
-[Support FAQ These are the questions people most often ask about getting support from MyIQChecker. For broader product questions, see the main FAQ. Read more →](/resources/support/support-faq)
-[Complaints If something went wrong and you want it formally looked into, this page explains how to make a complaint by email. A clear, complete first message is the fastest route to a resolution. Read more →](/resources/feedback/complaints)
+[Support FAQ These are the questions people most often ask about getting support from MyIQChecker. For broader product questions, see the main FAQ. Read more →](/resources/support-and-contact/support-faq)
+[Complaints If something went wrong and you want it formally looked into, this page explains how to make a complaint by email. A clear, complete first message is the fastest route to a resolution. Read more →](/resources/feedback-and-speak-up/complaints)
 
 ### Curious how a picture-based test feels?
 
 ## Help Centre
-Path: /resources/support/help-centre
+Path: /resources/support-and-contact/help-centre
 
 - [Home](/)
-- [Support](/resources/support)
+- [Support](/resources/support-and-contact/support)
 - Help Centre
 Support
 
@@ -43669,17 +43669,17 @@ Email support@myiqchecker.com with the article link and what you saw, so it can 
 
 ### Related reading
 [Help Answers to common questions about tests, accounts, credits, reports and billing. Read more →](/resources/help)
-[Support Support covers everything from starting your first test to managing candidate invites for an organization. Start with the help centre for quick answers, or email the team if you need a person. Read more →](/resources/support)
-[Support FAQ These are the questions people most often ask about getting support from MyIQChecker. For broader product questions, see the main FAQ. Read more →](/resources/support/support-faq)
+[Support Support covers everything from starting your first test to managing candidate invites for an organization. Start with the help centre for quick answers, or email the team if you need a person. Read more →](/resources/support-and-contact/support)
+[Support FAQ These are the questions people most often ask about getting support from MyIQChecker. For broader product questions, see the main FAQ. Read more →](/resources/support-and-contact/support-faq)
 [Contacting Support Support is handled by email during business hours, Monday to Friday, 9:00 to 18:00 India Standard Time. There is no published phone number or postal address. Read more →](/resources/help/contacting-support)
 
 ### Curious how a picture-based test feels?
 
 ## Support FAQ
-Path: /resources/support/support-faq
+Path: /resources/support-and-contact/support-faq
 
 - [Home](/)
-- [Support](/resources/support)
+- [Support](/resources/support-and-contact/support)
 - Support FAQ
 Support
 
@@ -43739,16 +43739,16 @@ Email privacy@myiqchecker.com. The privacy policy says it replies within 30 days
 
 ### Related reading
 [FAQ Read more →](/resources/help/faq)
-[Support Support covers everything from starting your first test to managing candidate invites for an organization. Start with the help centre for quick answers, or email the team if you need a person. Read more →](/resources/support)
-[Contact Support Support is handled by email. Choosing the right address and including the right details means your message reaches the right person and needs fewer back-and-forth replies. Read more →](/resources/support/contact-support)
+[Support Support covers everything from starting your first test to managing candidate invites for an organization. Start with the help centre for quick answers, or email the team if you need a person. Read more →](/resources/support-and-contact/support)
+[Contact Support Support is handled by email. Choosing the right address and including the right details means your message reaches the right person and needs fewer back-and-forth replies. Read more →](/resources/support-and-contact/contact-support)
 
 ### Curious how a picture-based test feels?
 
 ## Sustainability
-Path: /resources/sustainability
+Path: /resources/corporate/sustainability
 
 - [Home](/)
-- [Careers](/resources/careers)
+- [Careers](/resources/corporate/careers)
 - Sustainability
 Responsibility
 
@@ -43824,15 +43824,15 @@ Yes. Send it to sales@myiqchecker.com and we will answer accurately.
 [Take free test](/start)
 
 ### Related reading
-[ESG This page summarises how MyIQChecker approaches environmental, social and governance questions. We describe what we do and say clearly where nothing has been measured or published. Read more →](/resources/esg)
-[CSR For an assessment company, social responsibility starts with the product: how fair the test is and how results are used. We do not publish charitable donations or community programmes, and we do not claim any. Read more →](/resources/csr)
+[ESG This page summarises how MyIQChecker approaches environmental, social and governance questions. We describe what we do and say clearly where nothing has been measured or published. Read more →](/resources/corporate/esg)
+[CSR For an assessment company, social responsibility starts with the product: how fair the test is and how results are used. We do not publish charitable donations or community programmes, and we do not claim any. Read more →](/resources/corporate/csr)
 [Data Location And Security This summary covers where data is stored and how the site says it is protected. This page is a plain-language summary. The full Privacy Policy at /privacy is the binding document and prevails over anything written here. Read more →](/resources/legal/data-location-and-security)
-[Governance Good governance for an assessment platform means clear policies, accountable contacts and careful handling of changes to the test and to personal data. This page describes that approach; we do not publish board or leadership names here. Read more →](/resources/governance)
+[Governance Good governance for an assessment platform means clear policies, accountable contacts and careful handling of changes to the test and to personal data. This page describes that approach; we do not publish board or leadership names here. Read more →](/resources/corporate/governance)
 
 ### Curious how a picture-based test feels?
 
 ## Testimonials
-Path: /resources/testimonials
+Path: /resources/customers/testimonials
 
 - [Home](/)
 - [Customers](/resources/customers)
@@ -43921,7 +43921,7 @@ Read the published scoring method on the science page, view the sample report an
 [Take free test](/start)
 
 ## Trust
-Path: /resources/trust
+Path: /resources/trust-and-security/trust
 
 - [Home](/)
 - Trust
@@ -43983,18 +43983,18 @@ Email security@myiqchecker.com. See /trust/responsible-disclosure.
 [Take free test](/start)
 
 ### Related reading
-[Security This page sets out the security measures MyIQChecker publishes and the things it does not. Data is encrypted with AES-256 at rest and TLS 1.3 in transit, and stored in the EU (Frankfurt) or India (Mumbai). Read more →](/resources/trust/security)
-[Privacy IQ results are personal, and we treat them that way. This page summarises how MyIQChecker handles personal data; the full Privacy Policy always prevails. Read more →](/resources/trust/privacy)
-[Compliance Compliance for us means following our published policies, honouring data rights and giving organizations accurate answers for their own obligations. We do not claim certifications or audits we do not hold. Read more →](/resources/trust/compliance)
-[Certifications MyIQChecker does not currently claim any third-party security or privacy certifications. This page explains that plainly, lists what is published instead and says how certification details will be shared if they are obtained. Read more →](/resources/trust/certifications)
+[Security This page sets out the security measures MyIQChecker publishes and the things it does not. Data is encrypted with AES-256 at rest and TLS 1.3 in transit, and stored in the EU (Frankfurt) or India (Mumbai). Read more →](/resources/trust-and-security/security)
+[Privacy IQ results are personal, and we treat them that way. This page summarises how MyIQChecker handles personal data; the full Privacy Policy always prevails. Read more →](/resources/trust-and-security/privacy)
+[Compliance Compliance for us means following our published policies, honouring data rights and giving organizations accurate answers for their own obligations. We do not claim certifications or audits we do not hold. Read more →](/resources/trust-and-security/compliance)
+[Certifications MyIQChecker does not currently claim any third-party security or privacy certifications. This page explains that plainly, lists what is published instead and says how certification details will be shared if they are obtained. Read more →](/resources/trust-and-security/certifications)
 
 ### Assess candidates with one consistent, language-neutral test
 
 ## Certifications
-Path: /resources/trust/certifications
+Path: /resources/trust-and-security/certifications
 
 - [Home](/)
-- [Trust](/resources/trust)
+- [Trust](/resources/trust-and-security/trust)
 - Certifications
 Trust
 
@@ -44052,18 +44052,18 @@ No third-party audit reports are published.
 [Take free test](/start)
 
 ### Related reading
-[Trust People share sensitive results with us, and organizations trust us with candidate data. This trust center brings together what we do to protect that data and states clearly what we do not claim. Read more →](/resources/trust)
-[Compliance Compliance for us means following our published policies, honouring data rights and giving organizations accurate answers for their own obligations. We do not claim certifications or audits we do not hold. Read more →](/resources/trust/compliance)
-[Security This page sets out the security measures MyIQChecker publishes and the things it does not. Data is encrypted with AES-256 at rest and TLS 1.3 in transit, and stored in the EU (Frankfurt) or India (Mumbai). Read more →](/resources/trust/security)
+[Trust People share sensitive results with us, and organizations trust us with candidate data. This trust center brings together what we do to protect that data and states clearly what we do not claim. Read more →](/resources/trust-and-security/trust)
+[Compliance Compliance for us means following our published policies, honouring data rights and giving organizations accurate answers for their own obligations. We do not claim certifications or audits we do not hold. Read more →](/resources/trust-and-security/compliance)
+[Security This page sets out the security measures MyIQChecker publishes and the things it does not. Data is encrypted with AES-256 at rest and TLS 1.3 in transit, and stored in the EU (Frankfurt) or India (Mumbai). Read more →](/resources/trust-and-security/security)
 [Data Location And Security This summary covers where data is stored and how the site says it is protected. This page is a plain-language summary. The full Privacy Policy at /privacy is the binding document and prevails over anything written here. Read more →](/resources/legal/data-location-and-security)
 
 ### Assess candidates with one consistent, language-neutral test
 
 ## Compliance
-Path: /resources/trust/compliance
+Path: /resources/trust-and-security/compliance
 
 - [Home](/)
-- [Trust](/resources/trust)
+- [Trust](/resources/trust-and-security/trust)
 - Compliance
 Trust
 
@@ -44123,17 +44123,17 @@ Your organization is responsible for how it uses results in its decisions.
 [Take free test](/start)
 
 ### Related reading
-[Certifications MyIQChecker does not currently claim any third-party security or privacy certifications. This page explains that plainly, lists what is published instead and says how certification details will be shared if they are obtained. Read more →](/resources/trust/certifications)
-[Governance Good governance for an assessment platform means clear policies, accountable contacts and careful handling of changes to the test and to personal data. This page describes that approach; we do not publish board or leadership names here. Read more →](/resources/governance)
+[Certifications MyIQChecker does not currently claim any third-party security or privacy certifications. This page explains that plainly, lists what is published instead and says how certification details will be shared if they are obtained. Read more →](/resources/trust-and-security/certifications)
+[Governance Good governance for an assessment platform means clear policies, accountable contacts and careful handling of changes to the test and to personal data. This page describes that approach; we do not publish board or leadership names here. Read more →](/resources/corporate/governance)
 [Your Data Rights You can ask what personal data is held about you and raise concerns about it. This page is a plain-language summary. The full Privacy Policy at /privacy is the binding document and prevails over anything written here. Read more →](/resources/legal/your-data-rights)
 
 ### Assess candidates with one consistent, language-neutral test
 
 ## Privacy
-Path: /resources/trust/privacy
+Path: /resources/trust-and-security/privacy
 
 - [Home](/)
-- [Trust](/resources/trust)
+- [Trust](/resources/trust-and-security/trust)
 - Privacy
 Trust
 
@@ -44194,16 +44194,16 @@ Read /privacy for the authoritative answer on how data is used and shared.
 ### Related reading
 [Your Data Rights You can ask what personal data is held about you and raise concerns about it. This page is a plain-language summary. The full Privacy Policy at /privacy is the binding document and prevails over anything written here. Read more →](/resources/legal/your-data-rights)
 [Data Location And Security This summary covers where data is stored and how the site says it is protected. This page is a plain-language summary. The full Privacy Policy at /privacy is the binding document and prevails over anything written here. Read more →](/resources/legal/data-location-and-security)
-[Trust People share sensitive results with us, and organizations trust us with candidate data. This trust center brings together what we do to protect that data and states clearly what we do not claim. Read more →](/resources/trust)
+[Trust People share sensitive results with us, and organizations trust us with candidate data. This trust center brings together what we do to protect that data and states clearly what we do not claim. Read more →](/resources/trust-and-security/trust)
 
 ### Ready to see where you stand?
 [Take free test](/start)
 
 ## Responsible Disclosure
-Path: /resources/trust/responsible-disclosure
+Path: /resources/trust-and-security/responsible-disclosure
 
 - [Home](/)
-- [Trust](/resources/trust)
+- [Trust](/resources/trust-and-security/trust)
 - Responsible Disclosure
 Trust
 
@@ -44287,16 +44287,16 @@ Please keep details private while we investigate and fix the issue.
 
 ### Related reading
 [Reporting A Security Issue If you believe you have found a security vulnerability, email security@myiqchecker.com. Please report it privately rather than posting it publicly. Read more →](/resources/help/reporting-a-security-issue)
-[Security This page sets out the security measures MyIQChecker publishes and the things it does not. Data is encrypted with AES-256 at rest and TLS 1.3 in transit, and stored in the EU (Frankfurt) or India (Mumbai). Read more →](/resources/trust/security)
-[Trust People share sensitive results with us, and organizations trust us with candidate data. This trust center brings together what we do to protect that data and states clearly what we do not claim. Read more →](/resources/trust)
+[Security This page sets out the security measures MyIQChecker publishes and the things it does not. Data is encrypted with AES-256 at rest and TLS 1.3 in transit, and stored in the EU (Frankfurt) or India (Mumbai). Read more →](/resources/trust-and-security/security)
+[Trust People share sensitive results with us, and organizations trust us with candidate data. This trust center brings together what we do to protect that data and states clearly what we do not claim. Read more →](/resources/trust-and-security/trust)
 
 ### Curious how a picture-based test feels?
 
 ## Security
-Path: /resources/trust/security
+Path: /resources/trust-and-security/security
 
 - [Home](/)
-- [Trust](/resources/trust)
+- [Trust](/resources/trust-and-security/trust)
 - Security
 Trust
 
@@ -44355,18 +44355,18 @@ No bug bounty is published. Report issues to security@myiqchecker.com.
 [Take free test](/start)
 
 ### Related reading
-[Trust People share sensitive results with us, and organizations trust us with candidate data. This trust center brings together what we do to protect that data and states clearly what we do not claim. Read more →](/resources/trust)
-[Responsible Disclosure If you believe you have found a security vulnerability in MyIQChecker, please report it privately to security@myiqchecker.com. This page explains how to report and how to test responsibly. Read more →](/resources/trust/responsible-disclosure)
+[Trust People share sensitive results with us, and organizations trust us with candidate data. This trust center brings together what we do to protect that data and states clearly what we do not claim. Read more →](/resources/trust-and-security/trust)
+[Responsible Disclosure If you believe you have found a security vulnerability in MyIQChecker, please report it privately to security@myiqchecker.com. This page explains how to report and how to test responsibly. Read more →](/resources/trust-and-security/responsible-disclosure)
 [Data Location And Security This summary covers where data is stored and how the site says it is protected. This page is a plain-language summary. The full Privacy Policy at /privacy is the binding document and prevails over anything written here. Read more →](/resources/legal/data-location-and-security)
 [Reporting A Security Issue If you believe you have found a security vulnerability, email security@myiqchecker.com. Please report it privately rather than posting it publicly. Read more →](/resources/help/reporting-a-security-issue)
 
 ### Assess candidates with one consistent, language-neutral test
 
 ## Vendors
-Path: /resources/vendors
+Path: /resources/partners-and-vendors/vendors
 
 - [Home](/)
-- [Partners](/resources/partners)
+- [Partners](/resources/partners-and-vendors/partners)
 - Vendors
 Vendors
 
@@ -44446,17 +44446,17 @@ We review every agreement. Terms that affect data protection, confidentiality or
 [Take free test](/start)
 
 ### Related reading
-[Become a Vendor Becoming a supplier to MyIQChecker starts with a short email. If there is a fit, we ask for the information we need to assess security and data handling, agree terms in writing and then onboard you. Read more →](/resources/vendors/become-a-vendor)
-[Vendor Requirements These are the kinds of requirements we check before engaging a supplier. The exact obligations for each vendor depend on the service and are set out in the written agreement. Read more →](/resources/vendors/vendor-requirements)
-[Vendor Policies These policies describe how we expect suppliers to work with us once engaged. Where a written agreement says something different or more specific, the agreement takes precedence. Read more →](/resources/vendors/vendor-policies)
+[Become a Vendor Becoming a supplier to MyIQChecker starts with a short email. If there is a fit, we ask for the information we need to assess security and data handling, agree terms in writing and then onboard you. Read more →](/resources/partners-and-vendors/become-a-vendor)
+[Vendor Requirements These are the kinds of requirements we check before engaging a supplier. The exact obligations for each vendor depend on the service and are set out in the written agreement. Read more →](/resources/partners-and-vendors/vendor-requirements)
+[Vendor Policies These policies describe how we expect suppliers to work with us once engaged. Where a written agreement says something different or more specific, the agreement takes precedence. Read more →](/resources/partners-and-vendors/vendor-policies)
 
 ### Curious how a picture-based test feels?
 
 ## Become a Vendor
-Path: /resources/vendors/become-a-vendor
+Path: /resources/partners-and-vendors/become-a-vendor
 
 - [Home](/)
-- [Partners](/resources/partners)
+- [Partners](/resources/partners-and-vendors/partners)
 - Become a Vendor
 Vendors
 
@@ -44565,17 +44565,17 @@ Please don't. Email security@myiqchecker.com directly so the report reaches the 
 [Take free test](/start)
 
 ### Related reading
-[Vendors MyIQChecker relies on suppliers for parts of how the service is built, run and supported. This page explains the kinds of vendors we work with, what we expect from them and how to get in touch if you would like to supply us. Read more →](/resources/vendors)
-[Vendor Requirements These are the kinds of requirements we check before engaging a supplier. The exact obligations for each vendor depend on the service and are set out in the written agreement. Read more →](/resources/vendors/vendor-requirements)
-[Vendor Policies These policies describe how we expect suppliers to work with us once engaged. Where a written agreement says something different or more specific, the agreement takes precedence. Read more →](/resources/vendors/vendor-policies)
+[Vendors MyIQChecker relies on suppliers for parts of how the service is built, run and supported. This page explains the kinds of vendors we work with, what we expect from them and how to get in touch if you would like to supply us. Read more →](/resources/partners-and-vendors/vendors)
+[Vendor Requirements These are the kinds of requirements we check before engaging a supplier. The exact obligations for each vendor depend on the service and are set out in the written agreement. Read more →](/resources/partners-and-vendors/vendor-requirements)
+[Vendor Policies These policies describe how we expect suppliers to work with us once engaged. Where a written agreement says something different or more specific, the agreement takes precedence. Read more →](/resources/partners-and-vendors/vendor-policies)
 
 ### Curious how a picture-based test feels?
 
 ## Vendor Policies
-Path: /resources/vendors/vendor-policies
+Path: /resources/partners-and-vendors/vendor-policies
 
 - [Home](/)
-- [Partners](/resources/partners)
+- [Partners](/resources/partners-and-vendors/partners)
 - Vendor Policies
 Vendors
 
@@ -44663,17 +44663,17 @@ Only with our written permission. Email contact@myiqchecker.com to ask.
 [Take free test](/start)
 
 ### Related reading
-[Vendors MyIQChecker relies on suppliers for parts of how the service is built, run and supported. This page explains the kinds of vendors we work with, what we expect from them and how to get in touch if you would like to supply us. Read more →](/resources/vendors)
-[Become a Vendor Becoming a supplier to MyIQChecker starts with a short email. If there is a fit, we ask for the information we need to assess security and data handling, agree terms in writing and then onboard you. Read more →](/resources/vendors/become-a-vendor)
-[Vendor Requirements These are the kinds of requirements we check before engaging a supplier. The exact obligations for each vendor depend on the service and are set out in the written agreement. Read more →](/resources/vendors/vendor-requirements)
+[Vendors MyIQChecker relies on suppliers for parts of how the service is built, run and supported. This page explains the kinds of vendors we work with, what we expect from them and how to get in touch if you would like to supply us. Read more →](/resources/partners-and-vendors/vendors)
+[Become a Vendor Becoming a supplier to MyIQChecker starts with a short email. If there is a fit, we ask for the information we need to assess security and data handling, agree terms in writing and then onboard you. Read more →](/resources/partners-and-vendors/become-a-vendor)
+[Vendor Requirements These are the kinds of requirements we check before engaging a supplier. The exact obligations for each vendor depend on the service and are set out in the written agreement. Read more →](/resources/partners-and-vendors/vendor-requirements)
 
 ### Curious how a picture-based test feels?
 
 ## Vendor Requirements
-Path: /resources/vendors/vendor-requirements
+Path: /resources/partners-and-vendors/vendor-requirements
 
 - [Home](/)
-- [Partners](/resources/partners)
+- [Partners](/resources/partners-and-vendors/partners)
 - Vendor Requirements
 Vendors
 
@@ -44752,14 +44752,14 @@ Binding obligations are set out in each vendor's written agreement. This page su
 [Take free test](/start)
 
 ### Related reading
-[Vendors MyIQChecker relies on suppliers for parts of how the service is built, run and supported. This page explains the kinds of vendors we work with, what we expect from them and how to get in touch if you would like to supply us. Read more →](/resources/vendors)
-[Become a Vendor Becoming a supplier to MyIQChecker starts with a short email. If there is a fit, we ask for the information we need to assess security and data handling, agree terms in writing and then onboard you. Read more →](/resources/vendors/become-a-vendor)
-[Vendor Policies These policies describe how we expect suppliers to work with us once engaged. Where a written agreement says something different or more specific, the agreement takes precedence. Read more →](/resources/vendors/vendor-policies)
+[Vendors MyIQChecker relies on suppliers for parts of how the service is built, run and supported. This page explains the kinds of vendors we work with, what we expect from them and how to get in touch if you would like to supply us. Read more →](/resources/partners-and-vendors/vendors)
+[Become a Vendor Becoming a supplier to MyIQChecker starts with a short email. If there is a fit, we ask for the information we need to assess security and data handling, agree terms in writing and then onboard you. Read more →](/resources/partners-and-vendors/become-a-vendor)
+[Vendor Policies These policies describe how we expect suppliers to work with us once engaged. Where a written agreement says something different or more specific, the agreement takes precedence. Read more →](/resources/partners-and-vendors/vendor-policies)
 
 ### Curious how a picture-based test feels?
 
 ## Webinars
-Path: /resources/webinars
+Path: /resources/resource-library/webinars
 
 - [Home](/)
 - [Resources](/resources)
@@ -44842,12 +44842,12 @@ Yes. Email sales@myiqchecker.com.
 [Take free test](/start)
 
 ### Related reading
-[Events This page lists events where MyIQChecker is presenting or taking part, and explains how to invite us to speak. Events are listed only once confirmed, so if nothing is shown, nothing is currently announced. Read more →](/resources/events)
+[Events This page lists events where MyIQChecker is presenting or taking part, and explains how to invite us to speak. Events are listed only once confirmed, so if nothing is shown, nothing is currently announced. Read more →](/resources/resource-library/events)
 
 ### Assess candidates with one consistent, language-neutral test
 
 ## Whitepapers
-Path: /resources/whitepapers
+Path: /resources/resource-library/whitepapers
 
 - [Home](/)
 - [Resources](/resources)
@@ -44930,6 +44930,6 @@ Email security@myiqchecker.com with your request.
 [Take free test](/start)
 
 ### Related reading
-[Reports This page lists research reports about the MyIQChecker assessment: its methodology, norms and quality checks. Reports are published as they become available, and the science page already sets out the scoring formula and validity targets. Looking for your personal 10-page test report? See the sample report or sign in to your account. Read more →](/resources/reports)
+[Reports This page lists research reports about the MyIQChecker assessment: its methodology, norms and quality checks. Reports are published as they become available, and the science page already sets out the scoring formula and validity targets. Looking for your personal 10-page test report? See the sample report or sign in to your account. Read more →](/resources/resource-library/reports)
 
 ### Assess candidates with one consistent, language-neutral test

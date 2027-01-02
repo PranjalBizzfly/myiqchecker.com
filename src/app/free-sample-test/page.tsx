@@ -1,3 +1,4 @@
+import { trail } from "@/lib/crumbs";
 import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { Clock, Image as ImageIcon, Lock, Wifi } from "lucide-react";
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero eyebrow="Try a picture-based question" title="Free Sample Test" intro="Warm up with three practice items below, then take the real free trial: 20 questions, 20 minutes, no card." crumbs={[{ label: "Free Sample Test" }]} topic="sequence"  />
+      <PageHero eyebrow="Try a picture-based question" title="Free Sample Test" intro="Warm up with three practice items below, then take the real free trial: 20 questions, 20 minutes, no card." crumbs={trail("/free-sample-test", "Free Sample Test")} topic="sequence"  />
       <Container className="grid grid-cols-1 gap-12 py-16 lg:grid-cols-[1.3fr_1fr] [&>*]:min-w-0">
         <SampleQuestions />
         <aside className="space-y-6">

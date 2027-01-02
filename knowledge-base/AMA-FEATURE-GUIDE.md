@@ -1257,9 +1257,9 @@ const today = new Date().toISOString().slice(0, 10);
 
 // 2. Product / platform overview
 const overview = section("2. Product and platform overview", [
-  from("Overview", "/resources/about-us", 6),
-  from("Overview", "/resources/about/mission-and-vision", 3),
-  from("Overview", "/resources/about/myiqchecker-overview", 4),
+  from("Overview", "/about", 6),
+  from("Overview", "/resources/about-us/mission-and-vision", 3),
+  from("Overview", "/resources/about-us/myiqchecker-overview", 4),
   from("Overview", "/individuals/for-individuals", 4),
   from("Overview", "/organizations/for-organizations", 4),
 ]);
@@ -1293,7 +1293,7 @@ const plans = section("4. Plans, pricing and limits", [
   from("Pricing", "/organizations/credits/single-test-vs-3-pack", 4),
   from("Pricing", "/organizations/credits/buying-credits", 3),
   from("Pricing", "/organizations/credits/currencies", 3),
-  from("Pricing", "/resources/about/fair-price-guarantee", 5),
+  from("Pricing", "/pricing/fair-price-guarantee", 5),
   from("Billing", "/resources/help/billing-questions", 4),
   from("Refunds", "/resources/legal/refund-policy", 5),
   from("Refunds", "/resources/help/refunds", 4),
@@ -1307,7 +1307,7 @@ const integrations = section("5. Integrations and technical requirements", [
   from("Integrations", "/organizations/api-integrations/api-access-pro-tier", 4),
   from("Integrations", "/organizations/api-integrations/planning-an-integration", 3),
   from("Integrations", "/organizations/api-integrations/sending-results-to-your-tools", 3),
-  from("Integrations", "/resources/ecosystem/integrations", 3),
+  from("Integrations", "/resources/technology-ecosystem/integrations", 3),
   from("Technical requirements", "/individuals/guides/setting-up-your-test-space", 4),
   from("Technical requirements", "/resources/help/tab-switching-and-idle-tracking", 3),
   from("Technical requirements", "/resources/help/test-interrupted", 3),
@@ -1315,24 +1315,24 @@ const integrations = section("5. Integrations and technical requirements", [
 
 // 6. Security, privacy and data handling
 const security = section("6. Security, privacy and data handling", [
-  from("Security", "/resources/trust/security", 6),
+  from("Security", "/resources/trust-and-security/security", 6),
   from("Security", "/organizations/security-for-organizations", 4),
   from("Security", "/organizations/api-integrations/security-and-data-handling", 3),
-  from("Privacy", "/resources/trust/privacy", 4),
+  from("Privacy", "/resources/trust-and-security/privacy", 4),
   from("Privacy", "/resources/legal/privacy-policy", 5),
   from("Privacy", "/individuals/results/result-privacy-and-retention", 4),
   from("Privacy", "/resources/help/how-my-data-is-used", 3),
   from("Privacy", "/resources/legal/children-s-privacy-and-age", 3),
   from("Data storage", "/resources/legal/data-location-and-security", 4),
-  from("Compliance", "/resources/trust/compliance", 4),
-  from("Compliance", "/resources/trust/certifications", 4),
+  from("Compliance", "/resources/trust-and-security/compliance", 4),
+  from("Compliance", "/resources/trust-and-security/certifications", 4),
   from("Terms", "/resources/legal/terms-of-service", 4),
-  from("Cookies", "/resources/legal/cookie-notice", 3),
+  from("Cookies", "/resources/legal-documents/cookie-notice", 3),
 ]);
 
 // 7. Support, contact and demo booking
 const contact = byPath.get("/contact-us");
-const emails = ["/contact-us", "/resources/contact/partnerships", "/resources/contact/media"].flatMap((path) =>
+const emails = ["/contact-us", "/resources/support-and-contact/partnerships", "/resources/support-and-contact/media"].flatMap((path) =>
   (byPath.get(path)?.body.split("\n") ?? []).flatMap((l) => {
     // Only a line that starts with the address: "contact@example.comFor anything: ..."
     const m = l.match(/^([\w.+-]+@[\w-]+\.(?:com|in|org|net|io))(?=[A-Z]|\s|$)(.*)$/);
@@ -1343,18 +1343,18 @@ const support = section("7. Support, contact and demo booking", [
   contact ? entry("Contact information", contact.path, [...emails.slice(0, 6), ...sentencesOf(contact.body).slice(0, 6)]) : "",
   contact && contactTopics.length ? entry("Contact form topics", contact.path, [`The contact form lets you choose a topic: ${contactTopics.join(", ")}.`]) : "",
   from("Support", "/resources/help/contacting-support", 5),
-  from("Support", "/resources/support/contact-support", 4),
-  from("Support", "/resources/support/help-centre", 3),
+  from("Support", "/resources/support-and-contact/contact-support", 4),
+  from("Support", "/resources/support-and-contact/help-centre", 3),
   from("Demo booking", "/organizations/book-a-demo", 8),
-  from("Company details", "/resources/contact/locations", 4),
-  from("Company details", "/resources/about/locations", 3),
+  from("Company details", "/resources/support-and-contact/locations", 4),
+  from("Company details", "/resources/about-us/locations", 3),
   entry("Company details: footer", "/", footer.split("\n")),
 ]);
 
 // 8. Awards and recognition
 const awards = section("8. Awards and recognition", [
-  from("Awards", "/resources/about/awards-and-recognition", 8),
-  from("Awards", "/resources/about/recognition", 8),
+  from("Awards", "/resources/about-us/awards-and-recognition", 8),
+  from("Awards", "/resources/about-us/recognition", 8),
 ]);
 
 // 9. FAQs and edge cases: every question on the site that is followed by an answer, plus a few direct fact checks
@@ -1430,7 +1430,7 @@ const synonyms = section("11. Synonyms and keywords mapping", [
 // 12. Starter questions: shown before the first question, and offered again as follow-ups after an answer.
 // Each is kept only if the page that answers it exists; the page is stored so a follow-up is never about a page just shown.
 const STARTERS: [string, string, string][] = [
-  ["Getting started", "What is MyIQChecker?", "/resources/about-us"],
+  ["Getting started", "What is MyIQChecker?", "/about"],
   ["Getting started", "How does it work?", "/individuals/for-individuals/how-it-works"],
   ["Features and functionality", "What is in the report?", "/individuals/results/sample-report"],
   ["Features and functionality", "Which skills does the test measure?", "/resources/help/which-sub-skills"],
@@ -1439,7 +1439,7 @@ const STARTERS: [string, string, string][] = [
   ["Integrations", "Do you offer API access?", "/organizations/api-integrations/api-access-pro-tier"],
   ["Integrations", "What integrations do you support?", "/organizations/integrations"],
   ["Security and privacy", "Where is my data stored?", "/resources/legal/data-location-and-security"],
-  ["Security and privacy", "How is my data protected?", "/resources/trust/security"],
+  ["Security and privacy", "How is my data protected?", "/resources/trust-and-security/security"],
   ["Support and demo booking", "How do I contact support?", "/contact-us"],
   ["Support and demo booking", "How do I book a demo?", "/organizations/book-a-demo"],
 ];

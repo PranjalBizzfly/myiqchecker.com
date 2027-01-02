@@ -21,7 +21,7 @@ export const DEALS_PATH = "/pricing/deals_and_offers";
 export const NAV: NavItem[] = [
   {
     label: "Individuals",
-    href: "/for-individuals",
+    href: "/individuals",
     columns: [
       {
         title: "For Individuals",
@@ -85,12 +85,12 @@ export const NAV: NavItem[] = [
   },
   {
     label: "Organizations",
-    href: "/for-organizations",
+    href: "/organizations",
     columns: [
       {
-        title: "For Organizations",
-        href: "/for-organizations",
-        icon: "team",
+        title: "Organizations",
+        href: "/organizations",
+        icon: "building",
         links: [
           { label: "For Organizations", href: "/for-organizations" },
           { label: "Team Assessment Overview", href: "/organizations/team-assessment-overview" },
@@ -100,13 +100,6 @@ export const NAV: NavItem[] = [
           { label: "HR Teams", href: "/organizations/hr-teams" },
           { label: "Recruiters And Agencies", href: "/organizations/recruiters-and-agencies" },
           { label: "Educators", href: "/organizations/educators" },
-        ],
-      },
-      {
-        title: "Organizations",
-        href: "/organizations",
-        icon: "building",
-        links: [
           { label: "Bulk Testing", href: "/organizations/bulk-testing" },
           { label: "CSV Bulk Invites", href: "/organizations/csv-bulk-invites" },
           { label: "Magic-Link Invitations", href: "/organizations/magic-link-invitations" },
@@ -212,7 +205,7 @@ export const NAV: NavItem[] = [
   },
   {
     label: "Resources",
-    href: "/help",
+    href: "/resources",
     columns: [
       {
         title: "Help",
@@ -255,23 +248,6 @@ export const NAV: NavItem[] = [
           { label: "Data Retention", href: "/legal/data-retention" },
           { label: "Data Location And Security", href: "/legal/data-location-and-security" },
           { label: "Children's Privacy And Age", href: "/legal/childrens-privacy-and-age" },
-        ],
-      },
-      {
-        title: "About",
-        href: "/about",
-        icon: "info",
-        links: [
-          { label: "About Us", href: "/about" },
-          { label: "Contact Us", href: "/contact" },
-          { label: "Pricing", href: "/pricing" },
-          { label: "Sample Report", href: "/sample-report" },
-          { label: "Free Sample Test", href: "/free-sample-test" },
-          { label: "Site Map", href: "/site-map" },
-          { label: "Our Other Products", href: "/our-other-products" },
-          { label: "Awards & Recognition", href: "/recognition" },
-          { label: "Fair Price Guarantee", href: "/pricing/fair-price-guarantee" },
-          { label: "MyIQChecker Overview", href: "/myiqchecker" },
         ],
       },
     ],

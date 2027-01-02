@@ -55,7 +55,8 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   const ld = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: all.map((c, i) => ({
+    // A group without a page of its own has no address to list
+    itemListElement: all.filter((c, i) => c.href || i === all.length - 1).map((c, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: c.label,
@@ -73,7 +74,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
                 {c.label}
               </Link>
             ) : (
-              <span aria-current="page" className="text-ink-2">
+              <span aria-current={i === all.length - 1 ? "page" : undefined} className={i === all.length - 1 ? "text-ink-2" : undefined}>
                 {c.label}
               </span>
             )}

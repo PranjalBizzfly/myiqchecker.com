@@ -72,6 +72,7 @@
 .tcar-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 24px max(16px, calc(50% - 260px)); perspective: 1200px; scrollbar-width: none; outline: none; }
 .tcar-track::-webkit-scrollbar { display: none; }
 .tcar-card { --off: 0; flex: 0 0 min(520px, 86%); scroll-snap-align: center; padding: 32px; border-radius: 28px; border: 1px solid var(--line); background: var(--surface); transform: rotateY(calc(var(--off) * -28deg)) scale(calc(1 - min(abs(var(--off)), 0.6) * 0.14)); opacity: calc(1 - min(abs(var(--off)), 0.8) * 0.55); transition: transform 0.2s ease-out, opacity 0.2s, border-color 0.3s; }
+.tcar-track[data-jump] .tcar-card { transition: none; }
 .tcar-card:hover { border-color: rgba(143, 150, 216, 0.5); }
 
 /* ───── FAQ accordion (animates where ::details-content is supported) ───── */

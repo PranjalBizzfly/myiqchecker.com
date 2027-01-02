@@ -11,11 +11,12 @@ import { FooterBottom } from "@/components/footer-bottom";
    Social icons appear for each profile with an address in site.ts. */
 
 type L = { label: string; href: string };
+/** Columns follow the header's menus (lib/nav.ts); # links open the matching part of this page. */
 const COLS: { title: string; links: L[] }[] = [
-  { title: "Product", links: [{ label: "Features", href: "#mq-showcase" }, { label: "How It Works", href: "#mq-engine" }, { label: "Pricing", href: "#mq-pricing" }, { label: "Deals & Offers", href: "/pricing/deals_and_offers" }, { label: "Free Sample Test", href: "/free-sample-test" }] },
-  { title: "Company", links: [{ label: "About Us", href: "/about" }, { label: "Contact Us", href: "/contact" }, { label: "Awards & Recognition", href: "/recognition" }] },
-  { title: "Resources", links: [{ label: "FAQ", href: "#mq-faq" }, { label: "Help Centre", href: "/help" }, { label: "Sample Report", href: "/sample-report" }, { label: "The Science", href: "/science" }] },
-  { title: "Legal", links: [{ label: "Privacy Policy", href: "/privacy-policy" }, { label: "Terms & Conditions", href: "/terms-of-service" }, { label: "Refund Policy", href: "/refund-policy" }, { label: "Fair Price Guarantee", href: "/pricing/fair-price-guarantee" }] },
+  { title: "Individuals", links: [{ label: "How It Works", href: "#mq-engine" }, { label: "Free Sample Test", href: "/free-sample-test" }, { label: "Sample Report", href: "/sample-report" }] },
+  { title: "Learn", links: [{ label: "Features", href: "#mq-showcase" }, { label: "The Science", href: "/science" }] },
+  { title: "Resources", links: [{ label: "Help Centre", href: "/help" }, { label: "FAQ", href: "#mq-faq" }, { label: "Privacy Policy", href: "/privacy-policy" }, { label: "Terms & Conditions", href: "/terms-of-service" }, { label: "Refund Policy", href: "/refund-policy" }, { label: "About", href: "/about" }, { label: "Contact Us", href: "/contact" }, { label: "Awards & Recognition", href: "/recognition" }] },
+  { title: "Pricing", links: [{ label: "Pricing", href: "#mq-pricing" }, { label: "Deals & Offers", href: "/pricing/deals_and_offers" }, { label: "Fair Price Guarantee", href: "/pricing/fair-price-guarantee" }] },
 ];
 
 const toSection = (e: MouseEvent<HTMLAnchorElement>, hash: string) => {

@@ -1,3 +1,4 @@
+import { trail } from "@/lib/crumbs";
 import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { Container, JsonLd, PageHero } from "@/components/ui";
@@ -33,7 +34,7 @@ export default function Page() {
         eyebrow="Integrations"
         title="MyIQChecker Integrations"
         intro={`${n} ways MyIQChecker connects to the rest of your work: a REST API and webhooks, CSV and magic-link invites, PDF reports, local-currency billing and data-residency options. Each links to its full page.`}
-        crumbs={[{ label: "Integrations" }]}
+        crumbs={trail("/integrations", "Integrations")}
         topic="network"
       />
       <Container className="py-14">

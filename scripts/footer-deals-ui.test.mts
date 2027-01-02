@@ -39,7 +39,7 @@ for (const [theme, width, height, timezoneId] of VIEWS)
     await page.clock.setFixedTime(new Date(at));
     await page.goto(`${BASE}/contact`, { waitUntil: "load" });
     await page.waitForSelector(".site-footer .ft-soon", { state: "attached" });
-    const rows = await page.$$eval(".site-footer .ft-deal", (els) => els.map((e) => `${e.getAttribute("href")!.split("/").pop()}:${e.querySelector("b")!.textContent}`));
+    const rows = await page.$$eval(".site-footer .ft-deal", (els) => els.filter((e) => e.checkVisibility()).map((e) => `${e.getAttribute("href")!.split("/").pop()}:${e.querySelector("b")!.textContent}`));
     const liveRows = rows.filter((r) => r.endsWith(":Live"));
     ok(`${tag}: live ${live}, then three upcoming`, liveRows.join() === (live ? `${live}:Live` : "") && rows.length === liveRows.length + 3 && rows.slice(0, liveRows.length).join() === liveRows.join(), rows);
     ok(`${tag}: See All Offers opens Deals & Offers`, (await page.getAttribute(".site-footer .ft-group:has(.ft-deal) .ft-all", "href")) === "/pricing/deals_and_offers");
@@ -48,7 +48,7 @@ for (const [theme, width, height, timezoneId] of VIEWS)
     ok(`${tag}: no sideways scroll`, await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     if (SHOTS && at.startsWith("2026-12-19")) {
       await page.addStyleTag({ content: ".offers-overlay, .fab, .amaw-launcher { display: none !important }" });
-      await page.locator(".site-footer .ft-group", { has: page.locator(".ft-deal") }).screenshot({ path: `${SHOTS}/deals-${theme}-${width}.png` });
+      await page.locator(".site-footer .ft-group:visible", { has: page.locator(".ft-deal") }).screenshot({ path: `${SHOTS}/deals-${theme}-${width}.png` });
     }
     await ctx.close();
   }

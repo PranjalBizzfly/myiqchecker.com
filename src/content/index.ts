@@ -118,7 +118,7 @@ export const STATIC_ROUTES: { path: string; title: string }[] = [
   { path: "/science", title: "Science" },
   { path: "/how-it-works", title: "How It Works" },
   { path: "/faq", title: "FAQ" },
-  { path: "/about", title: "About Us" },
+  { path: "/about", title: "About" },
   { path: "/contact", title: "Contact Us" },
   { path: "/book-demo", title: "Book a Demo" },
   { path: "/privacy-policy", title: "Privacy Policy" },

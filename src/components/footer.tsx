@@ -2,8 +2,7 @@ import Link from "@/components/link";
 import { CheckCircle2, FileText, LifeBuoy, Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 import { SITE } from "@/lib/site";
-import { KNOWN_PATHS, pageName, sectionEntries } from "@/content";
-import { SECTIONS, type SectionKey } from "@/content/sections";
+import { KNOWN_PATHS, pageName } from "@/content";
 import { CORP_GROUPS } from "@/content/corp";
 import { FooterDeals } from "./offers/footer-deals";
 import { MdBadges, MdCards, MdEmail, MdGroups, MdPayments, MdSocials, MdText } from "./md-footer";
@@ -11,14 +10,10 @@ import { SOCIAL_LINKS, SocialIcon } from "./social-links";
 import { FooterSwitch } from "./footer-switch";
 import { Logo } from "./logo";
 import { t } from "@/content/deal-texts";
-import { DEALS_PATH } from "@/lib/nav";
+import { FOOTER_MENUS, HEADER_PAGES, SHORT_GROUPS } from "@/lib/footer-nav";
 
 /** Only ever link to routes that exist. */
 const has = (href: string) => KNOWN_PATHS.has(href);
-const PER_SECTION = 8;
-
-/** Main grid: product and learning sections, each with its first pages and an "All N Pages" pill. */
-const MAIN_SECTIONS: SectionKey[] = ["platform", "individuals", "organizations", "credits", "api-integrations", "results", "learn", "cognitive-skills", "guides", "help", "legal", "compare"];
 
 const FEATURE_CARDS: { icon: ReactNode; title: string; sub: string; badge: string; href: string }[] = [
   { icon: <Sparkles className="size-4" />, title: "Free Sample Test", sub: "20 Questions, 20 Minutes", badge: "Try", href: "/free-sample-test" },
@@ -27,16 +22,6 @@ const FEATURE_CARDS: { icon: ReactNode; title: string; sub: string; badge: strin
 ];
 
 const WHY = ["Picture-Based, Language-Independent Items", "Published Scoring Formula", "10-Page PDF With Sub-Skill Bands", "Pay Per Test, No Subscription"];
-
-const SOLUTIONS: string[] = [
-  "/individuals/for-students",
-  "/individuals/for-self-learners",
-  "/individuals/adults-returning-to-testing",
-  "/organizations/hr-teams",
-  "/organizations/recruiters-and-agencies",
-  "/organizations/educators",
-  "/organizations/enterprise",
-];
 
 /** Payment brand badges (simple marks; no logos downloaded). */
 function PaymentCards() {
@@ -82,48 +67,52 @@ function FootLink({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
-type Group = { title: string; links: { href: string; label: string }[]; all?: string };
-/** A slice of a group inside one column: the heading goes with the first slice, the button with the last. */
-type Part = { group: Group; from: number; to: number };
+/** `deals`: the group lists the running and coming offers (FooterDeals) instead of `links`. */
+type Group = { title: string; links: { href: string; label: string }[]; all?: string; deals?: boolean };
+/** A main section: one header menu with its groups. */
+type Menu = { name: string; href: string; groups: Group[] };
 
-/* Section 1 sizes in px (they mirror .ft-* in footer-recognition.css). Links never wrap, so heights are predictable. */
-const HEAD = 43, LINE = 21, BUTTON = 40, GAP = 36;
+/* Sizes in px (they mirror .ft-* in footer-recognition.css). Links never wrap, so heights are predictable. */
+const MENU = 30, HEAD = 43, LINE = 21, BUTTON = 40, GAP = 36;
+/** Lines the Deals group is given: it lists three to five offers. */
+const DEAL_LINES = 4;
 
-/** Flows the groups through the columns, newspaper style, at the lowest height that holds them all. */
-function flow(groups: Group[], starts: number[]): Part[][] {
+/** A group in its column; `menu`: its section's name stands above it (first group of the section, or top of a column). */
+type Part = { group: Group; section: Menu; menu: boolean };
+
+/** Flows the groups, in the header's order, through the columns at the lowest height that holds them all. A long group may continue, under its heading again, in the next column. */
+function flow(menus: Menu[], starts: number[]): Part[][] {
+  const items = menus.flatMap((section) => section.groups.map((group, i) => ({ group, section, first: i === 0 })));
   const fill = (limit: number): Part[][] | null => {
     const cols: Part[][] = starts.map(() => []);
-    const used = [...starts];
-    let c = 0;
-    for (const group of groups) {
-      const n = group.links.length;
-      const button = group.all ? BUTTON : 0;
-      let from = 0;
-      while (from < n) {
+    let c = 0, used = starts[0];
+    for (const { group, section, first } of items) {
+      const count = group.deals ? DEAL_LINES : group.links.length;
+      const button = group.all || group.deals ? BUTTON : 0;
+      for (let from = 0; from < count; ) {
         if (c >= cols.length) return null;
-        const top = used[c] + (used[c] ? GAP : 0) + (from === 0 ? HEAD : 0);
-        const left = n - from;
-        const room = Math.floor((limit - top) / LINE);
-        // Everything, or a slice that leaves at least two links with the button
-        const take = top + left * LINE + button <= limit ? left : Math.min(room, left - 2);
-        // A heading keeps at least three links under it
-        if (take < (from === 0 ? Math.min(3, n) : Math.min(2, left))) {
-          c++;
+        const menu = (first && from === 0) || !cols[c].length;
+        const top = used + (used ? GAP : 0) + (menu ? MENU : 0) + HEAD;
+        const left = count - from;
+        const whole = top + left * LINE + button <= limit;
+        // A part has at least three links, and so does what is left of it
+        const take = whole ? left : group.deals ? 0 : Math.min(Math.floor((limit - top) / LINE), left - 3);
+        if (take < 3 && !whole) {
+          used = starts[++c];
           continue;
         }
-        cols[c].push({ group, from, to: from + take });
+        const last = from + take === count;
+        cols[c].push({ section, menu, group: last && from === 0 ? group : { ...group, links: group.links.slice(from, from + take), all: last ? group.all : undefined } });
         from += take;
-        used[c] = top + take * LINE + (from === n ? button : 0);
-        if (from < n) c++;
+        used = last ? top + take * LINE + button : starts[++c];
       }
     }
     return cols;
   };
-  for (let limit = 300; limit < 6000; limit += 4) {
+  for (let limit = 300; ; limit += 4) {
     const cols = fill(limit);
     if (cols) return cols;
   }
-  return starts.map((_, i) => (i ? [] : groups.map((group) => ({ group, from: 0, to: group.links.length }))));
 }
 
 function AllPill({ href, name }: { href: string; name: string }) {
@@ -135,35 +124,57 @@ function AllPill({ href, name }: { href: string; name: string }) {
   );
 }
 
-function Parts({ parts, className }: { parts: Part[]; className?: string }) {
+/** Groups of one section, one below the other; `menu` puts the section's name above the first. */
+function Groups({ groups, menu }: { groups: Group[]; menu?: Menu }) {
   return (
-    <div className={className}>
-      {parts.map(({ group, from, to }) => (
-        <div key={`${group.title}-${from}`} className="ft-group">
-          {from === 0 && <ColTitle>{group.title}</ColTitle>}
-          <ul>
-            {group.links.slice(from, to).map((l) => (
-              <FootLink key={l.href} href={l.href}>{l.label}</FootLink>
-            ))}
-          </ul>
-          {to === group.links.length && group.all && <AllPill href={group.all} name={group.title} />}
+    <>
+      {groups.map((group, i) => (
+        <div key={group.title} className="ft-group">
+          {menu && i === 0 && <MenuName menu={menu} />}
+          <ColTitle>{group.title}</ColTitle>
+          {group.deals ? (
+            <FooterDeals />
+          ) : (
+            <ul>
+              {group.links.map((l) => (
+                <FootLink key={l.href} href={l.href}>{l.label}</FootLink>
+              ))}
+            </ul>
+          )}
+          {group.all && <AllPill href={group.all} name={group.title} />}
         </div>
       ))}
+    </>
+  );
+}
+
+/** One column of the upper grid. */
+function Flow({ parts, className }: { parts: Part[]; className: string }) {
+  return (
+    <div className={className}>
+      {parts.map(({ group, section, menu }) => <Groups key={`${section.href}-${group.title}`} groups={[group]} menu={menu ? section : undefined} />)}
     </div>
   );
 }
 
-/** Lower grid, in the standard order. There is no separate "Contact" group: those links sit under Support. */
-const CORP_ORDER = ["about", "offerings", "customers", "library", "partners", "corporate", "trust", "engagement", "support", "legal-docs", "eco-customer", "eco-business", "eco-tech", "eco-corporate", "deals"];
+function MenuName({ menu }: { menu: Menu }) {
+  return (
+    <p className="ft-menu">
+      <Link href={menu.href}>{menu.name}</Link>
+    </p>
+  );
+}
 
-/** Pages from other sections also listed under a lower-grid group (footer only; the group's own pages come first). */
-const CORP_EXTRA: Partial<Record<string, string[]>> = { "eco-tech": ["/api-integrations"] };
+/** Groups of pages the header menu does not list. Their addresses are below /resources, so they follow the Resources groups. */
+const MORE_RESOURCES = ["about", "offerings", "customers", "library", "partners", "corporate", "trust", "engagement", "support", "legal-docs", "eco-customer", "eco-business", "eco-tech", "eco-corporate"];
+/** Pages outside both the menus and the company pages, listed first in one of those groups. */
+const MORE_PAGES: Record<string, string[]> = { about: ["/about", "/our-other-products", "/myiqchecker"], support: ["/contact"] };
 
 /** Splits the groups, in order, into at most `count` columns whose tallest is as short as possible. */
-function columns<T extends { pages: unknown[] }>(groups: T[], count: number): T[][] {
-  const size = (g: T) => HEAD + g.pages.length * LINE + 32;
+function columns(groups: Group[], count: number): Group[][] {
+  const size = (g: Group) => HEAD + g.links.length * LINE + (g.all ? BUTTON : 0) + 32;
   for (let limit = Math.max(...groups.map(size)); ; limit += 4) {
-    const out: T[][] = [[]];
+    const out: Group[][] = [[]];
     let h = 0;
     for (const g of groups) {
       if (h && h + size(g) > limit) {
@@ -180,14 +191,6 @@ function columns<T extends { pages: unknown[] }>(groups: T[], count: number): T[
 export function Footer() {
   return <FooterSwitch full={<FullFooter />} short={<ShortFooter />} />;
 }
-
-/** Columns of the short footer: [text under landing.footer.cols, address]. */
-const SHORT_COLS: { title: string; links: [key: string, href: string][] }[] = [
-  { title: "product", links: [["howItWorks", "/how-it-works"], ["pricing", "/pricing"], ["deals", DEALS_PATH], ["freeSample", "/free-sample-test"]] },
-  { title: "company", links: [["about", "/about"], ["contact", "/contact"], ["recognition", "/recognition"]] },
-  { title: "resources", links: [["faq", "/faq"], ["help", "/help"], ["sampleReport", "/sample-report"], ["science", "/science"]] },
-  { title: "legal", links: [["refund", "/refund-policy"], ["fairPrice", "/pricing/fair-price-guarantee"]] },
-];
 
 /** The copyright line, "Made with" and the legal links: the last row of both footers. */
 function BottomBar() {
@@ -214,13 +217,9 @@ function BottomBar() {
   );
 }
 
-/** Landing pages of the offers: logo, social icons, four short columns, payment cards and the bottom bar. */
+/** Landing pages of the offers: logo, social icons, a short column per header menu, payment cards and the bottom bar. */
 function ShortFooter() {
-  const cols = SHORT_COLS.map(({ title, links }) => ({
-    title: t(`landing.footer.cols.${title}.title`),
-    links: links.map(([key, href]) => ({ href, label: t(`landing.footer.cols.${title}.links.${key}`) })),
-  }));
-  cols[0].links.push({ href: "/api-integrations", label: t("footer.section.api-integrations") });
+  const cols = SHORT_GROUPS.map(({ item, links }) => ({ title: item.label, links }));
   return (
     <footer className="site-footer ft-short">
       <div className="ft-short-top">
@@ -243,29 +242,28 @@ function ShortFooter() {
 }
 
 function FullFooter() {
-  const solutions = SOLUTIONS.filter(has);
-  const section = (s: SectionKey): Group => ({
-    title: SECTIONS[s].label,
-    links: sectionEntries(s).slice(0, PER_SECTION).map((e) => ({ href: e.path, label: pageName(e.path) ?? e.path })),
-    all: `/${s}`,
-  });
-  const groups: Group[] = [
-    section("results"),
-    ...MAIN_SECTIONS.filter((s) => s !== "results").map(section),
-    { title: "Solutions", links: solutions.map((p) => ({ href: p, label: pageName(p) ?? p })), all: "/for-organizations" },
-    { title: "Pricing", links: [{ href: "/pricing", label: "Pricing" }, { href: "/pricing/fair-price-guarantee", label: "Fair Price Guarantee" }].filter((l) => has(l.href)) },
-  ].filter((g) => g.links.length > 0);
-  // Starting heights are the fixed items: left (badge, social, cards, email) and right ("Why" boxes)
-  const columnsUpper = flow(groups, [491, 0, 0, 0, 378]);
-  const [left, ...middle] = columnsUpper.slice(0, 4);
-  const right = columnsUpper[4] ?? [];
-  const corp = columns(
-    CORP_ORDER.flatMap((k) => CORP_GROUPS.filter((g) => g.key === k && g.pages.length > 0)).map((g) => ({
-      ...g,
-      pages: [...g.pages.map((p) => ({ path: p.path })), ...(CORP_EXTRA[g.key] ?? []).map((path) => ({ path }))],
-    })),
-    5,
+  const menus: Menu[] = FOOTER_MENUS.map(({ item, groups }) => ({
+    name: item.label,
+    href: item.href,
+    groups: groups.map(({ column, all }) => ({ title: column.title, links: column.links, all })),
+  }));
+  // Resources, the largest section, gets the full width below; the others flow through the upper columns
+  const find = (href: string) => menus[FOOTER_MENUS.findIndex((m) => m.item.href === href)];
+  const pricing = find("/pricing"), resources = find("/resources");
+  const main = menus.filter((m) => m !== pricing && m !== resources);
+  const corp = (key: string) => CORP_GROUPS.filter((g) => g.key === key);
+  pricing.groups.push(...corp("deals").map((g) => ({ title: g.label, links: [], deals: true })));
+  resources.groups.push(
+    ...MORE_RESOURCES.flatMap(corp)
+      .map((g) => ({
+        title: g.label,
+        links: [...(MORE_PAGES[g.key] ?? []), ...g.pages.map((p) => p.path)].filter((p) => has(p) && !HEADER_PAGES.has(p)).map((p) => ({ href: p, label: pageName(p) ?? p })),
+      }))
+      .filter((g) => g.links.length > 0),
   );
+  // Starting heights are the fixed items: left (badge, social, cards, email) and right ("Why" boxes)
+  const [left, ...rest] = flow([...main, pricing], [491, 0, 0, 0, 378]);
+  const middle = rest.slice(0, 3), right = rest[3];
   return (
     <footer className="site-footer relative isolate mt-10 border-t border-ft-line text-ft-ink-2">
       {/* Top pill tag sitting on the border */}
@@ -307,15 +305,13 @@ function FullFooter() {
             </ul>} />
 
             <MdEmail builtIn={SITE.email.hello} />
-            <Parts parts={left} className="ft-flow hidden xl:block" />
+            <Flow parts={left} className="ft-flow hidden xl:block" />
           </div>
 
           {/* Section columns */}
           <div className="hidden min-w-0 xl:block">
             <MdGroups fallback={<div className="grid grid-cols-3 gap-x-6">
-              {middle.map((parts, i) => (
-                <Parts key={i} parts={parts} className="min-w-0" />
-              ))}
+              {middle.map((parts, i) => <Flow key={i} parts={parts} className="min-w-0" />)}
             </div>} />
           </div>
 
@@ -330,34 +326,24 @@ function FullFooter() {
               ))}
             </ul>} />
 
-            <Parts parts={right} className="ft-flow hidden xl:block" />
+            <Flow parts={right} className="ft-flow hidden xl:block" />
           </div>
 
-          {/* Below desktop width: the same groups, whole, in balanced columns */}
-          <Parts parts={groups.map((group) => ({ group, from: 0, to: group.links.length }))} className="ft-small xl:hidden" />
+          {/* Below desktop width: the same sections in balanced columns */}
+          <div className="ft-small xl:hidden">
+            {[...main, pricing].map((m) => <Groups key={m.href} groups={m.groups} menu={m} />)}
+          </div>
         </div>
 
-        {/* ───────── Corporate mega-grid ───────── */}
-        <div className="ft-lower">
-          {corp.map((col, i) => (
-            <div key={i}>
-              {col.map((g) => (
-                <div key={g.key} className="ft-group">
-                  <ColTitle>{g.label}</ColTitle>
-                  {g.key === "deals" ? (
-                    <FooterDeals />
-                  ) : (
-                    <ul>
-                      {g.pages.filter((p) => has(p.path)).map((p) => (
-                        <FootLink key={p.path} href={p.path}>{pageName(p.path)}</FootLink>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
+        {/* ───────── Resources: every group across the full width ───────── */}
+        <section aria-label={resources.name} className="ft-wide">
+          <MenuName menu={resources} />
+          <div className="ft-lower">
+            {columns(resources.groups, 5).map((groups, i) => (
+              <div key={i}><Groups groups={groups} /></div>
+            ))}
+          </div>
+        </section>
       </div>
 
       <BottomBar />

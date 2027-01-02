@@ -1,3 +1,4 @@
+import { trail } from "@/lib/crumbs";
 import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { Clock, MessageSquareText, ShieldCheck } from "lucide-react";
@@ -24,7 +25,7 @@ export default function Page() {
         eyebrow="Ask Me Anything"
         title="Ask Me Anything"
         intro="Curious about IQ testing, how the assessment works, cognitive skills, or the journey behind it? Send a question. Every question is read, and the best ones are answered here in public."
-        crumbs={[{ label: "Ask Me Anything" }]}
+        crumbs={trail("/ama", "Ask Me Anything")}
         topic="network"
       />
       <Container className="py-14">

@@ -1,3 +1,4 @@
+import { trail } from "@/lib/crumbs";
 import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { Clock, FileText, Globe2, Lock, Mail, Repeat, Scale, ScrollText, Users, Wallet, Webhook } from "lucide-react";
@@ -42,7 +43,7 @@ export default function Page() {
   const pages = sectionEntries("organizations").slice(0, 6);
   return (
     <>
-      <PageHero eyebrow="Cognitive assessment your hiring stack deserves" title="For Organizations" intro="Pool credits, invite candidates with one click, get language-neutral scores, and receive 10-page branded reports you can feed into your ATS." crumbs={[{ label: "For Organizations" }]} topic="roles" >
+      <PageHero eyebrow="Cognitive assessment your hiring stack deserves" title="For Organizations" intro="Pool credits, invite candidates with one click, get language-neutral scores, and receive 10-page branded reports you can feed into your ATS." crumbs={trail("/for-organizations", "For Organizations")} topic="roles" >
         <Button href="/contact?topic=org">Talk to sales</Button>
         <Button href="/pricing" variant="secondary">See pricing</Button>
       </PageHero>

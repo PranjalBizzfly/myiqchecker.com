@@ -1,9 +1,12 @@
+import { trail } from "@/lib/crumbs";
 import Link from "@/components/link";
 import { Container, PageHero } from "./ui";
 import { SITE } from "@/lib/site";
 import { MdLegalBody } from "./md-legal";
 
 export type PolicySection = { h: string; items: string[] };
+/** The page of each `slug`. */
+const POLICY_PATHS: Record<string, string> = { privacy: "/privacy-policy", terms: "/terms-of-service", refund: "/refund-policy" };
 export type PolicyLink = { href: string; label: string; text: string };
 
 export function PolicyPage({
@@ -27,7 +30,7 @@ export function PolicyPage({
 }) {
   return (
     <>
-      <PageHero eyebrow={`Legal · Updated ${SITE.policyUpdated}`} title={title} intro={intro} crumbs={[{ label: crumb }]} topic="shield" calm />
+      <PageHero eyebrow={`Legal · Updated ${SITE.policyUpdated}`} title={title} intro={intro} crumbs={trail(POLICY_PATHS[slug ?? ""] ?? "/legal", crumb)} topic="shield" calm />
       <Container className="max-w-3xl py-16" motion="calm">
         <MdLegalBody slug={slug ?? ""} fallback={<div className="space-y-10">
           {sections.map((s, i) => (

@@ -1,3 +1,4 @@
+import { trail } from "@/lib/crumbs";
 import { toUrl } from "@/lib/urls";
 import Link from "@/components/link";
 import type { Metadata } from "next";
@@ -42,7 +43,7 @@ const ROWS: [string, boolean, boolean][] = [
 export default function Page() {
   return (
     <>
-      <PageHero eyebrow="Pay for the tests you take" title="Pricing" intro="No subscriptions for individuals. Organizations buy a pool. Top up whenever you like. Currency is detected from your country." crumbs={[{ label: "Pricing" }]} topic="coins" />
+      <PageHero eyebrow="Pay for the tests you take" title="Pricing" intro="No subscriptions for individuals. Organizations buy a pool. Top up whenever you like. Currency is detected from your country." crumbs={trail("/pricing", "Pricing")} topic="coins" />
       <Container className="py-16">
         <CurrencyControl />
         <Suspense fallback={null}><OfferNotice /></Suspense>

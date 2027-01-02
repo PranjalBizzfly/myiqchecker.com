@@ -1,3 +1,4 @@
+import { trail } from "@/lib/crumbs";
 import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { STATIC_ROUTES, sectionEntries } from "@/content";
@@ -35,7 +36,7 @@ export default function Page() {
         eyebrow="Directory"
         title="Site Map"
         intro={`Every page, in one place: ${total} pages across ${groups.length} sections. Filter by section, or type to find a page by name.`}
-        crumbs={[{ label: "Site Map" }]}
+        crumbs={trail("/site-map", "Site Map")}
         topic="network"
       />
       <Container className="py-14">

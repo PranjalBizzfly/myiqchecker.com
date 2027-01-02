@@ -1,3 +1,4 @@
+import { trail } from "@/lib/crumbs";
 import { toUrl } from "@/lib/urls";
 import type { Metadata } from "next";
 import { getCorpEntry } from "@/content";
@@ -48,7 +49,7 @@ function CorpHubView({ hub }: { hub: HubKey }) {
   const count = groups.reduce((n, g) => n + g.pages.length, 0);
   return (
     <>
-      <PageHero eyebrow={`${count} pages`} title={h.label} intro={h.intro} crumbs={[{ label: h.label }]} topic="network" />
+      <PageHero eyebrow={`${count} pages`} title={h.label} intro={h.intro} crumbs={trail(`/${hub}`, h.label)} topic="network" />
       <Container className="py-14">
         {groups.map((g) => (
           <section key={g.key} className="mb-14 last:mb-0">

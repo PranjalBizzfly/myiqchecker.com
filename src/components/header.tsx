@@ -1,6 +1,6 @@
 "use client";
 
-import { toPath } from "@/lib/urls";
+import { toPath, toUrl } from "@/lib/urls";
 import Link from "@/components/link";
 import { DEALS_PATH } from "@/lib/nav";
 import { useEffect, useState, type ReactNode } from "react";
@@ -58,26 +58,15 @@ const ICONS: Record<NavIcon, LucideIcon> = {
   info: Info,
 };
 
-const base = (href: string) => href.split("?")[0];
-
 /** Menu column heading: a link when the column has a page of its own, plain text otherwise. */
 function ColumnHeading({ href, className, children }: { href?: string; className: string; children: ReactNode }) {
   return href ? <Link href={href} className={className}>{children}</Link> : <p className={className.replace(/\shover:\S+/g, "")}>{children}</p>;
 }
 
 function pill(active: boolean) {
-  return `tm-nav whitespace-nowrap rounded-xl px-3 py-2.5 text-[15px] font-medium transition-colors ${
+  return `tm-nav whitespace-nowrap rounded-xl px-3 min-[1400px]:max-[1599px]:px-2! py-2.5 text-[15px] font-medium transition-colors ${
     active ? "tm-nav-active bg-brand/12 text-brand-fg" : "text-ink hover:bg-surface-2 hover:text-brand-fg"
   }`;
-}
-
-/** A top-level item is highlighted when the current page is its hub, a column hub, or one of its links. */
-function isActive(item: NavItem, pathname: string) {
-  const hrefs = [item.href, ...(item.columns ?? []).flatMap((c) => [...(c.href ? [c.href] : []), ...c.links.map((l) => l.href)])];
-  return hrefs.some((h) => {
-    const b = base(h);
-    return b === pathname || (b !== "/" && pathname.startsWith(b + "/"));
-  });
 }
 
 const linkCount = (item: NavItem) => (item.columns ?? []).reduce((n, c) => n + c.links.length, 0);
@@ -119,14 +108,14 @@ export function Header() {
     };
   }, [open]);
 
-  // Only one top-level item is highlighted: the first that matches.
+  // Only one top-level item is highlighted: the menu the page's address starts with.
   const plainLabel = ({ "/": "Home", "/about": "About", "/pricing": "Pricing", "/contact": "Contact Us" } as Record<string, string>)[pathname];
   const activeLabel =
     plainLabel
       ? plainLabel
       : pathname === DEALS_PATH || pathname.startsWith(DEALS_PATH + "/")
       ? "Pricing"
-      : (NAV.find((item) => !item.columns && base(item.href) === pathname) ?? NAV.find((item) => isActive(item, pathname)))?.label;
+      : NAV.find((item) => toUrl(item.href) === "/" + toUrl(pathname).split("/")[1])?.label;
   const openItem = NAV.find((i) => i.label === openGroup && i.columns);
   const mdh = useMdHeader();
 
@@ -134,12 +123,12 @@ export function Header() {
     <header className="sticky top-0 z-40">
       <MdTopbar />
       <div ref={setRoot} className="relative border-b border-line bg-bg/90 backdrop-blur-xl backdrop-saturate-150" onMouseEnter={keep} onMouseLeave={closeSoon}>
-        <div className="mx-auto flex h-[4.5rem] max-w-[107rem] items-center justify-between gap-6 px-4 max-[429px]:gap-2 max-[389px]:px-3 min-[1400px]:px-5">
+        <div className="mx-auto flex h-[4.5rem] max-w-[107rem] items-center justify-between gap-6 px-4 max-[429px]:gap-2 max-[389px]:px-3 min-[1400px]:px-5 min-[1400px]:max-[1599px]:gap-3!">
           <Link href="/" aria-label="MyIQChecker home" className="shrink-0">
             <Logo />
           </Link>
 
-          {mdh.nav ? <MdNav items={mdh.nav} pathname={pathname} /> : <nav aria-label="Main" className="mr-6 hidden flex-1 items-center justify-end gap-4 min-[1400px]:flex">
+          {mdh.nav ? <MdNav items={mdh.nav} pathname={pathname} /> : <nav aria-label="Main" className="mr-6 hidden flex-1 items-center justify-end gap-4 min-[1400px]:flex min-[1400px]:max-[1599px]:mr-0! min-[1400px]:max-[1599px]:gap-1!">
             <Link
               href="/"
               onMouseEnter={closeSoon}
@@ -184,7 +173,7 @@ export function Header() {
             })}
           </nav>}
 
-          <div className="flex shrink-0 items-center gap-3 max-[429px]:gap-1 min-[1400px]:gap-6" onMouseEnter={closeSoon}>
+          <div className="flex shrink-0 items-center gap-3 max-[429px]:gap-1 min-[1400px]:gap-6 min-[1400px]:max-[1599px]:gap-3!" onMouseEnter={closeSoon}>
             <Link
               href="/contact"
               aria-current={activeLabel === "Contact Us" ? "page" : undefined}
@@ -239,11 +228,12 @@ export function Header() {
             ) : (
               <div className="mx-auto max-h-[calc(100dvh-6rem)] max-w-6xl overflow-y-auto rounded-2xl border border-line bg-surface p-6 shadow-2xl">
                 <PanelHead title={openItem.label} count={linkCount(openItem)} href={openItem.href} />
-                <div className="grid grid-cols-4 items-start gap-x-8 gap-y-6">
+                <div className={`grid items-start gap-x-8 gap-y-6 ${openItem.columns.reduce((n, c) => n + (c.links.length > 10 ? 2 : 1), 0) === 3 ? "grid-cols-3" : "grid-cols-4"}`}>
                   {openItem.columns.map((col) => {
                     const Icon = ICONS[col.icon];
                     return (
-                      <div key={col.title}>
+                      // A long group takes two columns
+                      <div key={col.title} className={col.links.length > 10 ? "col-span-2" : undefined}>
                         <div className="flex min-h-[3.25rem] items-center gap-3 border-b border-line pb-3">
                           <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand-fg ring-1 ring-inset ring-brand/20">
                             <Icon className="size-4" aria-hidden />
@@ -258,7 +248,7 @@ export function Header() {
                             </Link>
                           )}
                         </div>
-                        <ul className="mt-3 space-y-1">
+                        <ul className={col.links.length > 10 ? "mt-3 columns-2 gap-x-8 [&>li]:mb-1 [&>li]:break-inside-avoid" : "mt-3 space-y-1"}>
                           {col.links.map((l) => (
                             <li key={l.href}>
                               <Link
