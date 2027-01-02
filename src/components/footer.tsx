@@ -87,8 +87,8 @@ function flow(menus: Menu[], starts: number[]): Part[][] {
     const cols: Part[][] = starts.map(() => []);
     let c = 0, used = starts[0];
     for (const { group, section, first } of items) {
-      const count = group.deals ? DEAL_LINES : group.links.length;
-      const button = group.all || group.deals ? BUTTON : 0;
+      const count = group.links.length;
+      const button = group.all ? BUTTON : 0;
       for (let from = 0; from < count; ) {
         if (c >= cols.length) return null;
         const menu = (first && from === 0) || !cols[c].length;
@@ -96,7 +96,7 @@ function flow(menus: Menu[], starts: number[]): Part[][] {
         const left = count - from;
         const whole = top + left * LINE + button <= limit;
         // A part has at least three links, and so does what is left of it
-        const take = whole ? left : group.deals ? 0 : Math.min(Math.floor((limit - top) / LINE), left - 3);
+        const take = whole ? left : Math.min(Math.floor((limit - top) / LINE), left - 3);
         if (take < 3 && !whole) {
           used = starts[++c];
           continue;
@@ -172,7 +172,7 @@ const MORE_PAGES: Record<string, string[]> = { about: ["/about", "/our-other-pro
 
 /** Splits the groups, in order, into at most `count` columns whose tallest is as short as possible. */
 function columns(groups: Group[], count: number): Group[][] {
-  const size = (g: Group) => HEAD + g.links.length * LINE + (g.all ? BUTTON : 0) + 32;
+  const size = (g: Group) => HEAD + (g.deals ? DEAL_LINES : g.links.length) * LINE + (g.all || g.deals ? BUTTON : 0) + 32;
   for (let limit = Math.max(...groups.map(size)); ; limit += 4) {
     const out: Group[][] = [[]];
     let h = 0;
@@ -252,7 +252,6 @@ function FullFooter() {
   const pricing = find("/pricing"), resources = find("/resources");
   const main = menus.filter((m) => m !== pricing && m !== resources);
   const corp = (key: string) => CORP_GROUPS.filter((g) => g.key === key);
-  pricing.groups.push(...corp("deals").map((g) => ({ title: g.label, links: [], deals: true })));
   resources.groups.push(
     ...MORE_RESOURCES.flatMap(corp)
       .map((g) => ({
@@ -260,6 +259,8 @@ function FullFooter() {
         links: [...(MORE_PAGES[g.key] ?? []), ...g.pages.map((p) => p.path)].filter((p) => has(p) && !HEADER_PAGES.has(p)).map((p) => ({ href: p, label: pageName(p) ?? p })),
       }))
       .filter((g) => g.links.length > 0),
+    // The running and coming offers close the footer
+    ...corp("deals").map((g) => ({ title: g.label, links: [], deals: true })),
   );
   // Starting heights are the fixed items: left (badge, social, cards, email) and right ("Why" boxes)
   const [left, ...rest] = flow([...main, pricing], [491, 0, 0, 0, 378]);
